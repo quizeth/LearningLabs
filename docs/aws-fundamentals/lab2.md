@@ -68,23 +68,20 @@ Por este motivo comenzarás el laboratorio creando la base de datos y continuar�
 
    `RDS`
 
-3. Selecciona **Amazon RDS**.
-4. En la página principal selecciona **Create database**.
+3. Selecciona **Aurora and RDS**.
+4. En el panel de navegación, selecciona **Databases**.
+5. Selecciona **Create database**.
+6. En el método de creación, selecciona **Standard create**.
 
 ### Paso 2 – Seleccionar el motor
 
-1. En **Engine type**, selecciona:
-
-   `MySQL`
-
+1. En **Engine type**, selecciona **MySQL**.
 2. Mantén la versión predeterminada recomendada por AWS.
-3. Conserva **MySQL Community** como edición.
 
 ### Paso 3 – Seleccionar la plantilla
 
-1. En **Templates**, selecciona:
-
-   `Free tier`
+1. En **Templates**, selecciona **Free tier** si está disponible para tu cuenta.
+2. Si no aparece, selecciona la opción de menor coste permitida por tu entorno (por ejemplo, **Sandbox**) y confirma con el instructor antes de continuar.
 
 ### Paso 4 – Configurar la instancia
 
@@ -93,7 +90,7 @@ Por este motivo comenzarás el laboratorio creando la base de datos y continuar�
 | DB instance identifier | customer-db |
 | Master username | admin |
 | Master password | Contraseña definida por el alumno |
-| DB instance class | Burstable classes · db.t3.micro, si está disponible |
+| DB instance class | db.t3.micro, si está disponible en la plantilla seleccionada |
 | Storage type | General Purpose SSD (gp3) |
 
 !!! tip "Guarda la contraseña"
@@ -105,6 +102,8 @@ Por este motivo comenzarás el laboratorio creando la base de datos y continuar�
     No uses espacios ni caracteres como `/`, `"` o `@`.
 
 ### Paso 5 – Configuración de conectividad
+
+En **Connectivity**, configura la conexión manualmente. Como EC2 se creará en una tarea posterior, no selecciones **Connect to an EC2 compute resource**.
 
 Comprueba:
 
@@ -119,6 +118,11 @@ Comprueba:
 !!! warning "No habilites acceso público"
     La base de datos debe permanecer privada durante todo el laboratorio.
 
+!!! note "La plantilla disponible puede variar"
+    Los nombres y opciones de las plantillas dependen del tipo y la antigüedad de la cuenta. La etiqueta **Free tier** no garantiza que el uso esté cubierto por la capa gratuita.
+
+    Si no puedes seleccionar `db.t3.micro`, no elijas una clase mayor sin autorización: podría generar cargos.
+
 !!! note "Configuración adicional"
     En **Additional configuration**, puedes mantener los valores predeterminados.
 
@@ -126,8 +130,9 @@ Comprueba:
 
 ### Paso 6 – Crear la base de datos
 
-1. Desplázate al final de la página.
-2. Selecciona **Create database**.
+1. Revisa las opciones de **Additional configuration** y confirma que **Deletion protection** está desactivada para poder eliminar la instancia al final.
+2. Desplázate al final de la página.
+3. Selecciona **Create database**.
 
 ### Resultado esperado
 
@@ -267,7 +272,7 @@ Reglas:
 
 ### Paso 1 – Comprobar que RDS está disponible
 
-1. Vuelve a Amazon RDS.
+1. Vuelve a **Aurora and RDS** y abre **Databases**.
 2. Comprueba que el estado es:
 
    `Available`
@@ -293,7 +298,11 @@ Origen:
 
 `app-server-sg`
 
-4. Guarda las reglas.
+4. Si el Security Group contiene una regla entrante que permite acceso desde una dirección IP pública (**My IP**), elimínala.
+5. Guarda las reglas.
+
+!!! tip "Selecciona el Security Group de EC2"
+    En **Source**, selecciona `app-server-sg` en la lista de Security Groups de la misma VPC. No escribas el nombre como una dirección IP ni uses `0.0.0.0/0`.
 
 !!! warning "No utilices 0.0.0.0/0"
 
@@ -332,7 +341,7 @@ sudo dnf install mariadb -y
 
 ### Paso 3 – Obtener el endpoint de RDS
 
-1. Vuelve a Amazon RDS.
+1. Vuelve a **Aurora and RDS** → **Databases**.
 2. Copia el valor **Endpoint**.
 
 ### Paso 4 – Conectarse
@@ -458,20 +467,23 @@ SELECT * FROM customers;
 
 ### Paso 2 – Eliminar RDS
 
-1. Selecciona la instancia RDS.
+1. En **Aurora and RDS** → **Databases**, selecciona `customer-db`.
 2. Selecciona **Actions** → **Delete**.
 3. Desactiva **Create final snapshot**.
 4. Desmarca **Retain automated backups**.
-5. Confirma la eliminación escribiendo `delete me`.
-6. Si AWS solicita confirmación adicional, confírmala.
+5. Confirma que has entendido las consecuencias de eliminar la base de datos.
+6. Escribe el texto de confirmación que indique la consola (puede variar según la interfaz).
+7. Selecciona **Delete**.
 
 ### Paso 3 – Eliminar los Security Groups
 
-Después de que EC2 y RDS hayan desaparecido:
+Después de que EC2 y RDS hayan desaparecido, elimina los Security Groups creados para el laboratorio:
 
 1. Abre Amazon EC2 y selecciona **Security Groups**.
 2. Elimina `app-server-sg`.
-3. Abre Amazon RDS, selecciona el Security Group `customer-db-sg` desde **Connectivity & security** y elimínalo si AWS permite hacerlo.
+3. Elimina `customer-db-sg`.
+
+Si AWS indica que un Security Group sigue asociado a un recurso, confirma que la instancia EC2 o RDS correspondiente ya está eliminada y vuelve a intentarlo.
 
 ### Verificación
 
@@ -495,6 +507,7 @@ Después de completar este laboratorio puedes:
 ## Recursos adicionales
 
 - [Amazon VPC — ¿Qué es Amazon VPC?](https://docs.aws.amazon.com/vpc/latest/userguide/what-is-amazon-vpc.html)
+- [Amazon RDS — Crear y conectar una instancia MySQL](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/CHAP_GettingStarted.CreatingConnecting.MySQL.html)
 - [Amazon RDS — Crear una base de datos MySQL](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_CreateDBInstance.html)
 - [Amazon EC2 — Conectarse a una instancia Linux](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/connect.html)
 - [Amazon EC2 Instance Connect](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-connect-methods.html)
