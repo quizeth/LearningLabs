@@ -40,6 +40,12 @@ Selecciona un curso y comienza a explorar.
 
     [Acceder al curso](optimizacion-databricks/index.md)
 
+-   **AWS Fundamentals**
+
+    Aprende a almacenar y gestionar objetos en Amazon S3, conservar versiones y compartir archivos mediante acceso temporal.
+
+    [Acceder al curso](https://quizeth.github.io/LearningLabs/aws-fundamentals/)
+
 -   **Terraform: Despliegues prácticos e infraestructuras complejas**
 
     Aprende a definir y desplegar infraestructuras como código con Terraform, desde recursos prácticos hasta arquitecturas complejas y reutilizables.
