@@ -29,8 +29,8 @@ hide:
 ## Recursos
 
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 1rem;">
-<a href="#" style="display: block; padding: 1.25rem; border: 1px solid var(--md-default-fg-color--lightest); border-radius: 6px; background: var(--md-code-bg-color); color: var(--md-default-fg-color); text-decoration: none;">
+<div style="display: block; padding: 1.25rem; border: 1px solid var(--md-default-fg-color--lightest); border-radius: 6px; background: var(--md-code-bg-color);">
 <strong>Presentación · AWS Fundamentals</strong>
 <p>La presentación del curso estará disponible próximamente.</p>
-</a>
+</div>
 </div>
