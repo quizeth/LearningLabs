@@ -306,16 +306,17 @@ No añadas otras reglas de entrada:
 
 ### Paso 3 – Permitir acceso desde EC2
 
-1. Abre el Security Group asociado a RDS.
+1. En **Connectivity & security**, selecciona el ID del Security Group asociado a RDS para abrirlo en la consola de EC2.
 2. Selecciona **Edit inbound rules**.
-3. Añade una regla:
+3. Si aparece una regla entrante con origen **My IP** o una dirección IPv4 pública, pulsa **Delete** en esa fila. Esa regla permite el acceso desde tu equipo y no es necesaria para esta práctica.
+4. Añade esta regla:
 
 | Tipo | Puerto | Origen |
 |---|---|---|
 | MySQL/Aurora | 3306 | ID del Security Group de EC2 (`sg-...`) |
 
-4. Si el Security Group contiene una regla entrante que permite acceso desde una dirección IP pública (**My IP**), elimínala.
-5. Guarda las reglas.
+5. Comprueba que la regla de MySQL permite el tráfico únicamente desde el Security Group de EC2.
+6. Selecciona **Save rules**. No cambies las reglas de salida.
 
 !!! tip "Selecciona el Security Group de EC2"
     En **Source**, selecciona el Security Group de EC2 y confirma que coincide con el ID `sg-...` que copiaste. No uses una dirección IP ni `0.0.0.0/0`.
@@ -501,12 +502,37 @@ Después de que EC2 y RDS hayan desaparecido, elimina los Security Groups creado
 
 Si AWS indica que un Security Group sigue asociado a un recurso, confirma que la instancia EC2 o RDS correspondiente ya está eliminada y vuelve a intentarlo.
 
+### Paso 4 – Buscar recursos restantes con AWS Resource Explorer
+
+AWS Resource Explorer sirve para localizar recursos y abrirlos en la consola del servicio correspondiente; no los elimina directamente.
+
+1. En la búsqueda de AWS Management Console, escribe `Resource Explorer` y abre el servicio.
+2. Mantén seleccionada la Región asignada al laboratorio.
+3. En el campo de búsqueda, escribe la consulta siguiente y sustituye `<código-de-región>` por el código de la Región asignada (por ejemplo, `eu-north-1`):
+
+   `service:ec2 region:<código-de-región>`
+
+4. Revisa los resultados de Amazon EC2 y busca únicamente la instancia `app-server` y el Security Group cuyo ID anotaste.
+5. Repite la búsqueda con:
+
+   `service:rds region:<código-de-región>`
+
+6. Busca `customer-db` entre los resultados.
+7. Si encuentras alguno de esos recursos, abre su resultado para ir a la consola del servicio y elimínalo allí siguiendo los pasos anteriores.
+
+!!! warning "No elimines recursos predeterminados"
+    Elimina solo los recursos creados para este laboratorio. No elimines la VPC predeterminada, sus subredes ni el Security Group predeterminado.
+
+!!! note "Resultados y actualización de Resource Explorer"
+    Resource Explorer puede tardar en reflejar un cambio y los resultados dependen de la vista y los permisos disponibles. Si un recurso aparece después de eliminarlo, comprueba su estado en la consola EC2 o Aurora and RDS; si no aparece, confirma igualmente la limpieza en esas consolas.
+
 ### Verificación
 
 Confirma que:
 
 - no existen instancias EC2 activas;
 - no existen instancias RDS activas;
+- no existen Security Groups creados para este laboratorio;
 - no existen recursos RDS o EC2 creados específicamente para este laboratorio;
 - el entorno ha vuelto a su estado inicial.
 
@@ -527,4 +553,5 @@ Después de completar este laboratorio puedes:
 - [Amazon RDS — Crear una base de datos MySQL](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_CreateDBInstance.html)
 - [Amazon EC2 — Conectarse a una instancia Linux](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/connect.html)
 - [Amazon EC2 Instance Connect](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-connect-methods.html)
+- [AWS Resource Explorer — Buscar recursos](https://docs.aws.amazon.com/resource-explorer/latest/userguide/using-search.html)
 - [AWS — Precios de AWS Free Tier](https://aws.amazon.com/free/)
