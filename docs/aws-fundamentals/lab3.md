@@ -25,7 +25,7 @@ Al finalizar este laboratorio podrás:
 
 Una organización necesita conceder a un miembro del equipo acceso de solo lectura a Amazon S3. El equipo quiere asignar permisos por grupo, comprobar qué acciones permite una política y reducirlos al mínimo necesario.
 
-Crearás un grupo y un usuario de prueba sin credenciales de inicio de sesión. Usarás IAM Policy Simulator para evaluar los permisos sin ejecutar acciones reales en AWS.
+Al revisar el caso, el equipo confirma que el usuario solo necesita ver los nombres de los buckets, no leer sus objetos. Crearás un grupo y un usuario de prueba sin credenciales de inicio de sesión. Usarás IAM Policy Simulator para evaluar los permisos sin ejecutar acciones reales en AWS.
 
 ## Información del entorno
 
@@ -169,12 +169,14 @@ IAM Policy Simulator evalúa permisos sin enviar solicitudes a S3 ni cambiar rec
 ### Paso 2 – Elegir acciones de Amazon S3
 
 1. En la lista de servicios, selecciona **Amazon S3**.
-2. Añade estas acciones:
+2. Selecciona estas acciones. En el selector pueden aparecer sin el prefijo `s3:`:
 
-   - `s3:ListAllMyBuckets`
-   - `s3:GetObject`
-   - `s3:CreateBucket`
-   - `s3:DeleteObject`
+   | Nombre en el selector | Acción IAM |
+   |---|---|
+   | `ListAllMyBuckets` | `s3:ListAllMyBuckets` |
+   | `GetObject` | `s3:GetObject` |
+   | `CreateBucket` | `s3:CreateBucket` |
+   | `DeleteObject` | `s3:DeleteObject` |
 
 3. Para los recursos, selecciona `*` (todos los recursos) si el simulador lo solicita.
 4. Selecciona **Run simulation**.
