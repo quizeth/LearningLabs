@@ -53,6 +53,9 @@ Implementarás este escenario utilizando Amazon VPC, Amazon EC2 y Amazon RDS.
 
     Mantén solo los recursos necesarios, completa la limpieza y revisa AWS Billing & Cost Management antes de salir.
 
+!!! note "Valores predeterminados"
+    Deja todos los valores que no se indiquen expresamente en las instrucciones con sus valores predeterminados.
+
 ---
 
 ## Tarea 1 – Crear una instancia Amazon RDS
@@ -70,13 +73,13 @@ Por este motivo comenzarás el laboratorio creando la base de datos y continuar�
 
 3. Selecciona **Aurora and RDS**.
 4. En el panel de navegación, selecciona **Databases**.
-5. Selecciona **Create database**.
-6. En el método de creación, selecciona **Standard create**.
+5. Desde **Create with full configuration**, selecciona **Create database**.
 
 ### Paso 2 – Seleccionar el motor
 
 1. En **Engine type**, selecciona **MySQL**.
 2. Mantén la versión predeterminada recomendada por AWS.
+3. En **Choose a database creation method**, selecciona **Full configuration**.
 
 ### Paso 3 – Seleccionar la plantilla
 
