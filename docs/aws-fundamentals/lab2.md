@@ -249,24 +249,36 @@ Identifica:
 
 ### Paso 3 – Configurar el Security Group
 
-Selecciona **Create security group**.
+En **Network settings**, dentro de **Firewall (security groups)**:
 
-Nombre: `app-server-sg`
+1. Deja seleccionada la opción **Create security group**.
+2. La consola asigna un nombre automáticamente, por ejemplo `launch-wizard-2`. En esta interfaz no hay un campo para cambiarlo; puedes dejar ese nombre.
+3. En **Allow SSH traffic from**, deja activada la casilla de SSH.
+4. Abre el selector de origen que aparece a su derecha. Si muestra **Anywhere** (`0.0.0.0/0`), cámbialo a **My IP**.
 
-Reglas:
+El resultado debe ser:
 
 | Tipo | Puerto | Origen |
 |---|---|---|
 | SSH | 22 | My IP |
 
+No añadas otras reglas de entrada:
+
+- Deja desactivado **Allow HTTP traffic from the internet**.
+- Deja desactivado **Allow HTTPS traffic from the internet**.
+
 !!! warning "No necesitas HTTP"
-    Este laboratorio se conecta por SSH y MySQL. No agregues una regla HTTP salvo que quieras comprobar una aplicación web adicional.
+    La instancia solo se utilizará para conectarse a RDS. No se instalará un servidor web, así que no hace falta permitir tráfico HTTP ni HTTPS.
+
+!!! warning "No dejes SSH abierto a todo Internet"
+    **Anywhere** (`0.0.0.0/0`) permite intentos de conexión SSH desde cualquier dirección IP. Usa **My IP** para limitar el acceso a tu dirección pública actual.
 
 ### Paso 4 – Lanzar la instancia
 
 1. Selecciona **Launch Instance**.
 2. Espera a que el estado sea **Running**.
 3. Comprueba que la instancia tiene una **Public IPv4 address**.
+4. En los detalles de la instancia, abre **Security** y copia el **Security group ID** (`sg-...`). Lo necesitarás en la Tarea 5.
 
 ### Resultado esperado
 
@@ -274,7 +286,7 @@ Reglas:
 
 ✅ Se ha asignado una dirección IP pública.
 
-✅ El Security Group app-server-sg ha sido creado.
+✅ Se ha creado un Security Group con un nombre generado por AWS y se ha limitado SSH a **My IP**.
 
 ---
 
@@ -298,17 +310,15 @@ Reglas:
 2. Selecciona **Edit inbound rules**.
 3. Añade una regla:
 
-| Tipo | Puerto |
-|---|---|
-| MySQL/Aurora | 3306 |
-
-Origen: `app-server-sg`
+| Tipo | Puerto | Origen |
+|---|---|---|
+| MySQL/Aurora | 3306 | ID del Security Group de EC2 (`sg-...`) |
 
 4. Si el Security Group contiene una regla entrante que permite acceso desde una dirección IP pública (**My IP**), elimínala.
 5. Guarda las reglas.
 
 !!! tip "Selecciona el Security Group de EC2"
-    En **Source**, selecciona `app-server-sg` en la lista de Security Groups de la misma VPC. No escribas el nombre como una dirección IP ni uses `0.0.0.0/0`.
+    En **Source**, selecciona el Security Group de EC2 y confirma que coincide con el ID `sg-...` que copiaste. No uses una dirección IP ni `0.0.0.0/0`.
 
 !!! warning "No utilices 0.0.0.0/0"
 
@@ -486,7 +496,7 @@ SELECT * FROM customers;
 Después de que EC2 y RDS hayan desaparecido, elimina los Security Groups creados para el laboratorio:
 
 1. Abre Amazon EC2 y selecciona **Security Groups**.
-2. Elimina `app-server-sg`.
+2. Busca el Security Group de EC2 por el ID `sg-...` que anotaste y elimínalo.
 3. Elimina `customer-db-sg`.
 
 Si AWS indica que un Security Group sigue asociado a un recurso, confirma que la instancia EC2 o RDS correspondiente ya está eliminada y vuelve a intentarlo.
