@@ -156,9 +156,7 @@ Comprueba:
 
 ### Paso 1 – Abrir Amazon VPC
 
-1. En la barra de búsqueda escribe:
-
-   `VPC`
+1. En la barra de búsqueda escribe: `VPC`
 
 2. Selecciona **Amazon VPC**.
 
@@ -178,6 +176,10 @@ Identifica:
 !!! note "¿Qué es una VPC?"
 
     Una Amazon VPC es una red virtual aislada donde se implementan recursos AWS.
+
+    - **VPC ID**: identificador único que permite distinguir esta VPC de las demás.
+    - **State**: estado actual de la VPC; para una VPC lista para usar debe aparecer **Available**.
+    - **IPv4 CIDR**: rango de direcciones IPv4 asignado a la VPC, expresado en formato CIDR.
 
 ### Resultado esperado
 
@@ -209,6 +211,10 @@ Identifica:
 
     Las subredes permiten distribuir recursos entre distintas Availability Zones.
 
+    - **Availability Zone**: ubicación aislada dentro de una Región de AWS donde reside la subred.
+    - **CIDR Block**: rango de direcciones IP asignado a la subred; forma parte del rango de la VPC.
+    - **VPC asociada**: VPC a la que pertenece la subred y cuyos recursos de red comparte.
+
 !!! note "Security Groups"
 
     Los Security Groups actúan como firewalls virtuales que permiten o bloquean tráfico.
@@ -225,9 +231,7 @@ Identifica:
 
 ### Paso 1 – Abrir Amazon EC2
 
-1. Busca:
-
-   `EC2`
+1. Busca:   `EC2`
 
 2. Selecciona **Amazon EC2**.
 3. Selecciona **Launch Instance**.
@@ -247,9 +251,7 @@ Identifica:
 
 Selecciona **Create security group**.
 
-Nombre:
-
-`app-server-sg`
+Nombre: `app-server-sg`
 
 Reglas:
 
@@ -281,9 +283,7 @@ Reglas:
 ### Paso 1 – Comprobar que RDS está disponible
 
 1. Vuelve a **Aurora and RDS** y abre **Databases**.
-2. Comprueba que el estado es:
-
-   `Available`
+2. Comprueba que el estado es:   `Available`
 
    El aprovisionamiento puede tardar varios minutos.
 
@@ -302,9 +302,7 @@ Reglas:
 |---|---|
 | MySQL/Aurora | 3306 |
 
-Origen:
-
-`app-server-sg`
+Origen: `app-server-sg`
 
 4. Si el Security Group contiene una regla entrante que permite acceso desde una dirección IP pública (**My IP**), elimínala.
 5. Guarda las reglas.
