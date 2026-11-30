@@ -19,7 +19,7 @@ hide:
 
 -   **Lab 01 · Trabajar con objetos en Amazon S3**
 
-    Crea un bucket, trabaja con objetos privados, utiliza S3 Versioning y comprueba el acceso temporal mediante una presigned URL.
+    Crea un bucket privado, carga y recupera objetos, conserva versiones y genera una URL prefirmada para compartir temporalmente un objeto.
 
     [Abrir laboratorio](lab1.md)
 

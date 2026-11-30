@@ -17,7 +17,6 @@ Al finalizar este laboratorio podrás:
     |---|---|
     | Tiempo estimado | 40 minutos |
     | Dificultad | Beginner |
-    | Nivel de audiencia | 200 |
     | Prerrequisitos | Cuenta AWS Free plan activa<br>Acceso a AWS Management Console<br>Conocimientos básicos de object storage |
     | Entorno | AWS Management Console · Amazon S3 · Región asignada al proyecto |
 
