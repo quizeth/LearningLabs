@@ -16,7 +16,7 @@ hide:
 ## Laboratorios
 
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 1rem;">
-<a href="lab1.md" style="display: block; padding: 1.25rem; border: 1px solid var(--md-default-fg-color--lightest); border-radius: 6px; background: var(--md-code-bg-color); color: var(--md-default-fg-color); text-decoration: none;">
+<a href="lab1/" style="display: block; padding: 1.25rem; border: 1px solid var(--md-default-fg-color--lightest); border-radius: 6px; background: var(--md-code-bg-color); color: var(--md-default-fg-color); text-decoration: none;">
 <strong>Lab 01 · Trabajar con objetos en Amazon S3</strong>
 <p>Crea un bucket privado, carga y recupera objetos, conserva versiones y genera una URL prefirmada para compartir temporalmente un objeto.</p>
 <strong>Abrir laboratorio</strong>
