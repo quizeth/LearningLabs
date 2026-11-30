@@ -21,6 +21,11 @@ hide:
 <p>Crea un bucket privado, carga y recupera objetos, conserva versiones y genera una URL prefirmada para compartir temporalmente un objeto.</p>
 <strong>Abrir laboratorio</strong>
 </a>
+<a href="https://quizeth.github.io/LearningLabs/aws-fundamentals/lab2/" style="display: block; padding: 1.25rem; border: 1px solid var(--md-default-fg-color--lightest); border-radius: 6px; background: var(--md-code-bg-color); color: var(--md-default-fg-color); text-decoration: none;">
+<strong>Lab 02 · Networking y bases de datos en AWS</strong>
+<p>Explora una VPC y sus subredes, crea una base de datos privada con Amazon RDS y establece una conexión segura desde una instancia Amazon EC2.</p>
+<strong>Abrir laboratorio</strong>
+</a>
 </div>
 
 !!! info "Entorno"

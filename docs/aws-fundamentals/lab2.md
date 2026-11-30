@@ -1,0 +1,501 @@
+# Lab 02 – Networking y bases de datos en AWS
+
+## Objetivos
+
+Al finalizar este laboratorio podrás:
+
+- Explorar una Amazon VPC y sus subredes.
+- Comprender el propósito de los Security Groups.
+- Crear una base de datos administrada con Amazon RDS.
+- Crear una instancia Amazon EC2.
+- Configurar conectividad segura entre EC2 y RDS.
+- Ejecutar consultas SQL sencillas sobre una base de datos MySQL.
+- Eliminar correctamente todos los recursos creados.
+
+## Información del laboratorio
+
+!!! info "Información del laboratorio"
+    | Elemento | Valor |
+    |---|---|
+    | Tiempo estimado | 45 minutos |
+    | Dificultad | Beginner |
+    | Prerrequisitos | Cuenta AWS activa<br>Acceso a AWS Management Console<br>Conocimientos básicos de servicios cloud |
+    | Entorno | AWS Management Console · Amazon VPC · Amazon EC2 · Amazon RDS · Región asignada al proyecto |
+
+## Escenario
+
+Una empresa está desarrollando una aplicación para gestionar información de clientes.
+
+La aplicación se ejecutará en una instancia Amazon EC2 y almacenará información en una base de datos MySQL administrada por AWS.
+
+Por motivos de seguridad, la base de datos no debe estar accesible desde Internet. Únicamente la aplicación podrá conectarse a ella.
+
+Implementarás este escenario utilizando Amazon VPC, Amazon EC2 y Amazon RDS.
+
+## Información del entorno
+
+!!! info "Información del entorno"
+    | Elemento | Valor |
+    |---|---|
+    | Inicio de sesión | Cuenta individual AWS Free plan |
+    | Herramientas y versiones | Navegador web · AWS Management Console · Amazon Linux 2023 |
+    | Recursos iniciales | Ninguno |
+
+!!! info "Región del proyecto"
+    Utiliza durante todo el laboratorio la Región asignada a tu proyecto.
+
+    Si utilizas la nueva experiencia de AWS, comprueba la Región en AWS Settings antes de crear recursos.
+
+    No cambies manualmente a otra Región durante el laboratorio.
+
+!!! warning "Costes y eliminaciones"
+    Este laboratorio utiliza recursos que pueden superar la oferta gratuita según el tipo de cuenta, la antigüedad de la cuenta y el uso.
+
+    Mantén solo los recursos necesarios, completa la limpieza y revisa AWS Billing & Cost Management antes de salir.
+
+---
+
+## Tarea 1 – Crear una instancia Amazon RDS
+
+Amazon RDS puede tardar varios minutos en aprovisionarse.
+
+Por este motivo comenzarás el laboratorio creando la base de datos y continuarás con las tareas de networking mientras AWS completa el despliegue.
+
+### Paso 1 – Abrir Amazon RDS
+
+1. En AWS Management Console selecciona la barra de búsqueda.
+2. Escribe:
+
+   `RDS`
+
+3. Selecciona **Amazon RDS**.
+4. En la página principal selecciona **Create database**.
+
+### Paso 2 – Seleccionar el motor
+
+1. En **Engine type**, selecciona:
+
+   `MySQL`
+
+2. Mantén la versión predeterminada recomendada por AWS.
+3. Conserva **MySQL Community** como edición.
+
+### Paso 3 – Seleccionar la plantilla
+
+1. En **Templates**, selecciona:
+
+   `Free tier`
+
+### Paso 4 – Configurar la instancia
+
+| Parámetro | Valor |
+|---|---|
+| DB instance identifier | customer-db |
+| Master username | admin |
+| Master password | Contraseña definida por el alumno |
+| DB instance class | Burstable classes · db.t3.micro, si está disponible |
+| Storage type | General Purpose SSD (gp3) |
+
+!!! tip "Guarda la contraseña"
+    La utilizarás posteriormente para conectarte desde Amazon EC2.
+
+!!! warning "Contraseña"
+    Usa una contraseña de al menos ocho caracteres que contenga mayúsculas, minúsculas, números y símbolos permitidos.
+
+    No uses espacios ni caracteres como `/`, `"` o `@`.
+
+### Paso 5 – Configuración de conectividad
+
+Comprueba:
+
+| Parámetro | Valor |
+|---|---|
+| VPC | Default VPC |
+| DB subnet group | Default |
+| Public access | No |
+| VPC security group | Create new |
+| New VPC security group name | customer-db-sg |
+
+!!! warning "No habilites acceso público"
+    La base de datos debe permanecer privada durante todo el laboratorio.
+
+!!! note "Configuración adicional"
+    En **Additional configuration**, puedes mantener los valores predeterminados.
+
+    No habilites **Deletion protection** y desactiva cualquier opción que duplique o amplíe significativamente el almacenamiento o el monitoreo.
+
+### Paso 6 – Crear la base de datos
+
+1. Desplázate al final de la página.
+2. Selecciona **Create database**.
+
+### Resultado esperado
+
+✅ La instancia aparece en Amazon RDS.
+
+✅ El estado muestra **Creating**.
+
+✅ AWS inicia el aprovisionamiento de la base de datos.
+
+---
+
+## Tarea 2 – Explorar la Amazon VPC predeterminada
+
+### Paso 1 – Abrir Amazon VPC
+
+1. En la barra de búsqueda escribe:
+
+   `VPC`
+
+2. Selecciona **Amazon VPC**.
+
+### Paso 2 – Revisar las VPC
+
+1. En el panel izquierdo selecciona **Your VPCs**.
+2. Localiza la VPC marcada como **Default**.
+
+### Paso 3 – Revisar la configuración
+
+Identifica:
+
+- VPC ID
+- State
+- IPv4 CIDR
+
+!!! note "¿Qué es una VPC?"
+
+    Una Amazon VPC es una red virtual aislada donde se implementan recursos AWS.
+
+### Resultado esperado
+
+✅ Existe una VPC predeterminada.
+
+✅ La VPC dispone de direccionamiento IP privado.
+
+---
+
+## Tarea 3 – Explorar subredes y Security Groups
+
+### Paso 1 – Revisar las subredes
+
+1. En el panel izquierdo selecciona **Subnets**.
+2. Revisa las subredes disponibles.
+
+Identifica:
+
+- Availability Zone
+- CIDR Block
+- VPC asociada
+
+### Paso 2 – Revisar Security Groups
+
+1. En el panel izquierdo selecciona **Security Groups**.
+2. Localiza el Security Group predeterminado de la VPC.
+
+!!! note "Subredes"
+
+    Las subredes permiten distribuir recursos entre distintas Availability Zones.
+
+!!! note "Security Groups"
+
+    Los Security Groups actúan como firewalls virtuales que permiten o bloquean tráfico.
+
+### Resultado esperado
+
+✅ Existen varias subredes dentro de la VPC.
+
+✅ Existe al menos un Security Group asociado a la VPC.
+
+---
+
+## Tarea 4 – Crear una instancia Amazon EC2
+
+### Paso 1 – Abrir Amazon EC2
+
+1. Busca:
+
+   `EC2`
+
+2. Selecciona **Amazon EC2**.
+3. Selecciona **Launch Instance**.
+
+### Paso 2 – Configuración básica
+
+| Parámetro | Valor |
+|---|---|
+| Name | app-server |
+| AMI | Amazon Linux 2023 |
+| Instance type | t2.micro o t3.micro |
+| Key Pair | Proceed without a key pair |
+| Network settings | Default VPC |
+| Auto-assign public IP | Enable |
+
+### Paso 3 – Configurar el Security Group
+
+Selecciona **Create security group**.
+
+Nombre:
+
+`app-server-sg`
+
+Reglas:
+
+| Tipo | Puerto | Origen |
+|---|---|---|
+| SSH | 22 | My IP |
+
+!!! warning "No necesitas HTTP"
+    Este laboratorio se conecta por SSH y MySQL. No agregues una regla HTTP salvo que quieras comprobar una aplicación web adicional.
+
+### Paso 4 – Lanzar la instancia
+
+1. Selecciona **Launch Instance**.
+2. Espera a que el estado sea **Running**.
+3. Comprueba que la instancia tiene una **Public IPv4 address**.
+
+### Resultado esperado
+
+✅ La instancia EC2 está en ejecución.
+
+✅ Se ha asignado una dirección IP pública.
+
+✅ El Security Group app-server-sg ha sido creado.
+
+---
+
+## Tarea 5 – Configurar conectividad entre EC2 y RDS
+
+### Paso 1 – Comprobar que RDS está disponible
+
+1. Vuelve a Amazon RDS.
+2. Comprueba que el estado es:
+
+   `Available`
+
+   El aprovisionamiento puede tardar varios minutos.
+
+### Paso 2 – Abrir la configuración de conectividad
+
+1. Selecciona la instancia RDS.
+2. Abre **Connectivity & security**.
+
+### Paso 3 – Permitir acceso desde EC2
+
+1. Abre el Security Group asociado a RDS.
+2. Selecciona **Edit inbound rules**.
+3. Añade una regla:
+
+| Tipo | Puerto |
+|---|---|
+| MySQL/Aurora | 3306 |
+
+Origen:
+
+`app-server-sg`
+
+4. Guarda las reglas.
+
+!!! warning "No utilices 0.0.0.0/0"
+
+    La base de datos debe aceptar conexiones únicamente desde la instancia EC2.
+
+### Resultado esperado
+
+✅ EC2 puede acceder a RDS.
+
+✅ RDS continúa siendo privada.
+
+---
+
+## Tarea 6 – Conectarse a la base de datos
+
+### Paso 1 – Abrir EC2 Instance Connect
+
+1. Abre Amazon EC2.
+2. Selecciona la instancia app-server.
+3. Selecciona **Connect**.
+4. Selecciona **EC2 Instance Connect**.
+5. Selecciona **Connect**.
+
+### Paso 2 – Instalar el cliente MySQL
+
+```bash
+sudo dnf update -y
+sudo dnf install mariadb105 -y
+```
+
+Si Amazon indica que el nombre del paquete no existe, prueba:
+
+```bash
+sudo dnf install mariadb -y
+```
+
+### Paso 3 – Obtener el endpoint de RDS
+
+1. Vuelve a Amazon RDS.
+2. Copia el valor **Endpoint**.
+
+### Paso 4 – Conectarse
+
+```bash
+mysql --host=ENDPOINT_RDS --port=3306 --user=admin --password
+```
+
+Introduce la contraseña configurada previamente.
+
+### Resultado esperado
+
+✅ La conexión se establece correctamente.
+
+✅ Aparece el prompt de MySQL.
+
+---
+
+## Tarea 7 – Crear datos de prueba
+
+### Paso 1 – Crear la base de datos
+
+```sql
+CREATE DATABASE appdb;
+```
+
+### Paso 2 – Seleccionar la base de datos
+
+```sql
+USE appdb;
+```
+
+### Paso 3 – Crear una tabla
+
+```sql
+CREATE TABLE customers (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    name VARCHAR(100)
+);
+```
+
+### Paso 4 – Insertar un registro
+
+```sql
+INSERT INTO customers (name)
+VALUES ('Ana');
+```
+
+### Paso 5 – Consultar la información
+
+```sql
+SELECT * FROM customers;
+```
+
+### Resultado esperado
+
+✅ La tabla ha sido creada.
+
+✅ Existe al menos un registro.
+
+✅ La consulta devuelve resultados.
+
+---
+
+## Validación
+
+### Comprobación 1 – Networking
+
+**Resultado esperado**
+
+EC2 y RDS utilizan la misma VPC.
+
+**Método de verificación**
+
+Revisar la configuración de red de ambos recursos.
+
+### Comprobación 2 – Seguridad
+
+**Resultado esperado**
+
+RDS no tiene acceso público.
+
+**Método de verificación**
+
+Revisar el valor Public access.
+
+### Comprobación 3 – Conectividad
+
+**Resultado esperado**
+
+EC2 puede conectarse a RDS mediante MySQL.
+
+**Método de verificación**
+
+Conexión exitosa desde EC2 Instance Connect.
+
+### Comprobación 4 – Datos
+
+**Resultado esperado**
+
+La tabla customers contiene registros.
+
+**Método de verificación**
+
+```sql
+SELECT * FROM customers;
+```
+
+---
+
+## Limpieza
+
+!!! warning "Realiza estos pasos únicamente cuando se indique"
+
+    Mantener instancias EC2 o RDS activas puede generar costes.
+
+### Paso 1 – Eliminar EC2
+
+1. Selecciona la instancia `app-server`.
+2. Selecciona **Instance state** → **Terminate instance**.
+3. Confirma la terminación.
+4. Espera a que el estado sea **Terminated**.
+
+### Paso 2 – Eliminar RDS
+
+1. Selecciona la instancia RDS.
+2. Selecciona **Actions** → **Delete**.
+3. Desactiva **Create final snapshot**.
+4. Desmarca **Retain automated backups**.
+5. Confirma la eliminación escribiendo `delete me`.
+6. Si AWS solicita confirmación adicional, confírmala.
+
+### Paso 3 – Eliminar los Security Groups
+
+Después de que EC2 y RDS hayan desaparecido:
+
+1. Abre Amazon EC2 y selecciona **Security Groups**.
+2. Elimina `app-server-sg`.
+3. Abre Amazon RDS, selecciona el Security Group `customer-db-sg` desde **Connectivity & security** y elimínalo si AWS permite hacerlo.
+
+### Verificación
+
+Confirma que:
+
+- no existen instancias EC2 activas;
+- no existen instancias RDS activas;
+- no existen recursos RDS o EC2 creados específicamente para este laboratorio;
+- el entorno ha vuelto a su estado inicial.
+
+## Ideas clave
+
+Después de completar este laboratorio puedes:
+
+- Comprender el propósito de Amazon VPC.
+- Identificar el papel de las subredes.
+- Utilizar Security Groups para controlar el tráfico.
+- Implementar una base de datos administrada con Amazon RDS.
+- Conectar una aplicación ejecutándose en EC2 con una base de datos privada.
+
+## Recursos adicionales
+
+- [Amazon VPC — ¿Qué es Amazon VPC?](https://docs.aws.amazon.com/vpc/latest/userguide/what-is-amazon-vpc.html)
+- [Amazon RDS — Crear una base de datos MySQL](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_CreateDBInstance.html)
+- [Amazon EC2 — Conectarse a una instancia Linux](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/connect.html)
+- [Amazon EC2 Instance Connect](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-connect-methods.html)
+- [AWS — Precios de AWS Free Tier](https://aws.amazon.com/free/)
