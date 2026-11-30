@@ -5,7 +5,7 @@ hide:
 
 # AWS Fundamentals
 
-<p style="margin-top: -0.5rem; color: var(--md-default-fg-color--light);"><small>Sesión 1</small></p>
+<p style="margin-top: -0.5rem; color: var(--md-default-fg-color--light);
 
 ## 💡 Antes de empezar
 
@@ -29,8 +29,6 @@ hide:
     Utiliza la Región asignada a tu AWS Project durante toda la actividad.
 
 ## Recursos
-
-### Recursos del curso
 
 <div class="grid cards" markdown>
 
