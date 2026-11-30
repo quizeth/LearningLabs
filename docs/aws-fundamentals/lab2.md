@@ -145,6 +145,11 @@ Comprueba:
 
 ✅ AWS inicia el aprovisionamiento de la base de datos.
 
+!!! tip "Continúa mientras se aprovisiona RDS"
+    Al terminar la Tarea 1, puedes abrir una ventana nueva de AWS Management Console y realizar la Tarea 2 mientras la instancia RDS se aprovisiona.
+
+    Cuando el estado cambie a **Available**, vuelve a la Tarea 5.
+
 ---
 
 ## Tarea 2 – Explorar la Amazon VPC predeterminada
