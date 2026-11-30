@@ -1,0 +1,14 @@
+INHERIT: mkdocs-course-base.yml
+
+site_name: M365 Copilot para profesionales | LearningLabs
+site_url: https://quizeth.github.io/LearningLabs/ia-copilot-profesionales/
+docs_dir: docs/ia-copilot-profesionales
+site_dir: site/ia-copilot-profesionales
+
+nav:
+  - Presentación del curso: index.md
+  - Recursos del curso: recursos/index.md
+  - Primeros pasos con Microsoft 365 Copilot Chat: lab1.md
+  - Técnicas de prompting aplicadas a datos de proyecto: lab2.md
+  - Análisis documental con Cuadernos de Copilot: lab3.md
+  - Crear y probar un agente con Microsoft 365 Copilot: lab4.md

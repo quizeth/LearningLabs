@@ -1,0 +1,20 @@
+INHERIT: mkdocs.yml
+
+exclude_docs: README.md
+extra_css: []
+
+theme:
+  logo: null
+  palette:
+    - scheme: default
+      primary: brown
+      accent: brown
+      toggle:
+        icon: material/weather-night
+        name: Activar modo oscuro
+    - scheme: slate
+      primary: brown
+      accent: brown
+      toggle:
+        icon: material/weather-sunny
+        name: Activar modo claro

@@ -1,0 +1,11 @@
+INHERIT: mkdocs-course-base.yml
+
+site_name: "Terraform: Despliegues prácticos e infraestructuras complejas | LearningLabs"
+site_url: https://quizeth.github.io/LearningLabs/terraform-despliegues-practicos/
+docs_dir: docs/terraform-despliegues-practicos
+site_dir: site/terraform-despliegues-practicos
+
+nav:
+  - Presentación del curso: index.md
+  - Guía del alumno · Sesión 2: guia-alumno.md
+  - Script Terraform de la práctica: terraform-script.md

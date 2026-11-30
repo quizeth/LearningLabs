@@ -1,0 +1,10 @@
+INHERIT: mkdocs-course-base.yml
+
+site_name: Optimización SQL y Unity en Databricks | LearningLabs
+site_url: https://quizeth.github.io/LearningLabs/optimizacion-databricks/
+docs_dir: docs/optimizacion-databricks
+site_dir: site/optimizacion-databricks
+
+nav:
+  - Presentación del curso: index.md
+  - Optimización SQL y gobierno con Unity Catalog: lab1.md

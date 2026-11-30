@@ -1,0 +1,26 @@
+INHERIT: mkdocs-course-base.yml
+
+site_name: AB-410 | LearningLabs
+site_url: https://quizeth.github.io/LearningLabs/ab-410/
+docs_dir: docs/ab-410
+site_dir: site/ab-410
+
+nav:
+  - Presentación del curso: index.md
+  - Materiales teóricos: materiales-teoricos.md
+  - Laboratorios: laboratorios/index.md
+  - Guías de laboratorio:
+      - Lab 00 · Set up your lab environment: laboratorios/Lab00-Environment-Setup.md
+      - Lab 01 · Write and test prompts: laboratorios/Lab01-Write-and-Test-Prompts.md
+      - Lab 02 · Use AI-powered Plans: laboratorios/Lab02-Use-Plans-to-Design-a-Solution.md
+      - Lab 03 · Build the Dataverse data model: laboratorios/Lab03-Build-Data-Model.md
+      - Lab 04 · Configure security roles: laboratorios/Lab04-Configure-Security-Roles.md
+      - Lab 05 · Build a canvas app: laboratorios/Lab05-Build-Canvas-App.md
+      - Lab 06 · Build a model-driven app: laboratorios/Lab06-Build-Model-Driven-App.md
+      - Lab 07 · Create a Power Pages portal: laboratorios/Lab07-Create-Power-Pages-Portal.md
+      - Lab 08 · Automate a cloud flow: laboratorios/Lab08-Automate-Cloud-Flow.md
+      - Lab 09 · Build an approval flow: laboratorios/Lab09-Build-Approval-Flow.md
+      - Lab 10 · Use AI Builder grounded prompts: laboratorios/Lab10-AI-Builder-Grounded-Prompts.md
+      - Lab 11 · Build a Copilot Studio agent: laboratorios/Lab11-Embed-Copilot-Studio-Agent.md
+  - Soluciones: laboratorios/soluciones/index.md
+  - Credenciales de Microsoft Applied Skills: credenciales.md

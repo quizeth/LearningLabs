@@ -34,6 +34,11 @@ jobs:
       - name: Build site
         run: |
           mkdocs build
+          mkdocs build --config-file mkdocs-ia-copilot.yml
+          mkdocs build --config-file mkdocs-databricks.yml
+          mkdocs build --config-file mkdocs-terraform.yml
+          mkdocs build --config-file mkdocs-ab-410.yml
+          mkdocs build --config-file mkdocs-aws.yml
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3

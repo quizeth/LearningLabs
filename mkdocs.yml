@@ -3,6 +3,9 @@ site_description: Laboratorios y recursos de aprendizaje en datos, IA y tecnolog
 site_author: Carmela Quijano
 site_url: https://quizeth.github.io/LearningLabs/
 
+exclude_docs: |
+  aws-fundamentals/**
+
 theme:
   name: material
   logo: assets/isotipo LearningLabs.png

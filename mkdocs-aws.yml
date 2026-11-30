@@ -1,0 +1,14 @@
+INHERIT: mkdocs-course-base.yml
+
+site_name: AWS Fundamentals | LearningLabs
+site_url: https://quizeth.github.io/LearningLabs/aws-fundamentals/
+docs_dir: docs/aws-fundamentals
+site_dir: site/aws-fundamentals
+
+exclude_docs: |
+  README.md
+  mkdocs-nav.yml
+
+nav:
+  - Inicio: index.md
+  - Lab 01 — Trabajar con objetos en Amazon S3: lab1.md
