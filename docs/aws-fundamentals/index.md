@@ -5,7 +5,7 @@ hide:
 
 # AWS Fundamentals
 
-<p style="margin-top: -0.5rem; color: var(--md-default-fg-color--light);"><small>Fundamentos de almacenamiento, redes, bases de datos e identidad en AWS</small></p>
+<p style="margin-top: -0.5rem; color: var(--md-default-fg-color--light);"><small></small></p>
 
 ## 💡 Antes de empezar
 
