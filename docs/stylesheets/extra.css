@@ -12,6 +12,7 @@
 [data-md-color-scheme="slate"] {
   --labs-muted: #cbd5e1;
   --labs-card-bg: #1e293b;
+  --labs-card-fg: #e2e8f0;
   --labs-card-border: rgba(255, 255, 255, .10);
   --labs-card-shadow: rgba(0, 0, 0, .20);
   --labs-card-shadow-hover: rgba(0, 0, 0, .35);
@@ -22,6 +23,7 @@
 
 [data-md-color-scheme="default"] {
   --labs-card-bg: white;
+  --labs-card-fg: #334155;
   --labs-card-border: rgba(0, 0, 0, .06);
   --labs-card-shadow: rgba(0, 0, 0, .04);
   --labs-card-shadow-hover: rgba(0, 0, 0, .08);
@@ -101,11 +103,29 @@
   border: 1px solid var(--labs-card-border);
 
   background: var(--labs-card-bg);
+  color: var(--labs-card-fg);
 
   box-shadow:
       0 2px 8px var(--labs-card-shadow);
 
   transition: all .25s ease;
+}
+
+.md-typeset .grid.cards > ul > li strong {
+  color: var(--labs-card-fg);
+}
+
+.md-typeset .grid.cards > ul > li p,
+.md-typeset .grid.cards > ul > li a {
+  color: var(--labs-card-fg);
+}
+
+[data-md-color-scheme="default"] .md-typeset .grid.cards > ul > li a {
+  color: #A34A1D;
+}
+
+[data-md-color-scheme="slate"] .md-typeset .grid.cards > ul > li a {
+  color: #f0a27c;
 }
 
 .md-typeset .grid.cards > ul > li:hover {
