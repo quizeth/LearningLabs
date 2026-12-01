@@ -1,0 +1,104 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: >
+  Challenge final AWS Fundamentals - Parte A.
+  Aplicación web en Amazon EC2 desplegada con AWS CloudFormation.
+
+# ---------------------------------------------------------------------------
+# No cambies los nombres de los parámetros, de los recursos ni del Output
+# WebsiteUrl: los scripts del challenge dependen de ellos.
+# ---------------------------------------------------------------------------
+
+Parameters:
+  LatestAmiId:
+    Description: AMI de Amazon Linux 2023 obtenida de un AWS Systems Manager public parameter.
+    Type: AWS::SSM::Parameter::Value<AWS::EC2::Image::Id>
+    Default: /aws/service/ami-amazon-linux-latest/al2023-ami-kernel-default-x86_64
+
+  InstanceType:
+    Description: Tipo de instancia elegible para Free Tier en tu cuenta (x86_64).
+    Type: String
+
+  VpcId:
+    Description: Default VPC del AWS Project.
+    Type: AWS::EC2::VPC::Id
+
+  SubnetId:
+    Description: Subnet pública de la default VPC.
+    Type: AWS::EC2::Subnet::Id
+
+  AllowedHttpCidr:
+    Description: Origen permitido para HTTP. Recomendado - IP pública de tu navegador en formato /32.
+    Type: String
+    AllowedPattern: ^(\d{1,3}\.){3}\d{1,3}/(3[0-2]|[12]?\d)$
+    ConstraintDescription: Debe ser un CIDR IPv4, por ejemplo 203.0.113.10/32.
+
+Resources:
+  WebSecurityGroup:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupDescription: Security group de la aplicacion web del challenge
+      VpcId: !Ref VpcId
+      # TODO: la instance está running, pero la aplicación no es accesible
+      #       desde el navegador. Revisa la configuración de entrada de este
+      #       security group.
+      Tags:
+        - Key: Name
+          Value: !Sub "${AWS::StackName}-web-sg"
+
+  WebInstance:
+    Type: AWS::EC2::Instance
+    Properties:
+      ImageId: !Ref LatestAmiId
+      InstanceType: !Ref InstanceType
+      MetadataOptions:
+        HttpTokens: required
+      NetworkInterfaces:
+        - DeviceIndex: "0"
+          SubnetId: !Ref SubnetId
+          AssociatePublicIpAddress: true
+          GroupSet:
+            - !Ref WebSecurityGroup
+      UserData:
+        Fn::Base64: !Sub |
+          #!/bin/bash
+          set -e
+          mkdir -p /opt/challenge-web
+          cat > /opt/challenge-web/index.html <<'HTML'
+          <!DOCTYPE html>
+          <html lang="es">
+          <head><meta charset="utf-8"><title>Challenge AWS Fundamentals</title></head>
+          <body>
+            <h1>Aplicación del challenge operativa</h1>
+            <p>Stack: ${AWS::StackName}</p>
+          </body>
+          </html>
+          HTML
+          cat > /etc/systemd/system/challenge-web.service <<'UNIT'
+          [Unit]
+          Description=Challenge web server
+          After=network-online.target
+
+          [Service]
+          WorkingDirectory=/opt/challenge-web
+          ExecStart=/usr/bin/python3 -m http.server 80
+          Restart=always
+
+          [Install]
+          WantedBy=multi-user.target
+          UNIT
+          systemctl daemon-reload
+          systemctl enable --now challenge-web.service
+      Tags:
+        - Key: Name
+          Value: !Sub "${AWS::StackName}-web"
+
+Outputs:
+  WebsiteUrl:
+    Description: URL de la aplicación web
+    Value: !Sub "http://${WebInstance.PublicIp}"
+  InstanceId:
+    Description: Identificador de la Amazon EC2 instance
+    Value: !Ref WebInstance
+  SecurityGroupId:
+    Description: Identificador del security group
+    Value: !Ref WebSecurityGroup

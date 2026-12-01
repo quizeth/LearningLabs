@@ -31,6 +31,11 @@ hide:
 <p>Explora el modelo de responsabilidad compartida, asigna permisos por grupo y evalúa cómo reducirlos con IAM Policy Simulator.</p>
 <strong>Abrir laboratorio</strong>
 </a>
+<a href="https://quizeth.github.io/LearningLabs/aws-fundamentals/challenge-capstone/" style="display: block; padding: 1.25rem; border: 1px solid var(--md-default-fg-color--lightest); border-radius: 6px; background: var(--md-code-bg-color); color: var(--md-default-fg-color); text-decoration: none;">
+<strong>Challenge final · Solución AWS con IaC</strong>
+<p>Diagnostica y corrige infraestructura EC2 con CloudFormation y construye una API serverless con API Gateway, Lambda y DynamoDB.</p>
+<strong>Abrir challenge</strong>
+</a>
 </div>
 
 !!! info "Entorno"

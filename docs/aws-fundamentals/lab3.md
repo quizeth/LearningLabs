@@ -484,11 +484,12 @@ Abre el execution role desde la configuración de Lambda y revisa las policies a
 !!! warning "Realiza estos pasos únicamente cuando se indique"
     1. Elimina la función `aws-fundamentals-lab03`.
     2. En Amazon CloudWatch Logs, localiza el log group creado para la función y elimínalo si permanece después de eliminar la función.
-    3. En AWS IAM, identifica el execution role creado específicamente para `aws-fundamentals-lab03` y elimínalo cuando ya no esté asociado a la función.
-    4. Confirma que la función ya no aparece en AWS Lambda.
-    5. Confirma que el log group específico del laboratorio ya no aparece en Amazon CloudWatch Logs.
-    6. Confirma que el role específico del laboratorio ya no aparece en AWS IAM.
-    7. Verifica que no quedan recursos creados específicamente para esta actividad generando consumo y que el entorno vuelve al estado anterior al laboratorio.
+    3. En AWS IAM, identifica el execution role creado específicamente para `aws-fundamentals-lab03`.
+    4. Antes de eliminarlo, desasocia la policy administrada `AWSLambdaBasicExecutionRole` y cualquier otra policy asociada. Después, elimina el role.
+    5. Confirma que la función ya no aparece en AWS Lambda.
+    6. Confirma que el log group específico del laboratorio ya no aparece en Amazon CloudWatch Logs.
+    7. Confirma que el role específico del laboratorio ya no aparece en AWS IAM.
+    8. Verifica que no quedan recursos creados específicamente para esta actividad generando consumo y que el entorno vuelve al estado anterior al laboratorio.
 
 ---
 
