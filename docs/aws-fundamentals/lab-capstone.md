@@ -1,4 +1,4 @@
-# Lab 04 – Construir una solución AWS con Infrastructure as Code
+# Capstone Lab – Construir una solución AWS con Infrastructure as Code
 
 ## Objetivos
 
