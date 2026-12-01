@@ -36,6 +36,11 @@ hide:
 <p>Crea y actualiza un bucket de Amazon S3 mediante una template de AWS CloudFormation, y revisa el cambio con un change set.</p>
 <strong>Abrir laboratorio</strong>
 </a>
+<a href="https://quizeth.github.io/LearningLabs/aws-fundamentals/lab-capstone/" style="display: block; padding: 1.25rem; border: 1px solid var(--md-default-fg-color--lightest); border-radius: 6px; background: var(--md-code-bg-color); color: var(--md-default-fg-color); text-decoration: none;">
+<strong>Capstone Lab · Construir una solución AWS con Infrastructure as Code</strong>
+<p>Corrige y actualiza infraestructura con CloudFormation, y completa una API serverless con API Gateway, Lambda y DynamoDB.</p>
+<strong>Abrir laboratorio</strong>
+</a>
 </div>
 
 !!! info "Entorno"
