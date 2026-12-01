@@ -27,8 +27,8 @@ hide:
 <strong>Abrir laboratorio</strong>
 </a>
 <a href="https://quizeth.github.io/LearningLabs/aws-fundamentals/lab3/" style="display: block; padding: 1.25rem; border: 1px solid var(--md-default-fg-color--lightest); border-radius: 6px; background: var(--md-code-bg-color); color: var(--md-default-fg-color); text-decoration: none;">
-<strong>Lab 03 · Identidad y permisos con AWS IAM</strong>
-<p>Explora el modelo de responsabilidad compartida, asigna permisos por grupo y evalúa cómo reducirlos con IAM Policy Simulator.</p>
+<strong>Lab 03 · Autorizar, invocar y observar una función AWS Lambda</strong>
+<p>Evalúa solicitudes de autorización con IAM, crea e invoca una función AWS Lambda y relaciona su ejecución con Amazon CloudWatch Logs.</p>
 <strong>Abrir laboratorio</strong>
 </a>
 </div>

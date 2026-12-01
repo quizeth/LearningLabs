@@ -1,0 +1,166 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: >
+  Challenge final AWS Fundamentals - Parte B.
+  API serverless: Amazon API Gateway HTTP API -> AWS Lambda -> Amazon DynamoDB.
+
+# ---------------------------------------------------------------------------
+# No cambies los nombres lógicos ItemsTable, ItemsFunction, ItemsFunctionRole,
+# ItemsFunctionLogGroup ni el Output ApiInvokeUrl: los scripts dependen de ellos.
+# El código de la function está terminado. No es necesario modificarlo.
+# Los TODO indican lo que falta. Puedes añadir los recursos que necesites,
+# siempre dentro de los servicios permitidos.
+# ---------------------------------------------------------------------------
+
+Resources:
+
+  # ------------------------------------------------------------- DynamoDB --
+  ItemsTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      BillingMode: PAY_PER_REQUEST
+      # TODO: definir la clave de la table según los requisitos técnicos.
+
+  # ------------------------------------------------------------------ IAM --
+  ItemsFunctionRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal:
+              Service: lambda.amazonaws.com
+            Action: sts:AssumeRole
+      # TODO: permisos de logging para la function.
+      # TODO: permisos mínimos sobre Amazon DynamoDB, restringidos a la table
+      #       del challenge.
+
+  # --------------------------------------------------------------- Lambda --
+  ItemsFunction:
+    Type: AWS::Lambda::Function
+    Properties:
+      Runtime: python3.13
+      Handler: index.handler
+      Timeout: 10
+      MemorySize: 128
+      # TODO: asignar el execution role.
+      # TODO: proporcionar el nombre de la table a la function mediante la
+      #       variable de entorno TABLE_NAME.
+      Code:
+        ZipFile: |
+          import base64
+          import json
+          import logging
+          import os
+
+          import boto3
+
+          logger = logging.getLogger()
+          logger.setLevel(logging.INFO)
+
+          TABLE_NAME = os.environ.get("TABLE_NAME")
+          table = boto3.resource("dynamodb").Table(TABLE_NAME) if TABLE_NAME else None
+
+
+          def respond(status, body, api_request_id, lambda_request_id):
+              return {
+                  "statusCode": status,
+                  "headers": {
+                      "Content-Type": "application/json",
+                      "x-api-request-id": str(api_request_id),
+                      "x-lambda-request-id": str(lambda_request_id),
+                  },
+                  "body": json.dumps(body),
+              }
+
+
+          def handler(event, context):
+              route = event.get("routeKey")
+              api_request_id = event.get("requestContext", {}).get("requestId")
+              lambda_request_id = context.aws_request_id
+              logger.info(json.dumps({
+                  "route": route,
+                  "apiRequestId": api_request_id,
+                  "lambdaRequestId": lambda_request_id,
+              }))
+
+              def reply(status, body):
+                  logger.info(json.dumps({"apiRequestId": api_request_id, "status": status}))
+                  return respond(status, body, api_request_id, lambda_request_id)
+
+              if table is None:
+                  logger.error("TABLE_NAME no está configurada en la function")
+                  return reply(500, {"message": "Server configuration error"})
+
+              if route == "PUT /items":
+                  raw = event.get("body") or "{}"
+                  if event.get("isBase64Encoded"):
+                      raw = base64.b64decode(raw).decode("utf-8")
+                  try:
+                      item = json.loads(raw)
+                  except json.JSONDecodeError:
+                      logger.warning("400: el body no es JSON válido")
+                      return reply(400, {"message": "Invalid JSON body"})
+                  if not isinstance(item, dict) or not item.get("id") or not item.get("name"):
+                      logger.warning("400: faltan los campos id o name")
+                      return reply(400, {"message": "Fields 'id' and 'name' are required"})
+                  saved = {"id": str(item["id"]), "name": str(item["name"])}
+                  table.put_item(Item=saved)
+                  logger.info("Item almacenado: " + saved["id"])
+                  return reply(200, saved)
+
+              if route == "GET /items/{id}":
+                  item_id = (event.get("pathParameters") or {}).get("id")
+                  result = table.get_item(Key={"id": item_id}, ConsistentRead=True)
+                  if "Item" not in result:
+                      logger.info("404: item no encontrado: " + str(item_id))
+                      return reply(404, {"message": "Item not found"})
+                  return reply(200, result["Item"])
+
+              logger.warning("404: route no gestionada: " + str(route))
+              return reply(404, {"message": "Route not found"})
+
+  ItemsFunctionLogGroup:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub "/aws/lambda/${ItemsFunction}"
+      RetentionInDays: 1
+
+  # ---------------------------------------------------------- API Gateway --
+  HttpApi:
+    Type: AWS::ApiGatewayV2::Api
+    Properties:
+      Name: !Sub "${AWS::StackName}-items-api"
+      ProtocolType: HTTP
+
+  HttpApiDefaultStage:
+    Type: AWS::ApiGatewayV2::Stage
+    Properties:
+      ApiId: !Ref HttpApi
+      StageName: $default
+      AutoDeploy: true
+
+  ItemsIntegration:
+    Type: AWS::ApiGatewayV2::Integration
+    Properties:
+      ApiId: !Ref HttpApi
+      IntegrationType: AWS_PROXY
+      PayloadFormatVersion: "2.0"
+      # TODO: indicar qué function invoca esta integration.
+
+  # TODO: route para PUT /items, asociada a la integration.
+
+  # TODO: route para GET /items/{id}, asociada a la integration.
+
+  # TODO: permitir que Amazon API Gateway invoque la function.
+
+Outputs:
+  # TODO: Output ApiInvokeUrl con la Invoke URL de la HTTP API.
+
+  TableName:
+    Description: Nombre de la DynamoDB table
+    Value: !Ref ItemsTable
+
+  FunctionName:
+    Description: Nombre de la Lambda function
+    Value: !Ref ItemsFunction

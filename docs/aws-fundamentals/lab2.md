@@ -17,9 +17,9 @@ Al finalizar este laboratorio podrás:
 !!! info "Información del laboratorio"
     | Elemento | Valor |
     |---|---|
-    | Tiempo estimado | 45 minutos |
+    | Tiempo estimado | 60 minutos; el aprovisionamiento puede prolongarlo |
     | Dificultad | Beginner |
-    | Prerrequisitos | Cuenta AWS activa<br>Acceso a AWS Management Console<br>Conocimientos básicos de servicios cloud |
+    | Prerrequisitos | Cuenta AWS activa con una Default VPC y subredes disponibles en la Región asignada<br>Acceso a AWS Management Console<br>Permisos para crear y eliminar recursos EC2 y RDS, modificar Security Groups y usar EC2 Instance Connect (`ec2-instance-connect:SendSSHPublicKey` y `ec2:DescribeInstances`)<br>Conocimientos básicos de servicios cloud |
     | Entorno | AWS Management Console · Amazon VPC · Amazon EC2 · Amazon RDS · Región asignada al proyecto |
 
 ## Escenario
@@ -256,22 +256,11 @@ En **Network settings**, dentro de **Firewall (security groups)**:
 3. En **Allow SSH traffic from**, deja activada la casilla de SSH.
 4. Abre el selector de origen que aparece a su derecha. Si muestra **Anywhere** (`0.0.0.0/0`), cámbialo a **My IP**.
 
-Si la consola no crea la regla automáticamente, añádela manualmente en las reglas de entrada:
-
-1. Selecciona **Add security group rule**.
-2. Configura la regla así:
-
-   | Tipo | Protocolo | Rango de puertos | Origen |
-   |---|---|---|---|
-   | SSH | TCP | 22 | My IP |
-
-   Si ya aparece una regla SSH con estos valores, no añadas otra.
-
 El resultado debe ser:
 
-| Tipo | Protocolo | Puerto | Origen |
-|---|---|---|---|
-| SSH | TCP | 22 | My IP |
+| Tipo | Puerto | Origen |
+|---|---|---|
+| SSH | 22 | My IP |
 
 No añadas otras reglas de entrada:
 
@@ -281,15 +270,40 @@ No añadas otras reglas de entrada:
 !!! warning "No necesitas HTTP"
     La instancia solo se utilizará para conectarse a RDS. No se instalará un servidor web, así que no hace falta permitir tráfico HTTP ni HTTPS.
 
+!!! note "EC2 Instance Connect"
+    Esta práctica utiliza EC2 Instance Connect desde la consola y no crea un key pair. Por eso no se necesita una regla **My IP** para SSH directo desde tu equipo.
+
 !!! warning "No dejes SSH abierto a todo Internet"
-    **Anywhere** (`0.0.0.0/0`) permite intentos de conexión SSH desde cualquier dirección IP. Usa **My IP** para limitar el acceso a tu dirección pública actual.
+    No permitas SSH desde **Anywhere** (`0.0.0.0/0`). Después añadirás una regla limitada al prefix list IPv4 del servicio EC2 Instance Connect.
 
 ### Paso 4 – Lanzar la instancia
 
 1. Selecciona **Launch Instance**.
 2. Espera a que el estado sea **Running**.
 3. Comprueba que la instancia tiene una **Public IPv4 address**.
-4. En los detalles de la instancia, abre **Security** y copia el **Security group ID** (`sg-...`). Lo necesitarás en la Tarea 5.
+4. En los detalles de la instancia, abre **Security** y copia el **Security group ID** (`sg-...`). Lo necesitarás en el paso siguiente y en la Tarea 5.
+
+### Paso 5 – Permitir conexiones mediante EC2 Instance Connect
+
+1. En Amazon EC2, abre **Security Groups**.
+2. Selecciona el Security Group de la instancia usando el ID que copiaste.
+3. Abre **Inbound rules** y selecciona **Edit inbound rules**.
+4. Selecciona **Add rule** y configura:
+
+| Tipo | Protocolo | Puerto | Origen |
+|---|---|---:|---|
+| SSH | TCP | 22 | Prefix list IPv4 de EC2 Instance Connect |
+
+5. En **Source type**, deja seleccionado **Custom**. En **Source**, busca el prefix list de EC2 Instance Connect de la Región asignada al proyecto y selecciona el nombre con este formato:
+
+   `com.amazonaws.<region>.ec2-instance-connect`
+
+   Por ejemplo, en `eu-north-1`, selecciona `com.amazonaws.eu-north-1.ec2-instance-connect`.
+
+6. Selecciona **Save rules**.
+
+!!! warning "Selecciona el prefix list IPv4"
+    No selecciones el prefix list cuyo nombre contiene `.ipv6.` (`com.amazonaws.<region>.ipv6.ec2-instance-connect`). El prefix list correcto termina en `.ec2-instance-connect` y no incluye `.ipv6.`.
 
 ### Resultado esperado
 
@@ -297,7 +311,9 @@ No añadas otras reglas de entrada:
 
 ✅ Se ha asignado una dirección IP pública.
 
-✅ Se ha creado un Security Group con un nombre generado por AWS y se ha limitado SSH a **My IP**.
+✅ El Security Group permite SSH únicamente por TCP 22 desde el prefix list IPv4 de EC2 Instance Connect.
+
+✅ No se ha abierto SSH a `0.0.0.0/0` ni se ha añadido una regla **My IP** o el prefix list IPv6.
 
 ---
 
@@ -357,7 +373,6 @@ No añadas otras reglas de entrada:
 ### Paso 2 – Instalar el cliente MySQL
 
 ```bash
-sudo dnf update -y
 sudo dnf install mariadb105 -y
 ```
 
@@ -373,6 +388,8 @@ sudo dnf install mariadb -y
 2. Copia el valor **Endpoint**.
 
 ### Paso 4 – Conectarse
+
+Sustituye `ENDPOINT_RDS` por el valor **Endpoint** que copiaste. Usa solo el nombre DNS, sin `https://` ni `:3306`.
 
 ```bash
 mysql --host=ENDPOINT_RDS --port=3306 --user=admin --password
@@ -450,11 +467,11 @@ Revisar la configuración de red de ambos recursos.
 
 **Resultado esperado**
 
-RDS no tiene acceso público.
+RDS no tiene acceso público y el Security Group de EC2 permite SSH por TCP 22 únicamente desde el prefix list IPv4 de EC2 Instance Connect.
 
 **Método de verificación**
 
-Revisar el valor Public access.
+Revisa el valor **Public access** de RDS y las reglas de entrada del Security Group de EC2. Confirma que el origen de EC2 Instance Connect termina en `.ec2-instance-connect`, no contiene `.ipv6.` y no hay una regla SSH desde **My IP** ni `0.0.0.0/0`.
 
 ### Comprobación 3 – Conectividad
 
@@ -513,9 +530,11 @@ Después de que EC2 y RDS hayan desaparecido, elimina los Security Groups creado
 
 Si AWS indica que un Security Group sigue asociado a un recurso, confirma que la instancia EC2 o RDS correspondiente ya está eliminada y vuelve a intentarlo.
 
-### Paso 4 – Buscar recursos restantes con AWS Resource Explorer
+### Paso 4 – Verificar recursos restantes
 
-AWS Resource Explorer sirve para localizar recursos y abrirlos en la consola del servicio correspondiente; no los elimina directamente.
+Comprueba directamente en las consolas de EC2 y RDS que la instancia, la base de datos y los Security Groups del laboratorio se hayan eliminado.
+
+Si AWS Resource Explorer está habilitado en la cuenta y dispones de una vista con esos recursos, también puedes usarlo para localizarlos y abrirlos en la consola correspondiente. Resource Explorer no elimina recursos.
 
 1. En la búsqueda de AWS Management Console, escribe `Resource Explorer` y abre el servicio.
 2. Mantén seleccionada la Región asignada al laboratorio.
@@ -534,8 +553,8 @@ AWS Resource Explorer sirve para localizar recursos y abrirlos en la consola del
 !!! warning "No elimines recursos predeterminados"
     Elimina solo los recursos creados para este laboratorio. No elimines la VPC predeterminada, sus subredes ni el Security Group predeterminado.
 
-!!! note "Resultados y actualización de Resource Explorer"
-    Resource Explorer puede tardar en reflejar un cambio y los resultados dependen de la vista y los permisos disponibles. Si un recurso aparece después de eliminarlo, comprueba su estado en la consola EC2 o Aurora and RDS; si no aparece, confirma igualmente la limpieza en esas consolas.
+!!! note "Si Resource Explorer no está disponible"
+    Omite las búsquedas de Resource Explorer. La verificación en las consolas EC2 y RDS es suficiente. Si los resultados tardan en actualizarse o no aparecen, confirma igualmente el estado de los recursos en esas consolas.
 
 ### Verificación
 
@@ -564,5 +583,6 @@ Después de completar este laboratorio puedes:
 - [Amazon RDS — Crear una base de datos MySQL](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_CreateDBInstance.html)
 - [Amazon EC2 — Conectarse a una instancia Linux](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/connect.html)
 - [Amazon EC2 Instance Connect](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-connect-methods.html)
+- [Amazon EC2 — Requisitos previos de EC2 Instance Connect](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-connect-prerequisites.html)
 - [AWS Resource Explorer — Buscar recursos](https://docs.aws.amazon.com/resource-explorer/latest/userguide/using-search.html)
 - [AWS — Precios de AWS Free Tier](https://aws.amazon.com/free/)
