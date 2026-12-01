@@ -39,6 +39,7 @@ jobs:
           mkdocs build --config-file mkdocs-terraform.yml
           mkdocs build --config-file mkdocs-ab-410.yml
           mkdocs build --config-file mkdocs-aws.yml
+          mkdocs build --config-file mkdocs-m365-copilot.yml
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3

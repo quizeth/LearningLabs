@@ -1,0 +1,12 @@
+INHERIT: mkdocs-course-base.yml
+
+site_name: M365 Copilot para profesionales | LearningLabs
+site_url: https://quizeth.github.io/LearningLabs/m365-copilot-profesionales/
+docs_dir: docs/m365-copilot-profesionales
+site_dir: site/m365-copilot-profesionales
+
+extra_css:
+  - stylesheets/course.css
+
+nav:
+  - Inicio: index.md
