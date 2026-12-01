@@ -256,11 +256,22 @@ En **Network settings**, dentro de **Firewall (security groups)**:
 3. En **Allow SSH traffic from**, deja activada la casilla de SSH.
 4. Abre el selector de origen que aparece a su derecha. Si muestra **Anywhere** (`0.0.0.0/0`), cámbialo a **My IP**.
 
+Si la consola no crea la regla automáticamente, añádela manualmente en las reglas de entrada:
+
+1. Selecciona **Add security group rule**.
+2. Configura la regla así:
+
+   | Tipo | Protocolo | Rango de puertos | Origen |
+   |---|---|---|---|
+   | SSH | TCP | 22 | My IP |
+
+   Si ya aparece una regla SSH con estos valores, no añadas otra.
+
 El resultado debe ser:
 
-| Tipo | Puerto | Origen |
-|---|---|---|
-| SSH | 22 | My IP |
+| Tipo | Protocolo | Puerto | Origen |
+|---|---|---|---|
+| SSH | TCP | 22 | My IP |
 
 No añadas otras reglas de entrada:
 
