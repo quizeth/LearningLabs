@@ -5,7 +5,7 @@
 
 ## Objetivos
 
-- Clasificar cinco salidas reales del análisis APM como cálculo, interpretación o recomendación.
+- Clasificar cinco salidas reales del análisis como cálculo, interpretación o recomendación.
 - Asignar supervisión humana según consecuencia y reversibilidad.
 - Diseñar controles verificables antes de aceptar una salida de Copilot.
 
@@ -13,11 +13,8 @@
 
 | Elemento | Valor |
 |---|---|
-| Tiempo estimado | 35 min; base: estimación |
-| Dificultad | Intermedia |
-| Nivel | 200 |
-| Prerrequisitos | Demo de respuesta convincente frente a evidencia |
-| Entorno | Editor Markdown, Excel y Copilot si está disponible |
+| Tiempo estimado | 35 min |
+| Entorno | Excel y Copilot |
 | Materiales iniciales | Nuestro prompt inicial y **202620 - Elly Maersk.xlsx** (materiales compartidos); [matriz-decision.md](../files/matriz-decision.md) |
 
 ## Escenario
@@ -83,7 +80,7 @@ Para ciclo y `CMPH`, registra **NO EVALUABLE** mientras no exista referencia ind
 ## Task 4 – Trazar la frontera hecho → interpretación → acción
 
 ### Step 1
-Si Copilot está disponible, abre un chat nuevo. Añade únicamente los archivos que el entorno permita y copia este prompt:
+Abre un chat nuevo en Copilot. Añade únicamente los archivos que el entorno permita y copia este prompt:
 
 ```text
 Usando exclusivamente los materiales proporcionados, explica qué verificarías antes de afirmar que una grúa tiene peor rendimiento. Separa: (1) datos o cálculos necesarios, (2) patrones observados, (3) posibles causas que deben tratarse como correlaciones y (4) decisiones que requieren revisión humana. No inventes resultados numéricos.
@@ -91,7 +88,7 @@ Usando exclusivamente los materiales proporcionados, explica qué verificarías 
 
 Guarda los fragmentos necesarios en la [matriz-decision.md](../files/matriz-decision.md).
 
-Si Copilot está disponible, usa solo los archivos autorizados y pregunta qué habría que verificar antes de afirmar que una grúa tiene peor rendimiento. Exige separar datos/cálculos, patrones, posibles causas y acciones.
+Usa solo los archivos autorizados y pregunta qué habría que verificar antes de afirmar que una grúa tiene peor rendimiento. Exige separar datos/cálculos, patrones, posibles causas y acciones.
 
 ### Step 2
 Registra un ejemplo que aceptarías como hecho, uno como interpretación y uno que requeriría aprobación humana. Si no se ejecuta, marca la prueba NO EVALUABLE.
