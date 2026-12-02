@@ -1,7 +1,7 @@
 # Laboratorio 01 – Decidir qué delegar a Copilot en el análisis APM
 
 !!! warning "Acceso a materiales compartidos"
-    Asegúrate de tener acceso a nuestra instrucción inicial y al Excel **202620 - Elly Maersk.xlsx**. Se comparten por separado y no están en `/files`; si no puedes abrir alguno, avisa a la instructora o a un compañero para que te dé acceso.
+    Asegúrate de tener acceso a nuestro prompt inicial y al Excel **202620 - Elly Maersk.xlsx**. Se comparten por separado y no están en `/files`; si no puedes abrir alguno, avisa a la instructora o a un compañero para que te dé acceso.
 
 ## Objetivos
 
@@ -15,18 +15,18 @@
 |---|---|
 | Tiempo estimado | 35 min |
 | Entorno | Excel y Copilot |
-| Materiales iniciales | Nuestra instrucción inicial y **202620 - Elly Maersk.xlsx** (materiales compartidos); [matriz-decision.md](../files/matriz-decision.md) |
+| Materiales iniciales | Nuestro prompt inicial y **202620 - Elly Maersk.xlsx** (materiales compartidos); [matriz-decision.md](../files/matriz-decision.md) |
 
 ## Escenario
 
-El equipo quiere reutilizar Copilot para analizar el Excel operativo del buque. La instrucción pide cálculos, interpretación de patrones y acciones sugeridas. Antes de mejorar la instrucción, debes separar lo que puede automatizarse de lo que exige contraste o aprobación humana.
+El equipo quiere reutilizar Copilot para analizar el Excel operativo. El prompt pide cálculos, interpretación de patrones y acciones sugeridas. Antes de mejorar el prompt, debes separar lo que puede automatizarse de lo que exige contraste o aprobación humana.
 
 ## Tarea 1 – Localizar cinco decisiones del caso
 
 ### Paso 1
-Abre la instrucción inicial en un editor. Usa Buscar (`Ctrl+F`) para localizar `Ref_Time`, `360`, `CMPH`, `correlaciones` y `acciones`. Abre también la [matriz-decision.md](../files/matriz-decision.md) y deja ambos archivos lado a lado.
+Abre el prompt inicial en un editor. Usa Buscar (`Ctrl+F`) para localizar `Ref_Time`, `360`, `CMPH`, `correlaciones` y `acciones`. Abre también la [matriz-decision.md](../files/matriz-decision.md) y deja ambos archivos lado a lado.
 
-Ahora vuelve a la `instrucción inicial` y localiza las reglas de `Ref_Time`, ciclos >360 min, `CMPH`, correlaciones/posibles causas y acciones sugeridas.
+Ahora vuelve al `prompt inicial` y localiza las reglas de `Ref_Time`, ciclos >360 min, `CMPH`, correlaciones/posibles causas y acciones sugeridas.
 
 ### Paso 2
 En la [matriz-decision.md](../files/matriz-decision.md), clasifica cada salida como **cálculo verificable**, **interpretación/correlación** o **recomendación/acción**. Añade la consecuencia concreta de equivocarse.
@@ -39,7 +39,7 @@ Abre `202620 - Elly Maersk.xlsx` en Excel y entra en la hoja `Listado`.
 3. Anota `Move Kind` y `Time Completed`.
 4. Quita el filtro y filtra `HAMU2763310`.
 5. Anota `Move Kind`, `Time Completed` y `Time of Discharge`.
-6. Contrasta cada registro con la regla de `Ref_Time` en nuestra `instrucción inicial`.
+6. Contrasta cada registro con la regla de `Ref_Time` en nuestro `prompt inicial`.
 
 Si una columna no existe con ese nombre, no sustituyas por otra: registra la incidencia.
 
@@ -80,7 +80,7 @@ Para ciclo y `CMPH`, registra **NO EVALUABLE** mientras no exista referencia ind
 ## Tarea 4 – Trazar la frontera hecho → interpretación → acción
 
 ### Paso 1
-Abre una conversación nueva en Copilot. Añade únicamente los archivos que el entorno permita y copia esta instrucción:
+Abre una conversación nueva en Copilot. Añade únicamente los archivos que el entorno permita y copia este prompt:
 
 ```text
 Usando exclusivamente los materiales proporcionados, explica qué verificarías antes de afirmar que una grúa tiene peor rendimiento. Separa: (1) datos o cálculos necesarios, (2) patrones observados, (3) posibles causas que deben tratarse como correlaciones y (4) decisiones que requieren revisión humana. No inventes resultados numéricos.
@@ -101,7 +101,7 @@ Registra un ejemplo que aceptarías como hecho, uno como interpretación y uno q
 ### Comprobación 1
 **Resultado esperado:** cinco decisiones con tipo, impacto, supervisión y control.
 
-**Método de verificación:** comprobar trazabilidad contra las reglas de la `instrucción inicial`.
+**Método de verificación:** comprobar trazabilidad contra las reglas del `prompt inicial`.
 
 ### Comprobación 2
 **Resultado esperado:** `FANU3408292` usa `Time Completed`; `HAMU2763310` usa `Time of Discharge`.
