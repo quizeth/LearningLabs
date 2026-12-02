@@ -1,4 +1,4 @@
-# Comparación de prompt APM breve
+# Comparación breve de prompts
 
 ## Original
 

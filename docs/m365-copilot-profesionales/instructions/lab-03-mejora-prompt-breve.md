@@ -1,12 +1,12 @@
-# Laboratorio 03 – Convertir una petición APM en una especificación verificable
+# Laboratorio 03 – Convertir una petición del caso en una especificación verificable
 
 !!! warning "Acceso a materiales compartidos"
-    Asegúrate de tener acceso al Excel **202620 - Elly Maersk.xlsx** y al prompt maestro **APM Prompt.md**. Si no puedes abrir alguno, avisa a la instructora o a un compañero para que te dé acceso.
+    Asegúrate de tener acceso al Excel **202620 - Elly Maersk.xlsx** y a nuestro prompt inicial. Si no puedes abrir alguno, avisa a la instructora o a un compañero para que te dé acceso.
 
 ## Objetivos
 
 - Transformar una petición vaga en un prompt con fuente, alcance y aceptación.
-- Aplicar restricciones reales del caso APM sin copiar todavía todo el prompt original.
+- Aplicar restricciones reales del caso operativo sin copiar todavía todo el prompt original.
 - Comparar dos versiones mediante criterios funcionales.
 
 ## Información del laboratorio
@@ -18,7 +18,7 @@
 | Nivel | 200 |
 | Prerrequisitos | Demostración sobre refactorización y auditoría |
 | Entorno | Microsoft 365 Copilot si está disponible; editor; Excel |
-| Materiales iniciales | **APM Prompt.md** y **202620 - Elly Maersk.xlsx** (materiales compartidos); [comparacion-prompt-breve.md](../files/comparacion-prompt-breve.md) |
+| Materiales iniciales | Nuestro prompt inicial y **202620 - Elly Maersk.xlsx** (materiales compartidos); [comparacion-prompt-breve.md](../files/comparacion-prompt-breve.md) |
 
 ## Escenario
 
@@ -38,7 +38,7 @@ Elige únicamente tres elementos del caso: `Ref_Time`, ciclos por grúa y una in
 ## Tarea 2 – Escribir la versión verificable
 
 ### Paso 1
-En **Versión revisada**, escribe seis bloques y en este orden: (1) objetivo y audiencia, (2) fuente autorizada, (3) alcance, (4) reglas, (5) formato de salida, (6) aceptación y abstención. Usa `APM Prompt.md` únicamente para copiar reglas del caso, no para copiar todo el prompt.
+En **Versión revisada**, escribe seis bloques y en este orden: (1) objetivo y audiencia, (2) fuente autorizada, (3) alcance, (4) reglas, (5) formato de salida, (6) aceptación y abstención. Usa nuestro prompt inicial únicamente para copiar reglas del caso, no para copiar todo el prompt.
 
 ### Paso 2
 Añade criterios de aceptación: `Ref_Time` respeta `Move Kind`; ciclos no cruzan grúas; posibles causas se etiquetan como correlaciones.

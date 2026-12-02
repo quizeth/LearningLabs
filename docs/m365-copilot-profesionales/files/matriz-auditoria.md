@@ -1,11 +1,11 @@
-# Matriz de auditoría APM
+# Matriz de auditoría de reglas
 
 | ID | Regla | Columnas | Transformación | Entrada de prueba | Esperado | Evidencia | Riesgo | Observado | Estado |
 |---|---|---|---|---|---|---|---|---|---|
-| APM-001 | Fuente e integridad | | | | | | | | |
-| APM-003 | Formato de fecha | | | | | | | | |
-| APM-005 | Ref_Time Load | | | | | | | | |
-| APM-006 | Ref_Time Discharge | | | | | | | | |
+| R-001 | Fuente e integridad | | | | | | | | |
+| R-003 | Formato de fecha | | | | | | | | |
+| R-005 | Ref_Time Load | | | | | | | | |
+| R-006 | Ref_Time Discharge | | | | | | | | |
 
 ## Pruebas negativas
 

@@ -1,4 +1,4 @@
-# Ficha de grounding APM
+# Ficha de grounding
 
 | Pregunta | Evidencia esperada | Afirmación observada | Evidencia observada | Clasificación | Estado |
 |---|---|---|---|---|---|

@@ -1,12 +1,12 @@
-# Laboratorio 02 – Diagnosticar la fundamentación (grounding) con el caso APM
+# Laboratorio 02 – Diagnosticar la fundamentación (grounding) con el caso operativo
 
 !!! warning "Acceso a materiales compartidos"
-    Asegúrate de tener acceso al Excel **202620 - Elly Maersk.xlsx** y al prompt maestro **APM Prompt.md**. Si no puedes abrir alguno, avisa a la instructora o a un compañero para que te dé acceso.
+    Asegúrate de tener acceso al Excel **202620 - Elly Maersk.xlsx** y a nuestro prompt inicial. Si no puedes abrir alguno, avisa a la instructora o a un compañero para que te dé acceso.
 
 ## Objetivos
 
 - Distinguir la regla documentada, el dato disponible y la conclusión generada.
-- Verificar afirmaciones de Copilot contra `APM Prompt.md` y el Excel autorizado.
+- Verificar afirmaciones de Copilot contra nuestro prompt inicial y el Excel autorizado.
 - Detectar una pregunta que no puede responderse con la evidencia disponible sin cálculo adicional.
 
 ## Información del laboratorio
@@ -18,16 +18,16 @@
 | Nivel | 200 |
 | Prerrequisitos | Demostración sobre fuentes y fundamentación (grounding) |
 | Entorno | Microsoft 365 Copilot si está disponible; editor; Excel |
-| Materiales iniciales | **APM Prompt.md** y **202620 - Elly Maersk.xlsx** (materiales compartidos); [ficha-grounding-dia1.md](../files/ficha-grounding-dia1.md) |
+| Materiales iniciales | Nuestro prompt inicial y **202620 - Elly Maersk.xlsx** (materiales compartidos); [ficha-grounding-dia1.md](../files/ficha-grounding-dia1.md) |
 
 ## Escenario
 
-Un analista recibe respuestas convincentes sobre el APM Prompt, pero necesita saber si cada respuesta está fundamentada en instrucciones, datos del Excel o una inferencia del modelo. Trabajarás con la misma fuente que se utilizará para la auditoría posterior.
+Un analista recibe respuestas convincentes sobre nuestro prompt inicial, pero necesita saber si cada respuesta está fundamentada en instrucciones, datos del Excel o una inferencia del modelo. Trabajarás con la misma fuente que se utilizará para la auditoría posterior.
 
 ## Tarea 1 – Preparar preguntas con evidencia esperada
 
 ### Paso 1
-Abre **APM Prompt.md** y la [ficha de grounding](../files/ficha-grounding-dia1.md) lado a lado. Busca `Ref_Time`, `SIEMPRE` y `360`. Para cada regla, escribe primero en **Evidencia esperada** qué fragmento debería sustentar una respuesta correcta. No consultes todavía a Copilot.
+Abre nuestro prompt inicial y la [ficha de grounding](../files/ficha-grounding-dia1.md) lado a lado. Busca `Ref_Time`, `SIEMPRE` y `360`. Para cada regla, escribe primero en **Evidencia esperada** qué fragmento debería sustentar una respuesta correcta. No consultes todavía a Copilot.
 
 ### Paso 2
 En la ficha, escribe para cada regla qué evidencia esperarías citar: texto del prompt, columnas del Excel o ambas.
@@ -38,7 +38,7 @@ En la ficha, escribe para cada regla qué evidencia esperarías citar: texto del
 ## Tarea 2 – Pedir y contrastar dos afirmaciones
 
 ### Paso 1
-Abre un chat nuevo de Copilot. Adjunta `APM Prompt.md` si el entorno permite archivos. Adjunta también el Excel solo si el entorno lo admite. Copia exactamente:
+Abre un chat nuevo de Copilot. Adjunta nuestro prompt inicial si el entorno permite archivos. Adjunta también el Excel solo si el entorno lo admite. Copia exactamente:
 
 ```text
 Usando únicamente las fuentes proporcionadas, indica qué campo se usa como Ref_Time cuando Move Kind es Load y qué campo se usa cuando es Discharge. Para cada afirmación, indica la regla de la fuente que la sustenta. Si no encuentras evidencia, dilo explícitamente.
@@ -47,7 +47,7 @@ Usando únicamente las fuentes proporcionadas, indica qué campo se usa como Ref
 Copia las dos afirmaciones y la evidencia indicada en la [ficha de grounding](../files/ficha-grounding-dia1.md).
 
 ### Paso 2
-Primero busca las dos reglas de `Ref_Time` en `APM Prompt.md`. Después abre el Excel, hoja `Listado`, filtra `Unit Nbr = HAMU2763310` y compara `Time Completed` con `Time of Discharge`. Registra ambos valores en la ficha antes de clasificar la afirmación.
+Primero busca las dos reglas de `Ref_Time` en nuestro prompt inicial. Después abre el Excel, hoja `Listado`, filtra `Unit Nbr = HAMU2763310` y compara `Time Completed` con `Time of Discharge`. Registra ambos valores en la ficha antes de clasificar la afirmación.
 
 ### Paso 3
 Clasifica cada afirmación: **sustentada**, **inferida**, **no sustentada** o **NO EVALUABLE**.
@@ -80,7 +80,7 @@ Reformula la petición para que use solo fuentes autorizadas, separe hechos de i
 ### Comprobación 1
 **Resultado esperado:** ficha con al menos tres afirmaciones, evidencia esperada, evidencia observada y clasificación.
 
-**Método de verificación:** contrastar cada fila con **APM Prompt.md** y, cuando corresponda, `Listado`.
+**Método de verificación:** contrastar cada fila con nuestro prompt inicial y, cuando corresponda, `Listado`.
 
 ### Comprobación 2
 **Resultado esperado:** cualquier `CMPH` sin cálculo reproducible no se registra como hecho validado.

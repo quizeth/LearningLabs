@@ -29,35 +29,35 @@ Explora los laboratorios y sus recursos para aprender a incorporar Microsoft 365
 
 <div class="grid cards" markdown>
 
--   **Lab 01 · Decidir qué delegar a Copilot en el análisis APM**
+-   **Lab 01 · Decidir qué delegar a Copilot en el análisis operativo**
 
-    Clasifica tareas del análisis APM y define la supervisión y los controles humanos necesarios.
+    Clasifica tareas del análisis operativo y define la supervisión y los controles humanos necesarios.
 
-    [Abrir laboratorio](instructions/lab-01-decidir-delegacion-apm.md)
+    [Abrir laboratorio](instructions/lab-01-decidir-delegacion.md)
 
--   **Lab 02 · Diagnosticar grounding con el caso APM**
+-   **Lab 02 · Diagnosticar grounding con el caso operativo**
 
     Contrasta las respuestas de Copilot con el prompt maestro y el Excel, y distingue evidencia de inferencia.
 
     [Abrir laboratorio](instructions/lab-02-diagnostico-grounding.md)
 
--   **Lab 03 · Convertir una petición APM en una especificación verificable**
+-   **Lab 03 · Convertir una petición del caso en una especificación verificable**
 
     Define fuente, alcance, reglas y criterios de aceptación para comparar dos versiones de un prompt.
 
     [Abrir laboratorio](instructions/lab-03-mejora-prompt-breve.md)
 
--   **Lab 04 · Auditar reglas críticas del APM Prompt**
+-   **Lab 04 · Auditar reglas críticas de nuestro prompt inicial**
 
     Vincula las reglas críticas del prompt con los datos del Excel y diseña pruebas positivas y negativas.
 
-    [Abrir laboratorio](instructions/lab-04-auditoria-apm.md)
+    [Abrir laboratorio](instructions/lab-04-auditoria.md)
 
--   **Lab 05 · Refactorizar el APM Prompt con equivalencia y regresión**
+-   **Lab 05 · Refactorizar nuestro prompt inicial con equivalencia y regresión**
 
     Reorganiza las reglas de ordenación y ciclos sin cambiar su significado, y prepara pruebas de regresión.
 
-    [Abrir laboratorio](instructions/lab-05-refactorizacion-apm.md)
+    [Abrir laboratorio](instructions/lab-05-refactorizacion.md)
 
 </div>
 
@@ -67,7 +67,7 @@ Explora los laboratorios y sus recursos para aprender a incorporar Microsoft 365
 
 <div class="grid cards" markdown>
 
--   **Lab 01 · Matriz de decisión APM**
+-   **Lab 01 · Matriz de decisión**
 
     Plantilla para clasificar tareas, consecuencias, supervisión y controles verificables.
 
@@ -85,17 +85,17 @@ Explora los laboratorios y sus recursos para aprender a incorporar Microsoft 365
 
     [Abrir plantilla](files/comparacion-prompt-breve.md)
 
--   **Lab 04 · Auditoría APM**
+-   **Lab 04 · Auditoría de reglas**
 
     Matriz para trazar requisitos, columnas, pruebas y evidencia.
 
-    [Abrir matriz](files/matriz-auditoria-apm.md)
+    [Abrir matriz](files/matriz-auditoria.md)
 
--   **Lab 05 · Equivalencia y regresión APM**
+-   **Lab 05 · Equivalencia y regresión**
 
     Plantilla para documentar la equivalencia, las reglas auditadas y los casos de regresión.
 
-    [Abrir plantilla de equivalencia](files/plantilla-equivalencia-apm.md) · [Abrir matriz de auditoría](files/matriz-auditoria-apm.md)
+    [Abrir plantilla de equivalencia](files/plantilla-equivalencia.md) · [Abrir matriz de auditoría](files/matriz-auditoria.md)
 
 </div>
 

@@ -1,13 +1,13 @@
-# Equivalencia y regresión APM
+# Equivalencia y regresión
 
 ## Invariantes
 
 | ID | Condición original | Debe conservarse |
 |---|---|---|
-| APM-008 | | |
-| APM-010 | | |
-| APM-011 | | |
-| APM-012 | | |
+| R-008 | | |
+| R-010 | | |
+| R-011 | | |
+| R-012 | | |
 
 ## Sección modular revisada
 
@@ -25,10 +25,10 @@
 
 | ID | Original | Revisado | Evidencia de equivalencia | Estado |
 |---|---|---|---|---|
-| APM-008 | | | | |
-| APM-010 | | | | |
-| APM-011 | | | | |
-| APM-012 | | | | |
+| R-008 | | | | |
+| R-010 | | | | |
+| R-011 | | | | |
+| R-012 | | | | |
 
 ## Regresiones
 

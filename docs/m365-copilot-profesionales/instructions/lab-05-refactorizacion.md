@@ -1,7 +1,7 @@
-# Laboratorio 05 – Refactorizar el APM Prompt con equivalencia y regresión
+# Laboratorio 05 – Refactorizar nuestro prompt inicial con equivalencia y regresión
 
 !!! warning "Acceso a materiales compartidos"
-    Asegúrate de tener acceso al Excel **202620 - Elly Maersk.xlsx** y al prompt maestro **APM Prompt.md**. Si no puedes abrir alguno, avisa a la instructora o a un compañero para que te dé acceso.
+    Asegúrate de tener acceso al Excel **202620 - Elly Maersk.xlsx** y a nuestro prompt inicial. Si no puedes abrir alguno, avisa a la instructora o a un compañero para que te dé acceso.
 
 ## Objetivos
 
@@ -16,9 +16,9 @@
 | Tiempo estimado | 40 min; base: estimación |
 | Dificultad | Intermedia |
 | Nivel | 200 |
-| Prerrequisitos | Haber completado la auditoría APM |
+| Prerrequisitos | Haber completado la auditoría de reglas |
 | Entorno | Editor y Excel |
-| Materiales iniciales | **APM Prompt.md** y **202620 - Elly Maersk.xlsx** (materiales compartidos); [plantilla-equivalencia-apm.md](../files/plantilla-equivalencia-apm.md) y [matriz-auditoria-apm.md](../files/matriz-auditoria-apm.md) |
+| Materiales iniciales | Nuestro prompt inicial y **202620 - Elly Maersk.xlsx** (materiales compartidos); [plantilla-equivalencia.md](../files/plantilla-equivalencia.md) y [matriz-auditoria.md](../files/matriz-auditoria.md) |
 
 ## Escenario
 
@@ -27,10 +27,10 @@ El prompt actual agrupa rol, reglas, transformaciones, métricas y entregables e
 ## Tarea 1 – Extraer invariantes
 
 ### Paso 1
-Abre **APM Prompt.md** y la [plantilla de equivalencia](../files/plantilla-equivalencia-apm.md). Busca `Crane CHE Name`, `Cycle_min_raw`, `Cycle_min_for_avg` y `360`. Completa primero **Invariantes**. No escribas la versión modular hasta haber documentado las condiciones originales.
+Abre nuestro prompt inicial y la [plantilla de equivalencia](../files/plantilla-equivalencia.md). Busca `Crane CHE Name`, `Cycle_min_raw`, `Cycle_min_for_avg` y `360`. Completa primero **Invariantes**. No escribas la versión modular hasta haber documentado las condiciones originales.
 
 ### Paso 2
-Copia esas invariantes en la plantilla y etiqueta cada una con un ID local APM-008/010/011/012 para esta práctica.
+Copia esas invariantes en la plantilla y etiqueta cada una con un ID local R-008/010/011/012 para esta práctica.
 
 ### Resultado esperado
 ✅ La plantilla contiene las condiciones que la refactorización no puede alterar.
@@ -71,7 +71,7 @@ Ciclo >360 min: debe permanecer en conteo total y Top 30, pero no en `Cycle_min_
 ## Tarea 4 – Revisar equivalencia
 
 ### Paso 1
-En **Equivalencia** de la plantilla, trabaja una fila cada vez. Copia la condición original, localiza su equivalente en la nueva versión y explica en **Evidencia de equivalencia** qué comportamiento permanece igual. Solo después asigna APROBADO (PASS), FALLIDO (FAIL) o NO EVALUABLE.
+En **Equivalencia** de la plantilla, trabaja una fila cada vez. Copia la condición original, localiza su equivalente en la nueva versión y explica en **Evidencia de equivalencia** qué comportamiento permanece igual. Solo después asigna APROBADO, FALLIDO o NO EVALUABLE.
 
 ### Paso 2
 Si Copilot está disponible, pídele que señale diferencias semánticas entre ambas versiones, pero utiliza la plantilla como criterio final, no la opinión del modelo.
