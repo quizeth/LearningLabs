@@ -1,4 +1,4 @@
-## Laboratorio 03 – Convertir una petición del caso en una especificación verificable (versión guiada)
+## Laboratorio 03 – Convertir una petición del caso en una especificación verificable
 
 !!! warning "Acceso a materiales compartidos"
     Asegúrate de tener acceso al Excel **202620 - Elly Maersk.xlsx** y a nuestro prompt inicial. Si no puedes abrir alguno, avisa a la instructora o a un compañero para que te dé acceso.
