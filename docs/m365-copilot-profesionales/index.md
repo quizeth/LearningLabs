@@ -100,7 +100,7 @@ Explora los laboratorios y sus recursos para aprender a incorporar Microsoft 365
 </div>
 
 !!! warning "Materiales compartidos"
-    **APM Prompt.md** (prompt maestro) y **202620 - Elly Maersk.xlsx** se comparten por separado. Si no tienes acceso a alguno, avisa a la instructora o a un compañero.
+    El prompt maestro y **202620 - Elly Maersk.xlsx** se comparten por separado. Si no tienes acceso a alguno, avisa a la instructora o a un compañero.
 
 ---
 
