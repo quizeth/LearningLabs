@@ -1,4 +1,4 @@
-# Laboratorio 05 – Refactorizar nuestro prompt inicial con equivalencia y regresión
+# Laboratorio opcional 03 – Refactorizar nuestro prompt inicial con equivalencia y regresión
 
 !!! warning "Acceso a materiales compartidos"
     Asegúrate de tener acceso al Excel **202620 - Elly Maersk.xlsx** y a nuestro prompt inicial. Si no puedes abrir alguno, avisa a la instructora o a un compañero para que te dé acceso.

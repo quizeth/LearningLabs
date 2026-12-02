@@ -1,4 +1,4 @@
-# Laboratorio 02 – Diagnosticar la fundamentación (grounding) con el caso operativo
+# Laboratorio opcional 01 – Diagnosticar la fundamentación (grounding) con el caso operativo
 
 !!! warning "Acceso a materiales compartidos"
     Asegúrate de tener acceso al Excel **202620 - Elly Maersk.xlsx** y a nuestro prompt inicial. Si no puedes abrir alguno, avisa a la instructora o a un compañero para que te dé acceso.

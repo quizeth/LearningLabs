@@ -35,29 +35,35 @@ Explora los laboratorios y sus recursos para aprender a incorporar Microsoft 365
 
     [Abrir laboratorio](instructions/lab-01-decidir-delegacion.md)
 
--   **Lab 02 · Diagnosticar grounding con el caso operativo**
-
-    Contrasta las respuestas de Copilot con el prompt maestro y el Excel, y distingue evidencia de inferencia.
-
-    [Abrir laboratorio](instructions/lab-02-diagnostico-grounding.md)
-
--   **Lab 03 · Convertir una petición del caso en una especificación verificable**
+-   **Lab 02 · Convertir una petición del caso en una especificación verificable**
 
     Define fuente, alcance, reglas y criterios de aceptación para comparar dos versiones de un prompt.
 
-    [Abrir laboratorio](instructions/lab-03-mejora-prompt-breve.md)
+    [Abrir laboratorio](instructions/lab-02-mejora-prompt-breve.md)
 
--   **Lab 04 · Auditar reglas críticas de nuestro prompt inicial**
+</div>
+
+## Laboratorios opcionales
+
+<div class="grid cards" markdown>
+
+-   **Lab opcional 01 · Diagnosticar grounding con el caso operativo**
+
+    Contrasta las respuestas de Copilot con el prompt inicial y el Excel, y distingue evidencia de inferencia.
+
+    [Abrir laboratorio](instructions/lab-opcional-01-diagnostico-grounding.md)
+
+-   **Lab opcional 02 · Auditar reglas críticas de nuestro prompt inicial**
 
     Vincula las reglas críticas del prompt con los datos del Excel y diseña pruebas positivas y negativas.
 
-    [Abrir laboratorio](instructions/lab-04-auditoria.md)
+    [Abrir laboratorio](instructions/lab-opcional-02-auditoria.md)
 
--   **Lab 05 · Refactorizar nuestro prompt inicial con equivalencia y regresión**
+-   **Lab opcional 03 · Refactorizar nuestro prompt inicial con equivalencia y regresión**
 
     Reorganiza las reglas de ordenación y ciclos sin cambiar su significado, y prepara pruebas de regresión.
 
-    [Abrir laboratorio](instructions/lab-05-refactorizacion.md)
+    [Abrir laboratorio](instructions/lab-opcional-03-refactorizacion.md)
 
 </div>
 
@@ -73,25 +79,25 @@ Explora los laboratorios y sus recursos para aprender a incorporar Microsoft 365
 
     [Abrir matriz](files/matriz-decision.md) · [Descargar matriz Excel](files/matriz-decision.xlsx) · [Ver solución de ejemplo](files/matriz-decision-demo.xlsx)
 
--   **Lab 02 · Ficha de grounding**
+-   **Lab opcional 01 · Ficha de grounding**
 
     Ficha para registrar afirmaciones, evidencias esperadas y observadas, y su clasificación.
 
     [Abrir ficha](files/ficha-grounding-dia1.md) · [Descargar ficha Excel](files/ficha-grounding-dia1.xlsx)
 
--   **Lab 03 · Comparación de prompt**
+-   **Lab 02 · Comparación de prompt**
 
     Plantilla para comparar la petición original con la versión revisada.
 
     [Abrir plantilla](files/comparacion-prompt-breve.md)
 
--   **Lab 04 · Auditoría de reglas**
+-   **Lab opcional 02 · Auditoría de reglas**
 
     Matriz para trazar requisitos, columnas, pruebas y evidencia.
 
     [Abrir matriz](files/matriz-auditoria.md)
 
--   **Lab 05 · Equivalencia y regresión**
+-   **Lab opcional 03 · Equivalencia y regresión**
 
     Plantilla para documentar la equivalencia, las reglas auditadas y los casos de regresión.
 

@@ -1,4 +1,4 @@
-# Laboratorio 04 – Auditar reglas críticas de nuestro prompt inicial
+# Laboratorio opcional 02 – Auditar reglas críticas de nuestro prompt inicial
 
 !!! warning "Acceso a materiales compartidos"
     Asegúrate de tener acceso al Excel **202620 - Elly Maersk.xlsx** y a nuestro prompt inicial. Si no puedes abrir alguno, avisa a la instructora o a un compañero para que te dé acceso.

@@ -1,4 +1,4 @@
-## Laboratorio 03 – Convertir una petición del caso en una especificación verificable
+## Laboratorio 02 – Convertir una petición del caso en una especificación verificable
 
 !!! warning "Acceso a materiales compartidos"
     Asegúrate de tener acceso al Excel **202620 - Elly Maersk.xlsx** y a nuestro prompt inicial. Si no puedes abrir alguno, avisa a la instructora o a un compañero para que te dé acceso.
@@ -25,7 +25,7 @@ Recibes la petición: **“Resume el rendimiento del buque y dime dónde está e
 
 - Los bloques de código son **texto para copiar y pegar** en Copilot, no comandos.
 - Todo lo que aparece entre corchetes y en mayúsculas, por ejemplo `[PEGA AQUÍ ...]`, **debes sustituirlo** antes de usar el texto. No dejes corchetes en el prompt final.
-- Trabaja en un archivo de texto llamado `lab03-prompts.txt`. Ahí irás guardando todas las versiones.
+- Trabaja en un archivo de texto llamado `lab02-prompts.txt`. Ahí irás guardando todas las versiones.
 
 ---
 
@@ -39,7 +39,7 @@ Las instrucciones personalizadas se aplican a **todas** tus conversaciones de Co
 2. Arriba a la derecha, selecciona **… (Configuración y más)** > **Configuración del chat**.
 3. En el menú izquierdo, selecciona **Personalización**.
 4. Busca el bloque **Instrucciones personalizadas** y selecciona **Editar instrucciones**.
-5. Si hay texto, cópialo entero y pégalo en `lab03-prompts.txt` bajo el título `INSTRUCCIONES ORIGINALES (RESTAURAR AL FINAL)`.
+5. Si hay texto, cópialo entero y pégalo en `lab02-prompts.txt` bajo el título `INSTRUCCIONES ORIGINALES (RESTAURAR AL FINAL)`.
 6. Cierra sin guardar cambios.
 
 !!! note "La interfaz puede variar"
@@ -125,7 +125,7 @@ No copies nada más del prompt inicial.
 
 #### Paso 2 – Montar los seis bloques en orden
 
-Copia cada bloque en `lab03-prompts.txt` bajo el título `PROMPT B`, en este orden. Sustituye los corchetes.
+Copia cada bloque en `lab02-prompts.txt` bajo el título `PROMPT B`, en este orden. Sustituye los corchetes.
 
 **Bloque 1 – Objetivo y audiencia**
 
@@ -276,7 +276,7 @@ Aplica estas correcciones y devuélveme solo el texto final, en un bloque, sin e
 [PEGA AQUÍ TUS CORRECCIONES]
 ```
 
-Guarda el texto final en `lab03-prompts.txt` bajo el título `INSTRUCCIONES DEL LAB`.
+Guarda el texto final en `lab02-prompts.txt` bajo el título `INSTRUCCIONES DEL LAB`.
 
 #### Paso 4 – Escribir el Prompt C (prompt de usuario reducido)
 
