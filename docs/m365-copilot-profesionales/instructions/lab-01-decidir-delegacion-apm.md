@@ -15,7 +15,7 @@
 |---|---|
 | Tiempo estimado | 35 min |
 | Entorno | Excel y Copilot |
-| Materiales iniciales | Nuestro prompt inicial y **202620 - Elly Maersk.xlsx** (materiales compartidos); [matriz-decision.md](../files/matriz-decision.md) |
+| Materiales iniciales | Nuestro prompt inicial y **202620 - Elly Maersk.xlsx** (materiales compartidos); [Matriz de decisión (formato web](../files/matriz-decision.md) o como [archivo Excel descargable)](../files/matriz-decision.xlsx) |
 
 ## Escenario
 
