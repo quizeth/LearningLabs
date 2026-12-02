@@ -14,10 +14,7 @@
 | Elemento | Valor |
 |---|---|
 | Tiempo estimado | 25 min; base: estimación |
-| Dificultad | Intermedia |
-| Nivel | 200 |
-| Prerrequisitos | Demostración sobre fuentes y fundamentación (grounding) |
-| Entorno | Microsoft 365 Copilot si está disponible; editor; Excel |
+| Entorno | Microsoft 365 Copilot; editor; Excel |
 | Materiales iniciales | Nuestro prompt inicial y **202620 - Elly Maersk.xlsx** (materiales compartidos); [ficha-grounding-dia1.md](../files/ficha-grounding-dia1.md) |
 
 ## Escenario

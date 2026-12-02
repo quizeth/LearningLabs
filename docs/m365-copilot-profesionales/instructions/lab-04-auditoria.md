@@ -14,9 +14,6 @@
 | Elemento | Valor |
 |---|---|
 | Tiempo estimado | 35 min; base: estimación |
-| Dificultad | Intermedia |
-| Nivel | 200 |
-| Prerrequisitos | Haber completado el laboratorio sobre prompts verificables |
 | Entorno | Editor y Excel |
 | Materiales iniciales | Nuestro prompt inicial y **202620 - Elly Maersk.xlsx** (materiales compartidos); [matriz-auditoria.md](../files/matriz-auditoria.md) |
 

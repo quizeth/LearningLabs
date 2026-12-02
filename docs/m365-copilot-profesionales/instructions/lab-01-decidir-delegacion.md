@@ -15,7 +15,7 @@
 |---|---|
 | Tiempo estimado | 35 min |
 | Entorno | Excel y Copilot |
-| Materiales iniciales | Nuestro prompt inicial y **202620 - Elly Maersk.xlsx** (materiales compartidos); [Matriz de decisión (formato web](../files/matriz-decision.md) o como [archivo Excel descargable)](../files/matriz-decision.xlsx) |
+| Materiales iniciales | Nuestro prompt inicial y **202620 - Elly Maersk.xlsx** (materiales compartidos); [matriz de decisión (formato web)](../files/matriz-decision.md) o [matriz de decisión en Excel (descargable)](../files/matriz-decision.xlsx) |
 
 ## Escenario
 
@@ -24,12 +24,12 @@ El equipo quiere reutilizar Copilot para analizar un Excel operativo. El prompt 
 ## Tarea 1 – Localizar cinco decisiones del caso
 
 ### Paso 1
-Abre el prompt inicial en un editor. Usa Buscar (`Ctrl+F`) para localizar `Ref_Time`, `360`, `CMPH`, `correlaciones` y `acciones`. Abre también la [matriz-decision.md](../files/matriz-decision.md) y deja ambos archivos lado a lado.
+Abre el prompt inicial en un editor. Usa Buscar (`Ctrl+F`) para localizar `Ref_Time`, `360`, `CMPH`, `correlaciones` y `acciones`. Abre también la [matriz de decisión (formato web)](../files/matriz-decision.md) y deja ambos archivos lado a lado.
 
 Ahora vuelve al `prompt inicial` y localiza las reglas de `Ref_Time`, ciclos >360 min, `CMPH`, correlaciones/posibles causas y acciones sugeridas.
 
 ### Paso 2
-En la [matriz-decision.md](../files/matriz-decision.md), clasifica cada salida como **cálculo verificable**, **interpretación/correlación** o **recomendación/acción**. Añade la consecuencia concreta de equivocarse.
+En la [matriz de decisión (formato web)](../files/matriz-decision.md), clasifica cada salida como **cálculo verificable**, **interpretación/correlación** o **recomendación/acción**. Añade la consecuencia concreta de equivocarse.
 
 ### Paso 3
 Abre `202620 - Elly Maersk.xlsx` en Excel y entra en la hoja `Listado`.
@@ -51,7 +51,7 @@ En el Excel localiza `FANU3408292` y `HAMU2763310`. Anota `Move Kind` y el campo
 ## Tarea 2 – Asignar supervisión y control
 
 ### Paso 1
-Vuelve a la [matriz-decision.md](../files/matriz-decision.md). Para cada fila, completa primero **Consecuencia si falla** y **Justificación**. Después selecciona en **Supervisión** exactamente una opción: `supervisión directa`, `supervisión continua` o `sin supervisión humana`, justificándolo por impacto y reversibilidad.
+Vuelve a la [matriz de decisión (formato web)](../files/matriz-decision.md). Para cada fila, completa primero **Consecuencia si falla** y **Justificación**. Después selecciona en **Supervisión** exactamente una opción: `supervisión directa`, `supervisión continua` o `sin supervisión humana`, justificándolo por impacto y reversibilidad.
 
 ### Paso 2
 Define un control observable: muestra independiente de `Ref_Time`; recálculo de ciclos; reconciliación de `CMPH`; etiquetado de correlaciones; aprobación antes de actuar.
@@ -62,7 +62,7 @@ Define un control observable: muestra independiente de `Ref_Time`; recálculo de
 ## Tarea 3 – Diseñar tres pruebas antes de ejecutar
 
 ### Paso 1
-En la [matriz-decision.md](../files/matriz-decision.md), baja hasta **Diseño de validación**. Completa las filas `Ref_Time`, `Ciclo por grúa` y `CMPH` en este orden: **Entrada → Esperado conceptual → Método de contraste → Evidencia → Revisión → Estado**. No empieces por el Estado.
+En la [matriz de decisión (formato web)](../files/matriz-decision.md), baja hasta **Diseño de validación**. Completa las filas `Ref_Time`, `Ciclo por grúa` y `CMPH` en este orden: **Entrada → Esperado conceptual → Método de contraste → Evidencia → Revisión → Estado**. No empieces por el Estado.
 
 Completa el bloque **Diseño de validación** para `Ref_Time`, ciclo por grúa y `CMPH`: entrada, resultado esperado conceptual, método de contraste, evidencia y revisión.
 
@@ -84,7 +84,7 @@ Abre una conversación nueva en Copilot. Añade únicamente los archivos que el 
 Usando exclusivamente los materiales proporcionados, explica qué verificarías antes de afirmar que una grúa tiene peor rendimiento. Separa: (1) datos o cálculos necesarios, (2) patrones observados, (3) posibles causas que deben tratarse como correlaciones y (4) decisiones que requieren revisión humana. No inventes resultados numéricos.
 ```
 
-Guarda los fragmentos necesarios en la [matriz-decision.md](../files/matriz-decision.md).
+Guarda los fragmentos necesarios en la [matriz de decisión (formato web)](../files/matriz-decision.md).
 
 Usa solo los archivos autorizados y pregunta qué habría que verificar antes de afirmar que una grúa tiene peor rendimiento. Exige separar datos/cálculos, patrones, posibles causas y acciones.
 
@@ -117,3 +117,6 @@ Registra un ejemplo que aceptarías como hecho, uno como interpretación y uno q
 - Una salida confiable necesita una prueba definida antes de ejecutar.
 - La supervisión se decide por consecuencias, no por fluidez de la respuesta.
 - `NO EVALUABLE` es preferible a inventar evidencia.
+
+!!! note "Solución de ejemplo"
+    Cuando termines el ejercicio, consulta la [matriz de decisión resuelta](../files/matriz-decision-demo.xlsx) para contrastar tus respuestas.

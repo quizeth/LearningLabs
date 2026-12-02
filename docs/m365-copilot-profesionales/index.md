@@ -71,7 +71,7 @@ Explora los laboratorios y sus recursos para aprender a incorporar Microsoft 365
 
     Plantilla para clasificar tareas, consecuencias, supervisión y controles verificables.
 
-    [Abrir matriz](files/matriz-decision.md) · [Descargar matriz Excel](files/matriz-decision.xlsx)
+    [Abrir matriz](files/matriz-decision.md) · [Descargar matriz Excel](files/matriz-decision.xlsx) · [Ver solución de ejemplo](files/matriz-decision-demo.xlsx)
 
 -   **Lab 02 · Ficha de grounding**
 

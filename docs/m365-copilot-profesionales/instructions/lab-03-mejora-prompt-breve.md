@@ -14,10 +14,7 @@
 | Elemento | Valor |
 |---|---|
 | Tiempo estimado | 25 min; base: estimación |
-| Dificultad | Intermedia |
-| Nivel | 200 |
-| Prerrequisitos | Demostración sobre refactorización y auditoría |
-| Entorno | Microsoft 365 Copilot si está disponible; editor; Excel |
+| Entorno | Microsoft 365 Copilot; editor; Excel |
 | Materiales iniciales | Nuestro prompt inicial y **202620 - Elly Maersk.xlsx** (materiales compartidos); [comparacion-prompt-breve.md](../files/comparacion-prompt-breve.md) |
 
 ## Escenario
@@ -52,7 +49,7 @@ Incluye una condición de abstención: no inventar resultados ni completar datos
 ## Tarea 3 – Comparar las dos versiones
 
 ### Paso 1
-Si Copilot está disponible, utiliza dos chats nuevos o reinicia el contexto. En ambos usa exactamente el mismo Excel.
+Utiliza dos chats nuevos de Microsoft 365 Copilot o reinicia el contexto. En ambos usa exactamente el mismo Excel.
 
 - Prueba A: pega la petición original.
 - Prueba B: pega la versión revisada.

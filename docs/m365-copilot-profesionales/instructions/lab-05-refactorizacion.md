@@ -14,9 +14,6 @@
 | Elemento | Valor |
 |---|---|
 | Tiempo estimado | 40 min; base: estimación |
-| Dificultad | Intermedia |
-| Nivel | 200 |
-| Prerrequisitos | Haber completado la auditoría de reglas |
 | Entorno | Editor y Excel |
 | Materiales iniciales | Nuestro prompt inicial y **202620 - Elly Maersk.xlsx** (materiales compartidos); [plantilla-equivalencia.md](../files/plantilla-equivalencia.md) y [matriz-auditoria.md](../files/matriz-auditoria.md) |
 
@@ -74,7 +71,7 @@ Ciclo >360 min: debe permanecer en conteo total y Top 30, pero no en `Cycle_min_
 En **Equivalencia** de la plantilla, trabaja una fila cada vez. Copia la condición original, localiza su equivalente en la nueva versión y explica en **Evidencia de equivalencia** qué comportamiento permanece igual. Solo después asigna APROBADO, FALLIDO o NO EVALUABLE.
 
 ### Paso 2
-Si Copilot está disponible, pídele que señale diferencias semánticas entre ambas versiones, pero utiliza la plantilla como criterio final, no la opinión del modelo.
+Pide a Microsoft 365 Copilot que señale diferencias semánticas entre ambas versiones, pero utiliza la plantilla como criterio final, no la opinión del modelo.
 
 ### Paso 3
 Registra como FALLIDO (FAIL) cualquier diferencia que pudiera alterar cálculos futuros y corrige la sección revisada.
