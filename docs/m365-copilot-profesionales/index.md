@@ -108,6 +108,12 @@ Explora los laboratorios y sus recursos para aprender a incorporar Microsoft 365
 
 <div class="grid cards" markdown>
 
+-   **Ejemplo de instrucciones personalizadas**
+
+    Ejemplo de referencia para redactar instrucciones personalizadas.
+
+    [Abrir ejemplo](files/Ejemplo%20-%20Instrucciones%20personalizadas.md)
+
 -   **Presentación del curso · PPTX**
 
     Disponible próximamente. La presentación se añadirá aquí cuando esté lista.
