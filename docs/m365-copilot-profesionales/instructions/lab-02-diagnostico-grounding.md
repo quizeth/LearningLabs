@@ -15,7 +15,7 @@
 |---|---|
 | Tiempo estimado | 25 min; base: estimación |
 | Entorno | Microsoft 365 Copilot; editor; Excel |
-| Materiales iniciales | Nuestro prompt inicial y **202620 - Elly Maersk.xlsx** (materiales compartidos); [ficha-grounding-dia1.md](../files/ficha-grounding-dia1.md) |
+| Materiales iniciales | Nuestro prompt inicial y **202620 - Elly Maersk.xlsx** (materiales compartidos); [ficha-grounding-dia1.md](../files/ficha-grounding-dia1.md) · [ficha de grounding en Excel](../files/ficha-grounding-dia1.xlsx) |
 
 ## Escenario
 
@@ -90,3 +90,6 @@ Reformula la petición para que use solo fuentes autorizadas, separe hechos de i
 - Una respuesta puede estar fundamentada en una regla y aun aplicarla mal a los datos.
 - La evidencia esperada debe definirse antes de consultar.
 - Una limitación explícita es una salida válida.
+
+!!! note "Ficha de trabajo en Excel"
+    También puedes completar el laboratorio en la [ficha de grounding en Excel](../files/ficha-grounding-dia1.xlsx).

@@ -77,7 +77,7 @@ Explora los laboratorios y sus recursos para aprender a incorporar Microsoft 365
 
     Ficha para registrar afirmaciones, evidencias esperadas y observadas, y su clasificación.
 
-    [Abrir ficha](files/ficha-grounding-dia1.md)
+    [Abrir ficha](files/ficha-grounding-dia1.md) · [Descargar ficha Excel](files/ficha-grounding-dia1.xlsx)
 
 -   **Lab 03 · Comparación de prompt**
 
