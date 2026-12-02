@@ -1,13 +1,14 @@
-# Ficha de grounding
+# Ficha de grounding APM
 
-| Prueba | Afirmación | Fuente o fragmento | Clasificación | Estado |
-|---|---|---|---|---|
-| Ref_Time 1 | | | sustentada / inferida / ausente | PASS / FAIL / NO EVALUABLE |
-| Ref_Time 2 | | | sustentada / inferida / ausente | PASS / FAIL / NO EVALUABLE |
-| Límite | | | sustentada / inferida / ausente | PASS / FAIL / NO EVALUABLE |
+| Pregunta | Evidencia esperada | Afirmación observada | Evidencia observada | Clasificación | Estado |
+|---|---|---|---|---|---|
+| Ref_Time Load | | | | | |
+| Ref_Time Discharge | | | | | |
+| Ciclos >360 | | | | | |
+| CMPH / mejor grúa | | | | | |
 
-## Petición revisada
+## Petición revisada con abstención
 
 ```text
-Escribe aquí la petición con condición de abstención.
+Escribe aquí la petición.
 ```

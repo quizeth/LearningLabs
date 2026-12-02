@@ -1,96 +1,107 @@
-# Laboratorio 05 – Refactorizar reglas APM sin cambiar su significado
+# Laboratorio 05 – Refactorizar el APM Prompt con equivalencia y regresión
 
 !!! warning "Acceso a materiales compartidos"
-    Asegúrate de tener acceso al Excel **202620 - Elly Maersk.xlsx** y al prompt maestro **APM Prompt.md**, que se utilizarán en los laboratorios APM. Si no puedes abrir alguno, avisa a la instructora o a un compañero para que te dé acceso.
+    Asegúrate de tener acceso al Excel **202620 - Elly Maersk.xlsx** y al prompt maestro **APM Prompt.md**. Si no puedes abrir alguno, avisa a la instructora o a un compañero para que te dé acceso.
 
 ## Objetivos
 
-Al finalizar este laboratorio, podrás:
-
-- Separar entradas, transformación, cálculo, validación y salida.
-- Demostrar equivalencia para ordenación y ciclos.
-- Preparar casos de regresión para M4.
+- Reorganizar reglas complejas sin cambiar su semántica operativa.
+- Demostrar equivalencia mediante una matriz de reglas y pruebas.
+- Preparar regresiones sobre ordenación, ciclos y exclusiones para el Día 2.
 
 ## Información del laboratorio
 
-!!! info "Información del laboratorio"
-    | Elemento | Valor |
-    |---|---|
-    | Tiempo estimado | 30 minutos (estimación) |
-    | Dificultad | Intermedia |
-    | Nivel de audiencia | 200 |
-    | Requisitos previos | Haber completado la auditoría APM |
-    | Entorno | Editor de texto; APM Prompt y Excel original |
+| Elemento | Valor |
+|---|---|
+| Tiempo estimado | 40 min; base: estimación |
+| Dificultad | Intermedia |
+| Nivel | 200 |
+| Prerrequisitos | Haber completado la auditoría APM |
+| Entorno | Editor y Excel |
+| Materiales iniciales | **APM Prompt.md** y **202620 - Elly Maersk.xlsx** (materiales compartidos); [plantilla-equivalencia-apm.md](../files/plantilla-equivalencia-apm.md) y [matriz-auditoria-apm.md](../files/matriz-auditoria-apm.md) |
 
 ## Escenario
 
-El APM Prompt mezcla reglas de negocio, decisiones técnicas, formato y entregables. Debes reorganizar una sección para que pueda probarse y mantenerse sin cambiar las reglas operativas.
+El prompt actual agrupa rol, reglas, transformaciones, métricas y entregables en un único bloque. Necesitas una versión mantenible, pero una redacción más limpia no sirve si cambia el comportamiento. Refactorizarás solo la parte de ordenación y ciclos y demostrarás equivalencia.
 
-## Información del entorno
-
-!!! info "Información del entorno"
-    | Elemento | Valor |
-    |---|---|
-    | Inicio de sesión | Usa la cuenta asignada para el curso |
-    | Herramientas y versiones | Experiencia de Microsoft 365 Copilot disponible en el entorno del curso; interfaz exacta por confirmar |
-    | Materiales iniciales | **APM Prompt.md** y **202620 - Elly Maersk.xlsx** (materiales compartidos; consulta la nota de acceso), y [plantilla-equivalencia-apm.md](../files/plantilla-equivalencia-apm.md) |
-
-## Tarea 1 – Modularizar
+## Tarea 1 – Extraer invariantes
 
 ### Paso 1
+Abre **APM Prompt.md** y la [plantilla de equivalencia](../files/plantilla-equivalencia-apm.md). Busca `Crane CHE Name`, `Cycle_min_raw`, `Cycle_min_for_avg` y `360`. Completa primero **Invariantes**. No escribas la versión modular hasta haber documentado las condiciones originales.
 
-Abre **APM Prompt.md** y [plantilla-equivalencia-apm.md](../files/plantilla-equivalencia-apm.md).
 ### Paso 2
+Copia esas invariantes en la plantilla y etiqueta cada una con un ID local APM-008/010/011/012 para esta práctica.
 
-Refactoriza únicamente las reglas de ordenación y ciclo en cinco bloques: **Entradas**, **Ordenación**, **Cálculo**, **Validación** y **Salida**.
-### Paso 3
-
-Conserva literalmente estas condiciones: ordenar por Crane CHE Name, Ref_Time y Unit Nbr; calcular ciclo solo respecto al movimiento anterior de la misma grúa; conservar Cycle_min_raw, Cycle_min y Cycle_min_for_avg.
 ### Resultado esperado
+✅ La plantilla contiene las condiciones que la refactorización no puede alterar.
 
-✅ La sección revisada tiene cinco bloques.
-✅ No se ha alterado el orden de claves ni la frontera entre grúas.
-## Tarea 2 – Demostrar equivalencia
+## Tarea 2 – Modularizar sin cambiar reglas
 
 ### Paso 1
+En **Sección modular revisada**, escribe solo dentro de estos cinco encabezados:
 
-Completa APM-008, APM-010 y APM-011 en la plantilla de equivalencia.
+- **Entradas**: columnas requeridas.
+- **Ordenación**: claves y precedencia.
+- **Cálculo**: ciclo y derivados.
+- **Validación**: frontera de grúa y regla >360.
+- **Salida**: campos que deben conservarse.
+
+No borres la tabla de invariantes mientras reescribes.
+
 ### Paso 2
+Mantén la precedencia exacta de las claves y la frontera entre grúas. No añadas nuevas reglas ni simplifiques `Cycle_min_for_avg`.
 
-Define un caso normal, un caso de cambio de grúa y un caso de ciclo superior a 360 minutos.
-### Paso 3
-
-Para cada caso, indica qué debe conservarse y qué estado usarás si no se ejecuta.
 ### Resultado esperado
+✅ Existe una sección modular que conserva todas las invariantes identificadas.
 
-✅ La tabla vincula regla original, regla revisada y prueba.
-✅ Los tres casos de regresión están definidos sin inventar resultados.
+## Tarea 3 – Diseñar tres regresiones
+
+### Paso 1
+En **Regresiones**, empieza por `Movimiento normal`. Describe dos movimientos consecutivos de la misma grúa e identifica los dos `Ref_Time`. Escribe que el resultado esperado conceptual es la diferencia temporal y deja el valor numérico como NO EVALUABLE hasta ejecutarlo.
+
+### Paso 2
+Cambio de grúa: el primer movimiento de una nueva grúa no debe heredar el movimiento anterior de otra grúa.
+
+### Paso 3
+Ciclo >360 min: debe permanecer en conteo total y Top 30, pero no en `Cycle_min_for_avg`.
+
+### Resultado esperado
+✅ Tres regresiones indican entrada, regla, esperado conceptual y evidencia necesaria.
+
+## Tarea 4 – Revisar equivalencia
+
+### Paso 1
+En **Equivalencia** de la plantilla, trabaja una fila cada vez. Copia la condición original, localiza su equivalente en la nueva versión y explica en **Evidencia de equivalencia** qué comportamiento permanece igual. Solo después asigna APROBADO (PASS), FALLIDO (FAIL) o NO EVALUABLE.
+
+### Paso 2
+Si Copilot está disponible, pídele que señale diferencias semánticas entre ambas versiones, pero utiliza la plantilla como criterio final, no la opinión del modelo.
+
+### Paso 3
+Registra como FALLIDO (FAIL) cualquier diferencia que pudiera alterar cálculos futuros y corrige la sección revisada.
+
+### Resultado esperado
+✅ Cada invariante tiene evidencia de equivalencia o un estado explícito; no se confía en similitud textual.
 
 ## Validación
 
 ### Comprobación 1
+**Resultado esperado:** la versión revisada mantiene el orden `Crane CHE Name` → `Ref_Time` → `Unit Nbr`.
 
-**Resultado esperado**
+**Método de verificación:** localizar las tres claves en el bloque Ordenación y comprobar su precedencia.
 
-Equivalencia semántica.
-
-**Método de verificación**
-
-Comprueba que APM-008 mantiene las tres claves en el mismo orden; APM-010 usa movimientos consecutivos; APM-011 bloquea ciclos entre grúas.
 ### Comprobación 2
+**Resultado esperado:** no hay ciclos entre grúas y los valores >360 no se incluyen en los promedios.
 
-**Resultado esperado**
+**Método de verificación:** comprobar las regresiones de cambio de grúa y exclusión.
 
-Pruebas preparadas.
+### Comprobación 3
+**Resultado esperado:** se conservan `Cycle_min_raw`, `Cycle_min` y `Cycle_min_for_avg`.
 
-**Método de verificación**
-
-Cada caso especifica entrada, resultado esperado conceptual, evidencia y estado; los valores no calculados quedan NO EVALUABLE.
+**Método de verificación:** revisar los bloques Cálculo y Salida y la matriz de equivalencia.
 
 ## Ideas clave
 
-Al completar este laboratorio, podrás:
-
-- Modularizar sin cambiar reglas.
-- Documentar equivalencia.
-- Preparar regresiones antes de modificar instrucciones.
+- Refactorizar reglas exige demostrar equivalencia, no solo mejorar redacción.
+- Las invariantes convierten un prompt largo en una especificación mantenible.
+- Los casos de regresión protegen contra cambios silenciosos.
+- En el Día 2 se podrán ejecutar estas pruebas en lugar de volver a diseñarlas.

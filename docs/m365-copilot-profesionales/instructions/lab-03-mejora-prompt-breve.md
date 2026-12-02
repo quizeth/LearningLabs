@@ -1,93 +1,85 @@
-# Laboratorio 03 – Mejorar un prompt breve
+# Laboratorio 03 – Convertir una petición APM en una especificación verificable
 
 !!! warning "Acceso a materiales compartidos"
-    Asegúrate de tener acceso al Excel **202620 - Elly Maersk.xlsx** y al prompt maestro **APM Prompt.md**, que se utilizarán en los laboratorios APM. Si no puedes abrir alguno, avisa a la instructora o a un compañero para que te dé acceso.
+    Asegúrate de tener acceso al Excel **202620 - Elly Maersk.xlsx** y al prompt maestro **APM Prompt.md**. Si no puedes abrir alguno, avisa a la instructora o a un compañero para que te dé acceso.
 
 ## Objetivos
 
-Al finalizar este laboratorio, podrás:
-
-- Transformar una petición vaga en una especificación verificable.
-- Definir fuentes, restricciones, formato y criterios de aceptación.
-- Comparar dos respuestas sin confundir estilo con corrección.
+- Transformar una petición vaga en un prompt con fuente, alcance y aceptación.
+- Aplicar restricciones reales del caso APM sin copiar todavía todo el prompt original.
+- Comparar dos versiones mediante criterios funcionales.
 
 ## Información del laboratorio
 
-!!! info "Información del laboratorio"
-    | Elemento | Valor |
-    |---|---|
-    | Tiempo estimado | 15 minutos (estimación) |
-    | Dificultad | Intermedia |
-    | Nivel de audiencia | 200 |
-    | Requisitos previos | Haber observado la demostración de refactorización de un prompt breve |
-    | Entorno | Microsoft 365 Copilot; se proporciona el archivo Excel APM |
+| Elemento | Valor |
+|---|---|
+| Tiempo estimado | 25 min; base: estimación |
+| Dificultad | Intermedia |
+| Nivel | 200 |
+| Prerrequisitos | Demostración sobre refactorización y auditoría |
+| Entorno | Microsoft 365 Copilot si está disponible; editor; Excel |
+| Materiales iniciales | **APM Prompt.md** y **202620 - Elly Maersk.xlsx** (materiales compartidos); [comparacion-prompt-breve.md](../files/comparacion-prompt-breve.md) |
 
 ## Escenario
 
-Un responsable solicita: “Resume el rendimiento del buque”. La petición no define fuente, audiencia, alcance ni criterio de éxito. Debes producir una versión que pueda evaluarse sin inventar contexto.
+Recibes la petición: **“Resume el rendimiento del buque y dime dónde está el problema.”** Es demasiado ambigua para evaluar la respuesta. Debes convertirla en una especificación breve y verificable que prepare el trabajo de auditoría.
 
-## Información del entorno
-
-!!! info "Información del entorno"
-    | Elemento | Valor |
-    |---|---|
-    | Inicio de sesión | Usa la cuenta asignada para el curso |
-    | Herramientas y versiones | Experiencia de Microsoft 365 Copilot disponible en el entorno del curso; interfaz exacta por confirmar |
-    | Materiales iniciales | **APM Prompt.md** y **202620 - Elly Maersk.xlsx** (materiales compartidos; consulta la nota de acceso), y [comparacion-prompt-breve.md](../files/comparacion-prompt-breve.md) |
-
-## Tarea 1 – Rediseñar la petición
+## Tarea 1 – Descomponer la petición original
 
 ### Paso 1
+Abre la [plantilla de comparación](../files/comparacion-prompt-breve.md). En la tabla **Carencias**, trabaja de arriba abajo. Marca primero Sí/No en **¿Existe?** y después completa **Qué falta**. No redactes el prompt revisado hasta terminar las siete filas.
 
-Conserva el objetivo general, pero añade: fuente permitida, audiencia, tres preguntas concretas, formato de salida, separación entre hechos e inferencias y condición de abstención.
 ### Paso 2
+Elige únicamente tres elementos del caso: `Ref_Time`, ciclos por grúa y una interpretación de posibles cuellos de botella.
 
-No añadas columnas, KPIs ni reglas que no estén en **APM Prompt.md** o en **202620 - Elly Maersk.xlsx**.
+### Resultado esperado
+✅ La petición original tiene carencias identificadas y el alcance está limitado a tres elementos.
+
+## Tarea 2 – Escribir la versión verificable
+
+### Paso 1
+En **Versión revisada**, escribe seis bloques y en este orden: (1) objetivo y audiencia, (2) fuente autorizada, (3) alcance, (4) reglas, (5) formato de salida, (6) aceptación y abstención. Usa `APM Prompt.md` únicamente para copiar reglas del caso, no para copiar todo el prompt.
+
+### Paso 2
+Añade criterios de aceptación: `Ref_Time` respeta `Move Kind`; ciclos no cruzan grúas; posibles causas se etiquetan como correlaciones.
+
 ### Paso 3
+Incluye una condición de abstención: no inventar resultados ni completar datos ausentes.
 
-Registra la versión original y la revisada en [comparacion-prompt-breve.md](../files/comparacion-prompt-breve.md).
 ### Resultado esperado
+✅ Existe un prompt breve con fuente, alcance, reglas, salida y criterios observables.
 
-✅ El prompt revisado contiene objetivo, fuente, restricciones, salida y aceptación.
-✅ El prompt no introduce datos ni reglas nuevas.
-## Tarea 2 – Comparar
+## Tarea 3 – Comparar las dos versiones
 
 ### Paso 1
+Si Copilot está disponible, utiliza dos chats nuevos o reinicia el contexto. En ambos usa exactamente el mismo Excel.
 
-Si el entorno lo permite, ejecuta ambas versiones con el mismo archivo. Si no es posible, compara el diseño y marca la ejecución como NO EVALUABLE.
+- Prueba A: pega la petición original.
+- Prueba B: pega la versión revisada.
+
+Registra en la tabla **Comparación** de la plantilla solo los fragmentos necesarios para evaluar los criterios. Si no se ejecutan las pruebas, evalúa el diseño y marca la ejecución como NO EVALUABLE.
+
 ### Paso 2
+Clasifica las diferencias como **funcionales**, **de evidencia** o **solo de estilo**. Sin ejecución, evalúa el diseño y marca el resultado de ejecución NO EVALUABLE.
 
-Identifica una diferencia funcional y una diferencia meramente estilística.
 ### Resultado esperado
-
-✅ La comparación usa la misma fuente.
-✅ La conclusión distingue mejora funcional y cambio de estilo.
+✅ La comparación no confunde una redacción más elegante con una mejora de fiabilidad.
 
 ## Validación
 
 ### Comprobación 1
+**Resultado esperado:** el prompt revisado contiene fuente, tres elementos de alcance, reglas y criterios de aceptación.
 
-**Resultado esperado**
+**Método de verificación:** usar la tabla de la plantilla y comprobar cada campo.
 
-Prompt verificable.
-
-**Método de verificación**
-
-Comprueba que incluye fuente única, criterio de abstención y formato de salida.
 ### Comprobación 2
+**Resultado esperado:** cualquier mejora declarada de exactitud tiene evidencia o se mantiene NO EVALUABLE.
 
-**Resultado esperado**
-
-Comparación honesta.
-
-**Método de verificación**
-
-Verifica que no se declara una mejora de exactitud sin evidencia de ejecución.
+**Método de verificación:** revisar la columna de evidencia de la comparación.
 
 ## Ideas clave
 
-Al completar este laboratorio, podrás:
-
-- Diseñar prompts como especificaciones.
-- Preservar restricciones y fuentes.
-- Comparar resultados mediante criterios previos.
+- Un buen prompt define cómo juzgar el resultado.
+- Limitar alcance mejora trazabilidad.
+- Las reglas operativas deben convertirse en criterios observables.
+- El estilo no prueba exactitud.

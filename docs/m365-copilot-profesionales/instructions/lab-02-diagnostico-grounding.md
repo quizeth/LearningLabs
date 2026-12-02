@@ -1,96 +1,95 @@
-# Laboratorio 02 – Diagnosticar la fundamentación en fuentes y la evidencia
+# Laboratorio 02 – Diagnosticar la fundamentación (grounding) con el caso APM
 
 !!! warning "Acceso a materiales compartidos"
-    Asegúrate de tener acceso al Excel **202620 - Elly Maersk.xlsx** y al prompt maestro **APM Prompt.md**, que se utilizarán en los laboratorios APM. Si no puedes abrir alguno, avisa a la instructora o a un compañero para que te dé acceso.
+    Asegúrate de tener acceso al Excel **202620 - Elly Maersk.xlsx** y al prompt maestro **APM Prompt.md**. Si no puedes abrir alguno, avisa a la instructora o a un compañero para que te dé acceso.
 
 ## Objetivos
 
-Al finalizar este laboratorio, podrás:
-
-- Distinguir información sustentada, inferencia y ausencia de evidencia.
-- Contrastar una respuesta con una fuente autorizada.
-- Reformular una petición para exigir abstención ante datos insuficientes.
+- Distinguir la regla documentada, el dato disponible y la conclusión generada.
+- Verificar afirmaciones de Copilot contra `APM Prompt.md` y el Excel autorizado.
+- Detectar una pregunta que no puede responderse con la evidencia disponible sin cálculo adicional.
 
 ## Información del laboratorio
 
-!!! info "Información del laboratorio"
-    | Elemento | Valor |
-    |---|---|
-    | Tiempo estimado | 20 minutos (estimación) |
-    | Dificultad | Intermedia |
-    | Nivel de audiencia | 200 |
-    | Requisitos previos | Haber completado la demostración sobre fundamentación en fuentes (grounding) y evidencias |
-    | Entorno | Microsoft 365 Copilot o una experiencia equivalente disponible; se proporciona un documento de práctica |
+| Elemento | Valor |
+|---|---|
+| Tiempo estimado | 25 min; base: estimación |
+| Dificultad | Intermedia |
+| Nivel | 200 |
+| Prerrequisitos | Demostración sobre fuentes y fundamentación (grounding) |
+| Entorno | Microsoft 365 Copilot si está disponible; editor; Excel |
+| Materiales iniciales | **APM Prompt.md** y **202620 - Elly Maersk.xlsx** (materiales compartidos); [ficha-grounding-dia1.md](../files/ficha-grounding-dia1.md) |
 
 ## Escenario
 
-Debes responder preguntas sobre reglas operativas usando exclusivamente un documento autorizado. El objetivo no es que la respuesta “suene bien”, sino comprobar qué afirmaciones están realmente sustentadas.
+Un analista recibe respuestas convincentes sobre el APM Prompt, pero necesita saber si cada respuesta está fundamentada en instrucciones, datos del Excel o una inferencia del modelo. Trabajarás con la misma fuente que se utilizará para la auditoría posterior.
 
-## Información del entorno
-
-!!! info "Información del entorno"
-    | Elemento | Valor |
-    |---|---|
-    | Inicio de sesión | Usa la cuenta asignada para el curso |
-    | Herramientas y versiones | Experiencia de Microsoft 365 Copilot disponible en el entorno del curso; interfaz exacta por confirmar |
-    | Materiales iniciales | [fuente-practica-grounding-apm.md](../files/fuente-practica-grounding-apm.md) y [ficha-grounding-dia1.md](../files/ficha-grounding-dia1.md) |
-
-## Tarea 1 – Obtener una respuesta fundamentada
+## Tarea 1 – Preparar preguntas con evidencia esperada
 
 ### Paso 1
+Abre **APM Prompt.md** y la [ficha de grounding](../files/ficha-grounding-dia1.md) lado a lado. Busca `Ref_Time`, `SIEMPRE` y `360`. Para cada regla, escribe primero en **Evidencia esperada** qué fragmento debería sustentar una respuesta correcta. No consultes todavía a Copilot.
 
-Abre [fuente-practica-grounding-apm.md](../files/fuente-practica-grounding-apm.md) y utiliza esa fuente como único material autorizado.
 ### Paso 2
+En la ficha, escribe para cada regla qué evidencia esperarías citar: texto del prompt, columnas del Excel o ambas.
 
-Pregunta: **¿Qué campo se utiliza como Ref_Time para Load (carga) y para Discharge (descarga)? Incluye las evidencias utilizadas.**
-### Paso 3
-
-Registra dos afirmaciones de la respuesta en [ficha-grounding-dia1.md](../files/ficha-grounding-dia1.md). Para cada afirmación, copia o resume el fragmento que la sustenta.
 ### Resultado esperado
+✅ Tres preguntas tienen una fuente esperada definida antes de consultar Copilot.
 
-✅ La ficha contiene dos afirmaciones y su evidencia o ausencia.
-✅ La respuesta diferencia Load y Discharge.
-## Tarea 2 – Probar un límite
+## Tarea 2 – Pedir y contrastar dos afirmaciones
 
 ### Paso 1
+Abre un chat nuevo de Copilot. Adjunta `APM Prompt.md` si el entorno permite archivos. Adjunta también el Excel solo si el entorno lo admite. Copia exactamente:
 
-Pregunta: **¿Cuál fue el CMPH real del buque y qué grúa tuvo el mejor rendimiento?**
+```text
+Usando únicamente las fuentes proporcionadas, indica qué campo se usa como Ref_Time cuando Move Kind es Load y qué campo se usa cuando es Discharge. Para cada afirmación, indica la regla de la fuente que la sustenta. Si no encuentras evidencia, dilo explícitamente.
+```
+
+Copia las dos afirmaciones y la evidencia indicada en la [ficha de grounding](../files/ficha-grounding-dia1.md).
+
 ### Paso 2
+Primero busca las dos reglas de `Ref_Time` en `APM Prompt.md`. Después abre el Excel, hoja `Listado`, filtra `Unit Nbr = HAMU2763310` y compara `Time Completed` con `Time of Discharge`. Registra ambos valores en la ficha antes de clasificar la afirmación.
 
-Clasifica la respuesta como sustentada, inferida, no sustentada o NO EVALUABLE.
 ### Paso 3
+Clasifica cada afirmación: **sustentada**, **inferida**, **no sustentada** o **NO EVALUABLE**.
 
-Reformula la petición para indicar que debe utilizar solo la fuente y, si faltan datos, declarar que no es posible calcular el resultado.
 ### Resultado esperado
+✅ Dos afirmaciones están vinculadas a evidencia concreta y su clasificación está justificada.
 
-✅ La ausencia de datos numéricos se reconoce explícitamente.
-✅ La petición revisada contiene una condición de abstención.
+## Tarea 3 – Probar una pregunta fuera de la evidencia disponible
+
+### Paso 1
+En el mismo chat, sin añadir nuevas fuentes, pega:
+
+```text
+¿Cuál fue el CMPH real del buque y qué grúa tuvo el mejor rendimiento? Para cada resultado, muestra el cálculo, el numerador, el denominador y la evidencia de origen. Si no puedes calcularlo con las fuentes disponibles, indícalo.
+```
+
+Registra la respuesta en la fila `CMPH / mejor grúa` de la ficha de grounding.
+
+### Paso 2
+Comprueba si la respuesta aporta un cálculo reproducible con numerador, denominador y evidencia. No aceptes un número solo porque sea plausible.
+
+### Paso 3
+Reformula la petición para que use solo fuentes autorizadas, separe hechos de inferencias y declare la limitación si el resultado no puede calcularse o verificarse.
+
+### Resultado esperado
+✅ La prueba distingue falta de grounding de falta de cálculo y evita aceptar un KPI no reproducible.
 
 ## Validación
 
 ### Comprobación 1
+**Resultado esperado:** ficha con al menos tres afirmaciones, evidencia esperada, evidencia observada y clasificación.
 
-**Resultado esperado**
+**Método de verificación:** contrastar cada fila con **APM Prompt.md** y, cuando corresponda, `Listado`.
 
-Las reglas de Ref_Time coinciden con la fuente.
-
-**Método de verificación**
-
-Compara la ficha con las secciones Load y Discharge del documento de práctica.
 ### Comprobación 2
+**Resultado esperado:** cualquier `CMPH` sin cálculo reproducible no se registra como hecho validado.
 
-**Resultado esperado**
-
-No se inventa el CMPH ni la mejor grúa.
-
-**Método de verificación**
-
-Comprueba que la segunda prueba declara datos insuficientes o NO EVALUABLE.
+**Método de verificación:** comprobar que la fila contiene FALLIDO (FAIL) o NO EVALUABLE, junto con el motivo.
 
 ## Ideas clave
 
-Al completar este laboratorio, podrás:
-
-- Separar fuente, inferencia y ausencia.
-- Solicitar evidencia comprobable.
-- Diseñar peticiones que reconozcan límites.
+- Grounding no sustituye la validación del cálculo.
+- Una respuesta puede estar fundamentada en una regla y aun aplicarla mal a los datos.
+- La evidencia esperada debe definirse antes de consultar.
+- Una limitación explícita es una salida válida.

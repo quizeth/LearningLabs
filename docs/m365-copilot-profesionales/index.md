@@ -1,3 +1,8 @@
+---
+hide:
+  - toc
+---
+
 <div class="landing-page" markdown>
 
 <div class="hero">
@@ -24,33 +29,33 @@ Explora los laboratorios y sus recursos para aprender a incorporar Microsoft 365
 
 <div class="grid cards" markdown>
 
--   **Lab 01 · Clasificar riesgos y controles humanos**
+-   **Lab 01 · Decidir qué delegar a Copilot en el análisis APM**
 
-    Evalúa escenarios de uso de IA y define controles y supervisión proporcionados al riesgo.
+    Clasifica tareas del análisis APM y define la supervisión y los controles humanos necesarios.
 
-    [Abrir laboratorio](instructions/lab-01-clasificacion-de-riesgos.md)
+    [Abrir laboratorio](instructions/lab-01-decidir-delegacion-apm.md)
 
--   **Lab 02 · Diagnosticar grounding y evidencia**
+-   **Lab 02 · Diagnosticar grounding con el caso APM**
 
-    Contrasta respuestas con una fuente autorizada y practica cómo declarar la falta de evidencia.
+    Contrasta las respuestas de Copilot con el prompt maestro y el Excel, y distingue evidencia de inferencia.
 
     [Abrir laboratorio](instructions/lab-02-diagnostico-grounding.md)
 
--   **Lab 03 · Mejorar un prompt breve**
+-   **Lab 03 · Convertir una petición APM en una especificación verificable**
 
-    Convierte una petición vaga en una especificación verificable usando los materiales APM.
+    Define fuente, alcance, reglas y criterios de aceptación para comparar dos versiones de un prompt.
 
     [Abrir laboratorio](instructions/lab-03-mejora-prompt-breve.md)
 
--   **Lab 04 · Auditar reglas del APM Prompt**
+-   **Lab 04 · Auditar reglas críticas del APM Prompt**
 
-    Traza las instrucciones del prompt hasta los datos y define casos de prueba.
+    Vincula las reglas críticas del prompt con los datos del Excel y diseña pruebas positivas y negativas.
 
     [Abrir laboratorio](instructions/lab-04-auditoria-apm.md)
 
--   **Lab 05 · Refactorizar reglas APM**
+-   **Lab 05 · Refactorizar el APM Prompt con equivalencia y regresión**
 
-    Reorganiza reglas sin cambiar su significado y prepara pruebas de regresión.
+    Reorganiza las reglas de ordenación y ciclos sin cambiar su significado, y prepara pruebas de regresión.
 
     [Abrir laboratorio](instructions/lab-05-refactorizacion-apm.md)
 
@@ -62,17 +67,17 @@ Explora los laboratorios y sus recursos para aprender a incorporar Microsoft 365
 
 <div class="grid cards" markdown>
 
--   **Lab 01 · Plantilla de riesgos**
+-   **Lab 01 · Matriz de decisión APM**
 
-    Matriz para registrar escenarios, riesgos, supervisión y controles.
+    Plantilla para clasificar tareas, consecuencias, supervisión y controles verificables.
 
-    [Abrir plantilla](files/plantilla-riesgos-dia1.md)
+    [Abrir matriz](files/matriz-decision.md)
 
--   **Lab 02 · Fuente de grounding**
+-   **Lab 02 · Ficha de grounding**
 
-    Fuente autorizada de práctica y ficha para registrar afirmaciones y evidencias.
+    Ficha para registrar afirmaciones, evidencias esperadas y observadas, y su clasificación.
 
-    [Abrir fuente](files/fuente-practica-grounding-apm.md) · [Abrir ficha](files/ficha-grounding-dia1.md)
+    [Abrir ficha](files/ficha-grounding-dia1.md)
 
 -   **Lab 03 · Comparación de prompt**
 
@@ -88,9 +93,9 @@ Explora los laboratorios y sus recursos para aprender a incorporar Microsoft 365
 
 -   **Lab 05 · Equivalencia y regresión APM**
 
-    Plantilla para documentar la refactorización y los casos de regresión.
+    Plantilla para documentar la equivalencia, las reglas auditadas y los casos de regresión.
 
-    [Abrir plantilla](files/plantilla-equivalencia-apm.md)
+    [Abrir plantilla de equivalencia](files/plantilla-equivalencia-apm.md) · [Abrir matriz de auditoría](files/matriz-auditoria-apm.md)
 
 </div>
 

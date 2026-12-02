@@ -1,96 +1,98 @@
-# Laboratorio 04 – Auditar reglas del APM Prompt
+# Laboratorio 04 – Auditar reglas críticas del APM Prompt
 
 !!! warning "Acceso a materiales compartidos"
-    Asegúrate de tener acceso al Excel **202620 - Elly Maersk.xlsx** y al prompt maestro **APM Prompt.md**, que se utilizarán en los labs APM. Si no puedes abrir alguno, avisa a la instructora o a un compañero para que te dé acceso.
+    Asegúrate de tener acceso al Excel **202620 - Elly Maersk.xlsx** y al prompt maestro **APM Prompt.md**. Si no puedes abrir alguno, avisa a la instructora o a un compañero para que te dé acceso.
 
 ## Objetivos
 
-Al finalizar este laboratorio, podrás:
-
-- Convertir instrucciones en requisitos trazables.
-- Relacionar reglas con columnas y casos de prueba.
-- Detectar dependencias, ambigüedades y ausencia de evidencia.
+- Convertir reglas del APM Prompt en requisitos trazables.
+- Vincular cada requisito a columnas y registros concretos del Excel.
+- Diseñar pruebas positivas y negativas antes de modificar el prompt.
 
 ## Información del laboratorio
 
-!!! info "Información del laboratorio"
-    | Elemento | Valor |
-    |---|---|
-    | Tiempo estimado | 30 minutos (estimación) |
-    | Dificultad | Intermedia |
-    | Nivel de audiencia | 200 |
-    | Requisitos previos | Haber completado el laboratorio de mejora de prompt breve |
-    | Entorno | Editor de texto; APM Prompt y Excel original |
+| Elemento | Valor |
+|---|---|
+| Tiempo estimado | 35 min; base: estimación |
+| Dificultad | Intermedia |
+| Nivel | 200 |
+| Prerrequisitos | Haber completado el laboratorio sobre prompts verificables |
+| Entorno | Editor y Excel |
+| Materiales iniciales | **APM Prompt.md** y **202620 - Elly Maersk.xlsx** (materiales compartidos); [matriz-auditoria-apm.md](../files/matriz-auditoria-apm.md) |
 
 ## Escenario
 
-Antes de modificar el APM Prompt, necesitas saber qué reglas dependen del Excel y cómo podrían comprobarse. Auditarás cuatro requisitos sin ejecutar todavía todo el análisis.
+Antes de refactorizar un prompt largo necesitas saber qué reglas no pueden cambiar. Auditarás cuatro requisitos que condicionan las transformaciones posteriores.
 
-## Información del entorno
-
-!!! info "Información del entorno"
-    | Elemento | Valor |
-    |---|---|
-    | Inicio de sesión | Usa la cuenta asignada para el curso |
-    | Herramientas y versiones | Experiencia de Microsoft 365 Copilot disponible en el entorno del curso; interfaz exacta por confirmar |
-    | Materiales iniciales | **APM Prompt.md** y **202620 - Elly Maersk.xlsx** (materiales compartidos; consulta la nota de acceso), y [matriz-auditoria-apm.md](../files/matriz-auditoria-apm.md) |
-
-## Tarea 1 – Trazar cuatro requisitos
+## Tarea 1 – Crear trazabilidad para cuatro reglas
 
 ### Paso 1
+Abre la [matriz de auditoría](../files/matriz-auditoria-apm.md) y **APM Prompt.md**. Completa una fila cada vez. Orden obligatorio: **Regla → Columnas → Transformación → Entrada de prueba → Esperado → Evidencia → Riesgo → Estado**. En Excel, copia los nombres de columnas exactamente como aparecen.
 
-Abre **APM Prompt.md**, **202620 - Elly Maersk.xlsx** y [matriz-auditoria-apm.md](../files/matriz-auditoria-apm.md).
+Documenta APM-001 (fuente única e integridad), APM-003 (formato de fecha), APM-005 (`Ref_Time` Load) y APM-006 (`Ref_Time` Discharge).
+
 ### Paso 2
+Para cada requisito registra: regla fiel, columnas implicadas, transformación, dato de entrada, resultado esperado y riesgo si falla.
 
-Documenta APM-001 (fuente e integridad), APM-003 (formato de fecha), APM-005 (Ref_Time Load) y APM-006 (Ref_Time Discharge).
-### Paso 3
-
-Para cada requisito registra: texto literal o resumen fiel, columnas implicadas, transformación, caso de prueba, evidencia necesaria y riesgo si falla.
 ### Resultado esperado
+✅ Cuatro requisitos tienen una cadena regla → dato → transformación → esperado.
 
-✅ Las cuatro filas están completas.
-✅ Cada regla está vinculada a columnas reales del Excel.
-## Tarea 2 – Comprobar casos de referencia
+## Tarea 2 – Inspeccionar datos reales
 
 ### Paso 1
+Abre el Excel, hoja `Listado`. Filtra `Unit Nbr = FANU3408292`. Copia en APM-005 `Unit Nbr`, `Move Kind` y `Time Completed`. Quita el filtro antes de continuar.
 
-En la hoja **Listado**, localiza el contenedor `FANU3408292` (Load/carga) y el contenedor `HAMU2763310` (Discharge/descarga).
 ### Paso 2
+Filtra `Unit Nbr = HAMU2763310`. Copia en APM-006 `Move Kind`, `Time Completed` y `Time of Discharge`. Conserva ambos tiempos en la evidencia; la prueba debe demostrar cuál se ignora.
 
-Para Load/carga, comprueba que la fuente temporal esperada es **Time Completed**. Para Discharge/descarga, comprueba que la fuente esperada es **Time of Discharge**, sin usar **Time Completed** como Ref_Time.
 ### Paso 3
+Registra qué campo debe producir `Ref_Time` en cada caso y el formato final esperado `DD-MMM-YY HH:MM`.
 
-Registra los valores observados, pero no marques como APROBADO (PASS) ningún cálculo que no hayas ejecutado.
 ### Resultado esperado
+✅ La matriz contiene un caso Load y un caso Discharge que discriminan correctamente la fuente temporal.
 
-✅ La matriz contiene un caso Load y un caso Discharge con fila identificada.
-✅ La fuente temporal coincide con la regla documentada.
+## Tarea 3 – Diseñar pruebas negativas
+
+### Paso 1
+En **Pruebas negativas**, empieza por `Discharge con ambos tiempos`. Escribe la regla que resuelve el conflicto y el esperado: `Ref_Time` usa `Time of Discharge`; `Time Completed` no participa.
+
+### Paso 2
+Define un caso de dato temporal ausente. No inventes el comportamiento: documenta el resultado esperado como **error/limitación a gestionar** y marca la ejecución **POR CONFIRMAR**.
+
+### Paso 3
+Para APM-001, especifica qué comprobarías antes de afirmar que el Excel está íntegro. No reduzcas la integridad a “el archivo abre”.
+
+### Resultado esperado
+✅ Existen pruebas positivas y negativas que pueden ejecutarse en M4 sin reinterpretar la regla.
+
+## Tarea 4 – Revisar auditabilidad
+
+### Paso 1
+Entrega la matriz a otra persona sin explicación verbal. La persona debe poder decir, leyendo una fila: qué dato usar, qué transformación aplicar y qué esperado buscar. Marca cualquier celda que requiera una aclaración oral y reescríbela.
+
+### Resultado esperado
+✅ La matriz puede utilizarse como especificación de prueba por otra persona.
 
 ## Validación
 
 ### Comprobación 1
+**Resultado esperado:** cuatro reglas auditadas y vinculadas a datos.
 
-**Resultado esperado**
+**Método de verificación:** comprobar APM-001/003/005/006 con el prompt y las columnas reales.
 
-Casos de referencia correctos.
-
-**Método de verificación**
-
-Para `FANU3408292`, la fila muestra Move Kind=Load y Time Completed=`26-May-16 0233`. Para `HAMU2763310`, muestra Move Kind=Discharge y Time of Discharge=`26-May-15 1510`.
 ### Comprobación 2
+**Resultado esperado:** para `FANU3408292`, el tiempo esperado es `26-May-16 02:33`; para `HAMU2763310`, `26-May-15 15:10`.
 
-**Resultado esperado**
+**Método de verificación:** aplicar literalmente la regla de selección de fuente y conversión del formato.
 
-Estados coherentes.
+### Comprobación 3
+**Resultado esperado:** las pruebas negativas no inventan comportamientos no definidos.
 
-**Método de verificación**
-
-APROBADO (PASS) solo se asigna cuando coinciden la regla, el dato y la observación; la ausencia de datos o de ejecución se registra como NO EVALUABLE.
+**Método de verificación:** comprobar que los vacíos de especificación estén marcados POR CONFIRMAR o NO EVALUABLE.
 
 ## Ideas clave
 
-Al completar este laboratorio, podrás:
-
-- Trazar una instrucción hasta su dato.
-- Diseñar casos normales y límite.
-- Distinguir auditoría documental de ejecución validada.
+- Auditar significa convertir texto en comportamiento comprobable.
+- Un buen caso de prueba distingue entre reglas similares.
+- Los datos reales revelan ambigüedades que el prompt por sí solo no muestra.
+- Los huecos deben registrarse, no completarse por intuición.
