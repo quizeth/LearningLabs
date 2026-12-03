@@ -1,0 +1,17 @@
+GUÍA DE CAMPOS DEL SEGUIMIENTO OPERATIVO
+
+Esta guía explica los campos de Seguimiento_operativo_demo.xlsx. Los valores actuales de cada incidencia deben consultarse en la hoja Seguimiento del Excel.
+
+ID: Identificador único de la incidencia.
+Fecha: Fecha en que se registró la incidencia.
+Centro: Centro operativo relacionado con la incidencia.
+Incidencia: Descripción breve del asunto que se debe seguir.
+Prioridad: Nivel de atención indicado en el registro: alta, media o baja.
+Responsable: Persona asignada al seguimiento.
+Estado: Situación registrada: pendiente, en curso o resuelta.
+Fecha objetivo: Fecha prevista para atender o cerrar la incidencia.
+Días abiertos: Número de días abiertos indicado en el registro.
+Bloqueo: Dependencia o impedimento registrado. "Sin bloqueo" indica que no se ha anotado uno.
+Última actualización: Fecha y hora de la última actualización registrada.
+
+La guía define los campos, pero no contiene el estado actual de las incidencias. Para ese estado, usa la hoja Seguimiento del Excel y cita el ID correspondiente. No deduzcas causas ni valores que no estén registrados.

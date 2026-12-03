@@ -53,9 +53,9 @@ Explora los laboratorios y sus recursos para aprender a incorporar Microsoft 365
 
     [Abrir laboratorio](instructions/lab-04-del-prompt-al-artefacto.md)
 
--   **Lab 05 · Construye y prueba un Cuaderno con fuentes delimitadas**
+-   **Lab 05 · Trabajar con fuentes en Cuadernos de Copilot**
 
-    Configura un Cuaderno con fuentes delimitadas, prueba los límites de la evidencia y prepara un resumen para Create.
+    Añade fuentes de OneDrive, configura instrucciones personalizadas, genera un mapa mental y comprueba la actualización del Excel.
 
     [Abrir laboratorio](instructions/lab-05-cuaderno-copilot.md)
 
@@ -115,11 +115,11 @@ Explora los laboratorios y sus recursos para aprender a incorporar Microsoft 365
 
     [Ver ficha](files/lab-03-evidence.md) · [Descargar ficha Excel](files/lab-03-evidence.xlsx)
 
--   **Lab 05 · Evidencia del Cuaderno con fuentes delimitadas**
+-   **Lab 05 · Trabajar con fuentes en Cuadernos de Copilot · Materiales**
 
-    Registra las pruebas de `Ref_Time`, el límite de evidencia de CMPH y el brief para Create.
+    Añade el Excel compartido de los laboratorios anteriores y practica la actualización de otro archivo. La guía de campos se puede descargar como texto.
 
-    [Ficha Markdown](files/lab-05-evidence.md) · [Ficha Excel](files/lab-05-evidence.xlsx)
+    `202620 - Elly Maersk.xlsx` (compartido en los laboratorios anteriores) · [Descargar Excel de práctica](files/Seguimiento_operativo_demo.xlsx) · <a href="files/guia-seguimiento-operativo.txt" download>Descargar guía de campos (.txt)</a>
 
 -   **Lab opcional 02 · Auditoría de reglas**
 
