@@ -1,4 +1,4 @@
-# Laboratorio 03 – Reutiliza un prompt y evalúa si debe programarse
+# Laboratorio 03 – Reutiliza y programa un prompt
 
 ## Objetivos
 
@@ -13,7 +13,7 @@ Al finalizar este laboratorio podrás:
 
 | Elemento | Valor |
 |---|---|
-| Tiempo estimado | 40 minutos; base: estimación |
+| Tiempo estimado | 25 minutos |
 | Entorno | Aplicación Microsoft 365 Copilot; cuenta asignada para el curso |
 
 > **Importante:** Microsoft está desplegando cambios de nombre y navegación. En algunas experiencias verás **Tareas programadas** donde antes aparecían **indicaciones programadas**. Si la navegación de tu entorno difiere, conserva el objetivo de cada paso y usa la opción equivalente disponible.
@@ -31,6 +31,7 @@ Tu objetivo es convertir una parte estable de esa forma de trabajo en un activo 
 | Inicio de sesión | Cuenta de Microsoft 365 asignada para el curso |
 | Herramientas | Aplicación Microsoft Copilot y Copilot Chat |
 | Activos iniciales | **202620 - Elly Maersk.xlsx** y nuestro prompt inicial |
+| Ficha de evidencia | [Formato Markdown](../files/lab-03-evidence.md) · [Formato Excel](../files/lab-03-evidence.xlsx) |
 
 ## Tarea 1 – Identifica qué debe persistir
 
@@ -47,7 +48,7 @@ Abre nuestro prompt inicial y localiza estas reglas:
 
 ### Paso 2
 
-Abre `../files/lab-03-evidence.md` y completa la tabla **Partes estables y variables**.
+Abre la ficha de evidencia en el formato que prefieras y completa la tabla **Partes estables y variables**.
 
 Clasifica como:
 
@@ -75,21 +76,20 @@ Adjunta **202620 - Elly Maersk.xlsx** a la conversación.
 Copia y ejecuta exactamente este prompt:
 
 ```text
-Usa exclusivamente el Excel adjunto como fuente de datos y aplica estas reglas de nuestro prompt:
+Analiza únicamente el archivo adjunto `202620 - Elly Maersk.xlsx`. Este prompt contiene todas las reglas necesarias: no dependas de otros prompts, mensajes ni documentos.
 
-1. Para Load, Ref_Time debe usar Time Completed.
-2. Para Discharge, Ref_Time debe usar Time of Discharge e ignorar Time Completed.
-3. Ordena conceptualmente el análisis por grúa, Ref_Time y Unit Nbr.
-4. Un ciclo solo es válido respecto al movimiento anterior de la misma grúa.
-5. Los ciclos > 360 min no entran en promedios, pero sí en el conteo total y en el Top 30 de ciclos.
-6. Separa hechos medibles de interpretaciones o correlaciones no causales.
+Aplica estas reglas:
+1. Construye `Ref_Time` según `Move Kind`: para `Load`, usa `Time Completed`; para `Discharge`, usa `Time of Discharge` e ignora `Time Completed`.
+2. Para calcular ciclos, ordena los movimientos de cada grúa por `Ref_Time` ascendente y usa `Unit Nbr` para resolver empates.
+3. Calcula cada ciclo como el tiempo entre dos movimientos consecutivos de la misma grúa. No calcules ciclos entre grúas distintas.
+4. Excluye los ciclos superiores a 360 minutos de los promedios, pero inclúyelos en el conteo total y en el Top 30 de ciclos.
+5. Distingue los hechos medibles de las interpretaciones y correlaciones; no presentes correlaciones como causas.
+6. No inventes datos ni reglas, y señala cualquier limitación o dato ausente que impida aplicar estas reglas.
 
-En esta ejecución no necesito el análisis completo. Devuelve únicamente:
-- una lista de las seis reglas que aplicarías;
-- qué columnas del Excel usarías para construir Ref_Time;
-- cualquier impedimento que te impida aplicar alguna regla sin inventar información.
-
-No inventes datos ni reglas adicionales.
+En esta ejecución no realices el análisis completo ni calcules resultados. Devuelve únicamente:
+- una lista numerada que explique cómo aplicarías cada regla;
+- los nombres exactos de las columnas necesarias para construir `Ref_Time` y calcular los ciclos;
+- cualquier impedimento para aplicar las reglas con el archivo adjunto.
 ```
 
 ### Paso 4
@@ -140,7 +140,7 @@ Si el Excel no está presente en el contexto de la nueva conversación, vuelve a
 
 ### Paso 5
 
-Registra en `../files/lab-03-evidence.md`:
+Registra en la ficha de evidencia elegida:
 
 - si el texto del prompt se recuperó correctamente;
 - si el Excel tuvo que aportarse de nuevo;
@@ -164,7 +164,7 @@ Busca la opción **Programar** o **Programar esto** asociada al prompt. Si tu ex
 
 ### Paso 3
 
-Antes de guardar ninguna programación, responde en `../files/lab-03-evidence.md` a estas cinco preguntas:
+Antes de guardar ninguna programación, responde en la ficha de evidencia elegida a estas cinco preguntas:
 
 1. ¿Qué objetivo concreto se repetiría?
 2. ¿Con qué frecuencia tendría sentido ejecutarlo?
@@ -214,7 +214,7 @@ Tu evidencia indica si el Excel tuvo que aportarse otra vez al recuperar el prom
 
 **Método de verificación**
 
-Revisa la sección **Reutilización** de `../files/lab-03-evidence.md`.
+Revisa la sección **Reutilización** de la ficha de evidencia elegida.
 
 ### Comprobación 3 – Decisión de programación
 

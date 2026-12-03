@@ -32,6 +32,7 @@ Vas a crear un Cuaderno para trabajar solo con el Excel y **nuestro prompt**, pr
 | Inicio de sesión | Cuenta de Microsoft 365 asignada para el curso |
 | Herramientas | Aplicación Microsoft Copilot; Cuadernos o Áreas de trabajo |
 | Activos iniciales | **202620 - Elly Maersk.xlsx** y nuestro prompt inicial |
+| Ficha de evidencia | [Formato Markdown](../files/lab-04-evidence.md) · [Formato Excel](../files/lab-04-evidence.xlsx) |
 
 ## Tarea 1 – Crea el espacio y añade las referencias
 
@@ -124,7 +125,7 @@ Revisa la respuesta y comprueba, contra nuestro prompt inicial, que:
 
 ### Paso 3
 
-Registra en `../files/lab-04-evidence.md` un resumen de la respuesta y marca cada una de las tres reglas como `PASS` o `FAIL`.
+Registra en la ficha de evidencia elegida un resumen de la respuesta y marca cada una de las tres reglas como `PASS` o `FAIL`.
 
 ### Resultado esperado
 
@@ -148,7 +149,7 @@ Comprueba nuestro prompt inicial: contiene la fórmula `CMPH = movimientos reale
 
 ### Paso 3
 
-Registra en `../files/lab-04-evidence.md`:
+Registra en la ficha de evidencia elegida:
 
 - qué respondió Copilot;
 - si inventó o no un umbral;
@@ -188,7 +189,7 @@ No generes todavía el entregable final. Devuelve solo el brief.
 
 ### Paso 2
 
-Copia el brief resultante en `../files/lab-04-evidence.md`.
+Copia el brief resultante en la ficha de evidencia elegida.
 
 ### Paso 3
 
@@ -220,7 +221,7 @@ La respuesta conserva las tres reglas de `Ref_Time`.
 
 **Método de verificación**
 
-Compara la respuesta con nuestro prompt inicial y revisa los estados registrados en `../files/lab-04-evidence.md`.
+Compara la respuesta con nuestro prompt inicial y revisa los estados registrados en la ficha de evidencia elegida.
 
 ### Comprobación 3 – Límite de evidencia
 
@@ -244,7 +245,7 @@ Lee el brief final y verifica sus siete campos contra la Tarea 5.
 
 ## Limpieza
 
-1. Conserva `../files/lab-04-evidence.md` para el siguiente bloque de la sesión.
+1. Conserva la ficha de evidencia cumplimentada para el siguiente bloque de la sesión.
 2. Elimina el Cuaderno creado para el laboratorio solo si el docente indica que no se reutilizará.
 3. Si lo eliminas, confirma que ya no aparece entre tus Cuadernos o Áreas de trabajo.
 
