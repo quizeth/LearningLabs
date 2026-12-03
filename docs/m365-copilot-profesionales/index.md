@@ -41,17 +41,23 @@ Explora los laboratorios y sus recursos para aprender a incorporar Microsoft 365
 
     [Abrir laboratorio](instructions/lab-02-mejora-prompt-breve.md)
 
--   **Lab 03 · Reutiliza un prompt y evalúa si debe programarse**
+-   **Lab 03 · Reutilización y programación**
 
     Guarda y recupera un prompt, comprueba qué datos deben volver a aportarse y decide si la tarea es adecuada para programarse.
 
-    [Abrir laboratorio](instructions/lab-03-reutiliza-y-evalua-programacion.md) · [Ficha Markdown](files/lab-03-evidence.md) · [Ficha Excel](files/lab-03-evidence.xlsx)
+    [Abrir laboratorio](instructions/lab-03-reutiliza-y-evalua-programacion.md)
 
--   **Lab 04 · Construye y prueba un Cuaderno con fuentes delimitadas**
+-   **Lab 04 · Del prompt al artefacto: Create, Pages y Microsoft 365**
 
-    Configura un Cuaderno con referencias e instrucciones delimitadas, prueba los límites de la evidencia y prepara un brief para Create.
+    Convierte prompts en artefactos de Microsoft 365 y comprueba su fidelidad antes de compartirlos.
 
-    [Abrir laboratorio](instructions/lab-04-cuaderno-contexto-delimitado.md) · [Ficha Markdown](files/lab-04-evidence.md) · [Ficha Excel](files/lab-04-evidence.xlsx)
+    [Abrir laboratorio](instructions/lab-04-del-prompt-al-artefacto.md)
+
+-   **Lab 05 · Construye y prueba un Cuaderno con fuentes delimitadas**
+
+    Configura un Cuaderno con fuentes delimitadas, prueba los límites de la evidencia y prepara un resumen para Create.
+
+    [Abrir laboratorio](instructions/lab-05-cuaderno-contexto-delimitado.md)
 
 </div>
 
@@ -89,31 +95,43 @@ Explora los laboratorios y sus recursos para aprender a incorporar Microsoft 365
 
     Plantilla para clasificar tareas, consecuencias, supervisión y controles verificables.
 
-    [Abrir matriz](files/matriz-decision.md) · [Descargar matriz Excel](files/matriz-decision.xlsx) · [Ver solución de ejemplo](files/matriz-decision-demo.xlsx)
+    [Ver matriz](files/matriz-decision.md) · [Descargar matriz Excel](files/matriz-decision.xlsx) · [Ver solución de ejemplo](files/matriz-decision-demo.xlsx)
 
 -   **Lab opcional 01 · Ficha de grounding**
 
     Ficha para registrar afirmaciones, evidencias esperadas y observadas, y su clasificación.
 
-    [Abrir ficha](files/ficha-grounding-dia1.md) · [Descargar ficha Excel](files/ficha-grounding-dia1.xlsx)
+    [Ver ficha](files/ficha-grounding-dia1.md) · [Descargar ficha Excel](files/ficha-grounding-dia1.xlsx)
 
 -   **Lab 02 · Comparación de prompt**
 
     Plantilla para comparar la petición original con la versión revisada.
 
-    [Abrir plantilla](files/comparacion-prompt-breve.md)
+    [Ver plantilla](files/comparacion-prompt-breve.md)
+
+-   **Lab 03 · Evidencia de reutilización y programación**
+
+    Fichas para registrar las reglas estables, la reutilización del prompt y la decisión de programación.
+
+    [Ver ficha](files/lab-03-evidence.md) · [Descargar ficha Excel](files/lab-03-evidence.xlsx)
+
+-   **Lab 05 · Evidencia del Cuaderno con fuentes delimitadas**
+
+    Registra las pruebas de `Ref_Time`, el límite de evidencia de CMPH y el brief para Create.
+
+    [Ficha Markdown](files/lab-05-evidence.md) · [Ficha Excel](files/lab-05-evidence.xlsx)
 
 -   **Lab opcional 02 · Auditoría de reglas**
 
     Matriz para trazar requisitos, columnas, pruebas y evidencia.
 
-    [Abrir matriz](files/matriz-auditoria.md)
+    [Ver matriz](files/matriz-auditoria.md)
 
 -   **Lab opcional 03 · Equivalencia y regresión**
 
     Plantilla para documentar la equivalencia, las reglas auditadas y los casos de regresión.
 
-    [Abrir plantilla de equivalencia](files/plantilla-equivalencia.md) · [Abrir matriz de auditoría](files/matriz-auditoria.md)
+    [Ver plantilla de equivalencia](files/plantilla-equivalencia.md) · [Ver matriz de auditoría](files/matriz-auditoria.md)
 
 </div>
 

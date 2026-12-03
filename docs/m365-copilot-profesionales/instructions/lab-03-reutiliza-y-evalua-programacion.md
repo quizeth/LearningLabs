@@ -1,4 +1,4 @@
-# Laboratorio 03 – Reutiliza y programa un prompt
+# Laboratorio 03 – Reutilización y programación
 
 ## Objetivos
 
@@ -14,7 +14,7 @@ Al finalizar este laboratorio podrás:
 | Elemento | Valor |
 |---|---|
 | Tiempo estimado | 25 minutos |
-| Entorno | Aplicación Microsoft 365 Copilot; cuenta asignada para el curso |
+| Entorno | Aplicación Microsoft 365 Copilot |
 
 > **Importante:** Microsoft está desplegando cambios de nombre y navegación. En algunas experiencias verás **Tareas programadas** donde antes aparecían **indicaciones programadas**. Si la navegación de tu entorno difiere, conserva el objetivo de cada paso y usa la opción equivalente disponible.
 

@@ -1,4 +1,4 @@
-# Laboratorio 04 – Construye y prueba un Cuaderno con fuentes delimitadas
+# Laboratorio 05 – Construye y prueba un Cuaderno con fuentes delimitadas
 
 ## Objetivos
 
@@ -14,7 +14,7 @@ Al finalizar este laboratorio podrás:
 
 | Elemento | Valor |
 |---|---|
-| Tiempo estimado | 45 minutos; base: estimación |
+| Tiempo estimado | 45 minutos |
 | Entorno | Aplicación Microsoft 365 Copilot; Cuadernos o Áreas de trabajo de Copilot, según la experiencia desplegada |
 
 > **Importante:** Microsoft está evolucionando esta experiencia. En algunos entornos **Cuadernos** puede aparecer como **Áreas de trabajo**. Trabaja con la opción equivalente disponible en tu cuenta.
@@ -30,15 +30,15 @@ Vas a crear un Cuaderno para trabajar solo con el Excel y **nuestro prompt**, pr
 | Elemento | Valor |
 |---|---|
 | Inicio de sesión | Cuenta de Microsoft 365 asignada para el curso |
-| Herramientas | Aplicación Microsoft Copilot; Cuadernos o Áreas de trabajo |
+| Herramientas | Microsoft 365 Copilot; Cuadernos o Áreas de trabajo |
 | Activos iniciales | **202620 - Elly Maersk.xlsx** y nuestro prompt inicial |
-| Ficha de evidencia | [Formato Markdown](../files/lab-04-evidence.md) · [Formato Excel](../files/lab-04-evidence.xlsx) |
+| Ficha de evidencia | [Formato Markdown](../files/lab-05-evidence.md) · [Formato Excel](../files/lab-05-evidence.xlsx) |
 
 ## Tarea 1 – Crea el espacio y añade las referencias
 
 ### Paso 1
 
-Abre la aplicación Microsoft Copilot.
+Abre Microsoft 365 Copilot.
 
 ### Paso 2
 
@@ -79,7 +79,7 @@ Comprueba la lista de referencias. No añadas sitios, carpetas, conversaciones n
 
 ### Paso 1
 
-En la aplicación Microsoft Copilot, abre el menú **Más opciones (...)** del Cuaderno y selecciona **Instrucciones**. Si trabajas desde OneNote, usa la opción equivalente de instrucciones del Cuaderno.
+En Microsoft 365 Copilot, abre el menú **Más opciones (...)** del Cuaderno y selecciona **Instrucciones**. Si trabajas desde OneNote, usa la opción equivalente de instrucciones del Cuaderno.
 
 ### Paso 2
 
