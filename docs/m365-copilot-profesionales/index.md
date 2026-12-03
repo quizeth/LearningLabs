@@ -57,7 +57,7 @@ Explora los laboratorios y sus recursos para aprender a incorporar Microsoft 365
 
     Configura un Cuaderno con fuentes delimitadas, prueba los límites de la evidencia y prepara un resumen para Create.
 
-    [Abrir laboratorio](instructions/lab-05-cuaderno-contexto-delimitado.md)
+    [Abrir laboratorio](instructions/lab-05-cuaderno-copilot.md)
 
 </div>
 

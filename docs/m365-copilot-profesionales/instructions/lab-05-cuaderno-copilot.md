@@ -1,4 +1,4 @@
-# Laboratorio 05 – Construye y prueba un Cuaderno con fuentes delimitadas
+# Laboratorio 05 – Construye y prueba un cuaderno de Copilot
 
 ## Objetivos
 
@@ -32,7 +32,6 @@ Vas a crear un Cuaderno para trabajar solo con el Excel y **nuestro prompt**, pr
 | Inicio de sesión | Cuenta de Microsoft 365 asignada para el curso |
 | Herramientas | Aplicación Microsoft Copilot; Cuadernos o Áreas de trabajo |
 | Activos iniciales | **202620 - Elly Maersk.xlsx** y nuestro prompt inicial |
-| Ficha de evidencia | [Formato Markdown](../files/lab-04-evidence.md) · [Formato Excel](../files/lab-04-evidence.xlsx) |
 
 ## Tarea 1 – Crea el espacio y añade las referencias
 
@@ -49,7 +48,7 @@ En el panel de navegación izquierdo, abre **Cuadernos**. Si tu experiencia ya m
 Crea un nuevo Cuaderno y usa este nombre:
 
 ```text
-Reutilización y grounding
+Análisis operativo de Elly Maersk
 ```
 
 ### Paso 4
@@ -61,7 +60,7 @@ Abre el panel para **Agregar referencias**.
 Añade únicamente estas dos referencias:
 
 1. **202620 - Elly Maersk.xlsx**
-2. Nuestro prompt inicial
+2. Un archivo de texto, Word o PDF con nuestro prompt inicial
 
 Puedes cargarlas desde tu equipo o seleccionarlas desde el almacenamiento asignado, según las opciones disponibles en tu entorno.
 
@@ -71,7 +70,7 @@ Comprueba la lista de referencias. No añadas sitios, carpetas, conversaciones n
 
 ### Resultado esperado
 
-✅ Existe un Cuaderno denominado `Reutilización y grounding`.
+✅ Existe un Cuaderno denominado `Análisis operativo de Elly Maersk`.
 
 ✅ La lista de referencias contiene exactamente el Excel y nuestro prompt.
 
