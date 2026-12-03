@@ -30,15 +30,15 @@ Vas a crear un Cuaderno para trabajar solo con el Excel y **nuestro prompt**, pr
 | Elemento | Valor |
 |---|---|
 | Inicio de sesión | Cuenta de Microsoft 365 asignada para el curso |
-| Herramientas | Microsoft 365 Copilot; Cuadernos o Áreas de trabajo |
+| Herramientas | Aplicación Microsoft Copilot; Cuadernos o Áreas de trabajo |
 | Activos iniciales | **202620 - Elly Maersk.xlsx** y nuestro prompt inicial |
-| Ficha de evidencia | [Formato Markdown](../files/lab-05-evidence.md) · [Formato Excel](../files/lab-05-evidence.xlsx) |
+| Ficha de evidencia | [Formato Markdown](../files/lab-04-evidence.md) · [Formato Excel](../files/lab-04-evidence.xlsx) |
 
 ## Tarea 1 – Crea el espacio y añade las referencias
 
 ### Paso 1
 
-Abre Microsoft 365 Copilot.
+Abre la aplicación Microsoft Copilot.
 
 ### Paso 2
 
@@ -79,7 +79,7 @@ Comprueba la lista de referencias. No añadas sitios, carpetas, conversaciones n
 
 ### Paso 1
 
-En Microsoft 365 Copilot, abre el menú **Más opciones (...)** del Cuaderno y selecciona **Instrucciones**. Si trabajas desde OneNote, usa la opción equivalente de instrucciones del Cuaderno.
+En la aplicación Microsoft Copilot, abre el menú **Más opciones (...)** del Cuaderno y selecciona **Instrucciones**. Si trabajas desde OneNote, usa la opción equivalente de instrucciones del Cuaderno.
 
 ### Paso 2
 
