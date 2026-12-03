@@ -59,6 +59,18 @@ Explora los laboratorios y sus recursos para aprender a incorporar Microsoft 365
 
     [Abrir laboratorio](instructions/lab-05-cuaderno-copilot.md)
 
+-   **Lab 06 · Diseña un agente operativo con habilidades y marca**
+
+    Crea y prueba un agente especializado, añade habilidades y configura la generación de archivos con la marca aprobada.
+
+    [Abrir laboratorio](instructions/lab-06-agent-builder.md)
+
+-   **Lab 07 · Conecta Copilot Studio con Power BI**
+
+    Publica un modelo semántico y configura un agente para consultar cifras actuales sin confundir observaciones con causas.
+
+    [Abrir laboratorio](instructions/lab-07-copilot-studio-powerbi.md)
+
 </div>
 
 ## Laboratorios opcionales
@@ -120,6 +132,12 @@ Explora los laboratorios y sus recursos para aprender a incorporar Microsoft 365
     Añade el Excel compartido de los laboratorios anteriores y practica la actualización de otro archivo. La guía de campos se puede descargar como texto.
 
     `202620 - Elly Maersk.xlsx` (compartido en los laboratorios anteriores) · [Descargar Excel de práctica](files/Seguimiento_operativo_demo.xlsx) · <a href="files/guia-seguimiento-operativo.txt" download>Descargar guía de campos (.txt)</a>
+
+-   **Lab 07 · Kit de Power BI**
+
+    Plantilla, especificación del modelo, habilidad para el agente y pruebas de consultas.
+
+    [Descargar plantilla Power BI](files/lab-07-powerbi/plantilla/elly-maersk-analisis-minimo-v1.0.pbit) · <a href="files/lab-07-powerbi/habilidad/elly-maersk-dax-skill-v1.0.md" download>Descargar habilidad DAX (.md)</a> · [Ver especificación](files/lab-07-powerbi/modelo/modelo-semantico-especificacion-v1.0.md) · [Ver pruebas](files/lab-07-powerbi/pruebas/pruebas-agente-v1.0.md)
 
 -   **Lab opcional 02 · Auditoría de reglas**
 
