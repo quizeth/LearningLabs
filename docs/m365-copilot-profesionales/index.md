@@ -41,6 +41,18 @@ Explora los laboratorios y sus recursos para aprender a incorporar Microsoft 365
 
     [Abrir laboratorio](instructions/lab-02-mejora-prompt-breve.md)
 
+-   **Lab 03 · Reutiliza un prompt y evalúa si debe programarse**
+
+    Guarda y recupera un prompt, comprueba qué datos deben volver a aportarse y decide si la tarea es adecuada para programarse.
+
+    [Abrir laboratorio](instructions/lab-03-reutiliza-y-evalua-programacion.md) · [Ficha de evidencia](files/lab-03-evidence.md)
+
+-   **Lab 04 · Construye y prueba un Cuaderno con fuentes delimitadas**
+
+    Configura un Cuaderno con referencias e instrucciones delimitadas, prueba los límites de la evidencia y prepara un brief para Create.
+
+    [Abrir laboratorio](instructions/lab-04-cuaderno-contexto-delimitado.md) · [Ficha de evidencia](files/lab-04-evidence.md)
+
 </div>
 
 ## Laboratorios opcionales
