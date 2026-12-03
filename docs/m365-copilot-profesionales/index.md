@@ -150,9 +150,13 @@ Explora los laboratorios y sus recursos para aprender a incorporar Microsoft 365
 
     [Abrir ejemplo](files/Ejemplo%20-%20Instrucciones%20personalizadas.md)
 
--   **Presentación del curso · PPTX**
+-   **Presentación · Sesión 1**
 
-    Disponible próximamente. La presentación se añadirá aquí cuando esté lista.
+    [Ver presentación](powerpoints/sesion-1.md) · [Descargar PowerPoint](powerpoints/01%20M365%20para%20profesionales%20%C2%B7%20Sesi%C3%B3n%201.pptx)
+
+-   **Presentación · Sesión 2**
+
+    [Ver presentación](powerpoints/sesion-2.md) · [Descargar PowerPoint](powerpoints/02%20M365%20para%20profesionales%20%C2%B7%20Sesi%C3%B3n%202.pptx)
 
 </div>
 

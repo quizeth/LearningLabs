@@ -5,6 +5,10 @@ site_url: https://quizeth.github.io/LearningLabs/m365-copilot-profesionales/
 docs_dir: docs/m365-copilot-profesionales
 site_dir: site/m365-copilot-profesionales
 
+exclude_docs: |
+  README.md
+  **/~$*
+
 extra_css:
   - stylesheets/course.css
 

@@ -5,6 +5,7 @@ site_url: https://quizeth.github.io/LearningLabs/
 
 exclude_docs: |
   aws-fundamentals/**
+  **/~$*
 
 theme:
   name: material
