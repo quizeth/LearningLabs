@@ -16,12 +16,7 @@ Al finalizar este laboratorio, podrás:
 |---|---|
 | Tiempo estimado | 60 minutos |
 | Entorno | Power BI Desktop · Power BI Service/Fabric · Microsoft Copilot Studio |
-| Archivos de origen | `202620 - Elly Maersk.xlsx`,  |
-| Plantilla | [Descargar `elly-maersk-analisis-minimo-v1.0.pbit`](../files/lab-07-powerbi/elly-maersk-analisis-minimo-v1.0.pbit) |
-| Especificación | [Consultar el modelo semántico](../files/lab-07-powerbi/modelo-semantico-especificacion-v1.0.md) |
-| Reglas de negocio | [Consultar las reglas de negocio del análisis operativo](../files/lab-07-powerbi/reglas-negocio-analisis-operativo.pdf) |
-| Habilidad DAX | <a href="../files/lab-07-powerbi/elly-maersk-dax-skill-v1.0.md" download>Descargar archivo editable (.md)</a> |
-| Pruebas | [Consultar la batería de pruebas](../files/lab-07-powerbi/pruebas-agente-v1.0.md) |
+| Archivos | `202620 - Elly Maersk.xlsx`, [Plantilla de Power BI](../files/lab-07-powerbi/elly-maersk-analisis-minimo-v1.0.pbit), [Especificación del modelo semántico](../files/lab-07-powerbi/modelo-semantico-especificacion-v1.0.md), [Reglas de negocio del análisis operativo](../files/lab-07-powerbi/reglas-negocio-analisis-operativo.pdf), [Skill DAX](../files/lab-07-powerbi/elly-maersk-dax-skill-v1.0.txt), [Batería de pruebas](../files/lab-07-powerbi/pruebas-agente-v1.0.md) |
 
 > **Antes de empezar:** escoge el área de trabajo de Power BI y el entorno de Copilot Studio que tengas disponibles; por tanto, sus nombres pueden variar en las instrucciones del laboratorio.
 >
@@ -45,7 +40,7 @@ La especificación identifica el modelo como `Elly Maersk - Analisis minimo`. Lo
 
 Localiza en tu equipo el Excel compartido por el curso: `202620 - Elly Maersk.xlsx`.
 
-!!! tip "Ruta recomendada"
+??? tip "Ruta recomendada"
     Para simplificar el laboratorio, crea en Windows la carpeta `C:\LABS` y copia en ella el Excel con el nombre exacto `202620 - Elly Maersk.xlsx`. La ruta que usarás en Power BI será:
 
     ```text
@@ -149,7 +144,7 @@ Abre [Microsoft Copilot Studio](https://copilotstudio.microsoft.com/) con la mis
 
 Abre [Microsoft Copilot Studio](https://copilotstudio.microsoft.com/) con la misma cuenta que usaste en Power BI. Comprueba en la esquina inferior izquierda que estás en el entorno que tienes disponible para el laboratorio.
 
-!!! tip "Interfaz en inglés"
+??? tip "Interfaz en inglés"
     Copilot Studio puede mostrar la interfaz en inglés. Las instrucciones indican el nombre de cada opción tal como aparece en pantalla.
 
 #### Paso 2
@@ -193,7 +188,7 @@ En el panel de la derecha, deja **Model** en **Auto** y revisa los elementos que
 - Deja desactivado **Memory (preview)**.
 - No configures **Channels** ni **Connected agents**.
 
-!!! tip "Por qué se quitan estas fuentes"
+??? tip "Por qué se quitan estas fuentes"
     El agente solo debe responder con el conocimiento del curso y con el modelo de Power BI. Si mantienes la búsqueda web o el acceso a datos de trabajo, no podrás comprobar con fiabilidad de qué fuente procede cada respuesta.
 
 #### Paso 6
@@ -206,7 +201,7 @@ Selecciona **+** junto a **Knowledge** y añade estos dos archivos:
 Espera a que los dos archivos aparezcan en **Knowledge**.
 
 
-!!! tip "Qué aporta cada fuente"
+??? tip "Qué aporta cada fuente"
     La especificación indica qué medidas existen en el modelo v1.0. Las reglas de negocio explican cómo se definen los conceptos del análisis, incluidos los que el modelo todavía no contiene, como el CMPH o los twins. Con ellas, el agente puede explicar una definición sin inventar su valor.
 
 #### Paso 7
@@ -259,7 +254,7 @@ Selecciona **Done** y comprueba que **Run a query against a dataset** aparece en
 
 #### Paso 8
 
-1. Descarga el archivo <a href="../files/lab-07-powerbi/elly-maersk-dax-skill-v1.0.md" download>elly-maersk-dax-skill-v1.0.md</a>. 
+1. Descarga el archivo [elly-maersk-dax-skill-v1.0.md](../files/lab-07-powerbi/elly-maersk-dax-skill-v1.0.txt){: download="elly-maersk-dax-skill-v1.0.md"}.
 
 2. Selecciona **+** junto a **Skills** y añade el archivo completado como habilidad.
 

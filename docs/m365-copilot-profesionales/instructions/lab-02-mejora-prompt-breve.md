@@ -86,7 +86,7 @@ Añade a tu tabla dos columnas: **Dónde va** y **Por qué**. Para decidir, apli
 | ¿Es un criterio con el que vas a **aceptar o rechazar** esta respuesta concreta? | Va en el **prompt de usuario**, aunque también exista una versión general en las instrucciones. |
 | ¿Es un comportamiento que quieres en **cualquier** análisis de datos que hagas? | Va en las **instrucciones personalizadas**. |
 
-!!! tip "Por qué los criterios de aceptación no se delegan a las instrucciones personalizadas"
+??? tip "Por qué los criterios de aceptación no se delegan a las instrucciones personalizadas"
     Las instrucciones personalizadas se pueden desactivar (por ti o por un administrador) y no ves en la respuesta si se han aplicado. Una especificación verificable tiene que poder leerse entera en el prompt que se evalúa. Las instrucciones personalizadas sirven para no repetir hábitos generales, no para sustituir la especificación.
 
 Rellena tu tabla y después compárala con la solución.

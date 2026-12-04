@@ -54,7 +54,7 @@ Comprueba estos marcadores iniciales:
 - `OP-005` tiene prioridad `Alta` y estado `En curso`.
 - No existe ningún registro con ID `OP-009`.
 
-!!! tip "Consejo"
+??? tip "Consejo"
     Los marcadores identifican la versión de la hoja `Seguimiento`. No uses la hoja `Datos_modificados` para responder sobre el estado actual.
 
 ### Resultado esperado
