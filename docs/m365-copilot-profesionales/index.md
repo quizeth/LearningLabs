@@ -176,6 +176,10 @@ Explora los laboratorios y sus recursos para aprender a incorporar Microsoft 365
 
     [Ver presentación](powerpoints/sesion-2.md) · [Descargar PowerPoint](powerpoints/02%20M365%20para%20profesionales%20%C2%B7%20Sesi%C3%B3n%202.pptx)
 
+-   **Presentación · Sesión 3**
+
+    [Ver presentación](powerpoints/sesion-3.md) · [Descargar PowerPoint](powerpoints/03%20M365%20para%20profesionales%20%C2%B7%20Sesi%C3%B3n%203.pptx)
+
 </div>
 
 </div>
