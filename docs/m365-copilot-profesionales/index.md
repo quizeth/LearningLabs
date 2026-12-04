@@ -137,7 +137,7 @@ Explora los laboratorios y sus recursos para aprender a incorporar Microsoft 365
 
     Plantilla, especificación del modelo, habilidad para el agente y pruebas de consultas.
 
-    [Descargar plantilla Power BI](files/lab-07-powerbi/elly-maersk-analisis-minimo-v1.0.pbit) · [Descargar habilidad DAX (.md)](files/lab-07-powerbi/elly-maersk-dax-skill-v1.0.txt){: download="elly-maersk-dax-skill-v1.0.md"} · [Ver reglas de negocio](files/lab-07-powerbi/reglas-negocio-analisis-operativo.pdf) · [Ver especificación](files/lab-07-powerbi/modelo-semantico-especificacion-v1.0.md) · [Ver pruebas](files/lab-07-powerbi/pruebas-agente-v1.0.md)
+    [Descargar plantilla Power BI](files/lab-07-powerbi/elly-maersk-analisis-minimo-v1.0.pbit) · [Descargar habilidad DAX (.md)](files/lab-07-powerbi/elly-maersk-dax-skill-v1.0.txt){: download="elly-maersk-dax-skill-v1.0.md"} · [Ver reglas de negocio](files/lab-07-powerbi/reglas-negocio-analisis-operativo.pdf) · [Ver especificación](files/lab-07-powerbi/modelo-semantico-especificacion-v1.0.txt) · [Ver pruebas](files/lab-07-powerbi/pruebas-agente-v1.0.md)
 
 -   **Lab opcional 02 · Auditoría de reglas**
 

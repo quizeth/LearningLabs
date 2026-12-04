@@ -16,7 +16,7 @@ Al finalizar este laboratorio, podrás:
 |---|---|
 | Tiempo estimado | 60 minutos |
 | Entorno | Power BI Desktop · Power BI Service/Fabric · Microsoft Copilot Studio |
-| Archivos | `202620 - Elly Maersk.xlsx`, [Plantilla de Power BI](../files/lab-07-powerbi/elly-maersk-analisis-minimo-v1.0.pbit), [Especificación del modelo semántico](../files/lab-07-powerbi/modelo-semantico-especificacion-v1.0.md), [Reglas de negocio del análisis operativo](../files/lab-07-powerbi/reglas-negocio-analisis-operativo.pdf), [Skill DAX](../files/lab-07-powerbi/elly-maersk-dax-skill-v1.0.txt), [Batería de pruebas](../files/lab-07-powerbi/pruebas-agente-v1.0.md) |
+| Archivos | `202620 - Elly Maersk.xlsx`, [Plantilla de Power BI](../files/lab-07-powerbi/elly-maersk-analisis-minimo-v1.0.pbit), [Especificación del modelo semántico](../files/lab-07-powerbi/modelo-semantico-especificacion-v1.0.txt), [Reglas de negocio del análisis operativo](../files/lab-07-powerbi/reglas-negocio-analisis-operativo.pdf), [Skill DAX](../files/lab-07-powerbi/elly-maersk-dax-skill-v1.0.txt), [Batería de pruebas](../files/lab-07-powerbi/pruebas-agente-v1.0.md) |
 
 > **Antes de empezar:** escoge el área de trabajo de Power BI y el entorno de Copilot Studio que tengas disponibles; por tanto, sus nombres pueden variar en las instrucciones del laboratorio.
 >
@@ -195,7 +195,7 @@ En el panel de la derecha, deja **Model** en **Auto** y revisa los elementos que
 
 Selecciona **+** junto a **Knowledge** y añade estos dos archivos:
 
-- La [especificación del modelo semántico](../files/lab-07-powerbi/modelo-semantico-especificacion-v1.0.md).
+- La [especificación del modelo semántico](../files/lab-07-powerbi/modelo-semantico-especificacion-v1.0.txt).
 - Las [reglas de negocio del análisis operativo](../files/lab-07-powerbi/reglas-negocio-analisis-operativo.pdf).
 
 Espera a que los dos archivos aparezcan en **Knowledge**.
@@ -384,5 +384,5 @@ El agente puede describir el recuento observado, pero no debe presentar una caus
 ## Recursos adicionales
 
 - [Guía del kit del Laboratorio 07](../files/lab-07-powerbi/guia-del-kit.md)
-- [Especificación del modelo semántico](../files/lab-07-powerbi/modelo-semantico-especificacion-v1.0.md)
+- [Especificación del modelo semántico](../files/lab-07-powerbi/modelo-semantico-especificacion-v1.0.txt)
 - [Pruebas mínimas del agente](../files/lab-07-powerbi/pruebas-agente-v1.0.md)
