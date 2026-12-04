@@ -15,7 +15,7 @@ Al finalizar este laboratorio, podrás:
 |---|---|
 | Tiempo estimado | 45 minutos |
 | Entorno | Microsoft 365 Copilot, Cuadernos, OneDrive y Excel para la Web |
-| Materiales iniciales | [Seguimiento_operativo_demo.xlsx](../files/Seguimiento_operativo_demo.xlsx), <a href="../files/guia-seguimiento-operativo.txt" download>guía de seguimiento operativo (.txt)</a> y **202620 - Elly Maersk.xlsx** (compartido en los laboratorios anteriores) |
+| Materiales iniciales | [Seguimiento_operativo_demo.xlsx](../files/Seguimiento_operativo_demo.xlsx), [guía de seguimiento operativo (.txt)](../files/guia-seguimiento-operativo.txt) y **202620 - Elly Maersk.xlsx** (compartido en los laboratorios anteriores) |
 
 ## Escenario
 
@@ -28,7 +28,7 @@ Usarás el Excel compartido **202620 - Elly Maersk.xlsx**, conocido de los labor
 
 ### Paso 1
 
-Descarga [Seguimiento_operativo_demo.xlsx](../files/Seguimiento_operativo_demo.xlsx) y <a href="../files/guia-seguimiento-operativo.txt" download>la guía de seguimiento operativo (.txt)</a>. Abre el Excel y comprueba que contiene estas hojas:
+Descarga [Seguimiento_operativo_demo.xlsx](../files/Seguimiento_operativo_demo.xlsx) y [la guía de seguimiento operativo (.txt)](../files/guia-seguimiento-operativo.txt). Abre el Excel y comprueba que contiene estas hojas:
 
 - `Seguimiento`
 - `Datos_modificados`
