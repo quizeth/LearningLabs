@@ -65,7 +65,7 @@ Explora los laboratorios y sus recursos para aprender a incorporar Microsoft 365
 
     [Abrir laboratorio](instructions/lab-06-agent-builder.md)
 
--   **Lab 07 · Conecta Copilot Studio con Power BI**
+-   **Lab 07 · Diseña un agente de análisis en Copilot Studio**
 
     Publica un modelo semántico y configura un agente para consultar cifras actuales sin confundir observaciones con causas.
 
