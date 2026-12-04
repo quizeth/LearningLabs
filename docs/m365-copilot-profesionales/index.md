@@ -59,7 +59,7 @@ Explora los laboratorios y sus recursos para aprender a incorporar Microsoft 365
 
     [Abrir laboratorio](instructions/lab-05-cuaderno-copilot.md)
 
--   **Lab 06 · Diseña un agente operativo con habilidades y marca**
+-   **Lab 06 · Diseña un agente operativo con Agent Builder**
 
     Crea y prueba un agente especializado, añade habilidades y configura la generación de archivos con la marca aprobada.
 

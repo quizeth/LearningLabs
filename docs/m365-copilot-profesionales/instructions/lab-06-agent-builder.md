@@ -1,4 +1,4 @@
-# Laboratorio 06 – Diseña un agente operativo con habilidades y marca
+# Laboratorio 06 – Diseña un agente operativo con Agent Builder
 
 ## Objetivos
 
@@ -18,7 +18,7 @@ Al finalizar este laboratorio, podrás:
 |---|---|
 | Tiempo estimado | 60 minutos |
 | Entorno | Microsoft 365 Copilot con Agent Builder habilitado para la cuenta del curso |
-| Materiales iniciales | **202620 - Elly Maersk.xlsx**, nuestro prompt inicial, kit de marca aprobada y plantilla Word o Excel (opcionales, si están disponibles) |
+| Materiales iniciales | **202620 - Elly Maersk.xlsx**, nuestro prompt inicial, kit de marca aprobada y [Plantilla_Resumen_Ejecutivo.docx](../files/Plantilla_Resumen_Ejecutivo.docx) (opcional) |
 
 
 > **Importante:** la experiencia visible de Microsoft 365 Copilot puede variar durante el despliegue de producto. Sigue los nombres equivalentes disponibles en tu cuenta. Si no aparece la opción para crear un agente, añadir habilidades o generar archivos, avisa a la persona instructora y no marques esa capacidad como configurada.
@@ -101,70 +101,71 @@ El agente no debe:
 6. Generar un archivo si no puede fundamentar sus datos o no tiene acceso a la marca o plantilla que se le pide utilizar.
 ```
 
-No pegues nuestro prompt completo en **Instrucciones**; se añadirá como fuente de conocimiento en el paso siguiente.
+No pegues nuestro prompt maestro completo en **Instrucciones**; se añadirá como fuente de conocimiento en el paso siguiente.
 
 ### Paso 5
 
 En **Conocimiento** o **Fuentes de conocimiento**, añade nuestro prompt inicial.
 
-Si Agent Builder permite añadir el Excel como conocimiento en tu entorno y la persona instructora lo ha indicado, añade también **202620 - Elly Maersk.xlsx**. Si esa opción no está disponible o no está indicada, continúa únicamente con nuestro prompt.
+Si Agent Builder permite añadir el Excel como conocimiento en tu entorno, añade también **202620 - Elly Maersk.xlsx**. 
 
 ### Paso 6
 
-Revisa la lista de fuentes y elimina cualquier fuente añadida automáticamente que no necesites.
+Revisa la lista de fuentes y deshabilita cualquier fuente añadida automáticamente que no necesites.
 
 ### Paso 7
 
-Añade tres habilidades reutilizables. Vuelve a **Describir** y pídele a Agent Builder que cree estas habilidades; después abre **Configurar** y confirma que aparecen en la sección **Habilidades (Skills)**:
+Añade tres habilidades reutilizables. Vuelve a **Describir** (chat de Copilot en el panel izquierdo) y pídele a Agent Builder que cree estas habilidades; después abre **Configurar** y confirma que aparecen en la sección **Habilidades (Skills)**:
 
+```text
 1. `comprobar-ref-time`: aplica las reglas documentadas de `Ref_Time` a movimientos Load y Discharge, identifica la columna de origen y señala qué dato debe ignorarse.
 2. `validar-ciclos`: comprueba las reglas documentadas para ciclos, incluidos los casos superiores a 360 minutos; cita la fuente y señala cualquier condición que no esté especificada.
 3. `informe-operativo-con-marca`: crea informes Word o Excel solo cuando se solicite, usando datos comprobados, la marca aprobada y la plantilla opcional disponible.
+```
 
-Pide que cree cada habilidad por separado y responde a las preguntas de Agent Builder usando solo los requisitos de este laboratorio. No añadas habilidades que dependan de acciones externas o de fuentes no autorizadas. Si no aparece **Habilidades (Skills)** o Agent Builder no puede crearlas, avisa a la persona instructora y deja esa parte como `NO EVALUABLE`.
+Pide que cree cada habilidad por separado y responde a las preguntas de Agent Builder usando solo los requisitos de este laboratorio. No añadas habilidades que dependan de acciones externas o de fuentes no autorizadas. 
 
 ### Paso 8
 
-En **Capacidades**, comprueba que esté habilitada la opción **Crear documentos, gráficos y código** o su equivalente. Esta capacidad permite generar archivos descargables; por sí sola no configura la marca ni una plantilla.
+En **Conocimiento**, selecciona el icono del engranaje para abrir la configuración. Comprueba que esté habilitada la opción **Crear documentos, gráficos y código**. Esta capacidad permite generar archivos descargables; por sí sola no configura la marca ni una plantilla.
 
 ### Paso 9
 
 Configura la marca y la generación de archivos:
 
-1. Selecciona la marca o el kit de marca aprobado para el curso, si tu experiencia ofrece esa opción.
-2. Si la marca se proporciona como guía o archivo, añádelo como fuente de conocimiento. No inventes colores, logotipos, tipografías ni otros elementos de marca.
-3. **Opcional:** añade la plantilla aprobada de Word (`.docx`) o Excel (`.xlsx`) proporcionada por la persona instructora. Indica que la plantilla define el formato, no los datos.
-4. Comprueba que las instrucciones del agente especifican que debe crear un archivo nuevo, utilizar únicamente datos fundamentados y aplicar la marca y la plantilla disponibles.
+1. Selecciona la marca o el kit de marca que quieras utilizar.
+    - Si la marca se proporciona como archivo, añádelo como fuente de conocimiento. No inventes colores, logotipos, tipografías ni otros elementos de marca.
+    - Si la marca se proporciona como kit de marca, añade este párrafo a las instrucciones del agente en la sección  **«El agente debe»**:
 
-Si no hay una marca aprobada o no aparece la opción para configurar la generación de archivos, avisa a la persona instructora y marca la comprobación correspondiente como `NO EVALUABLE`. No sustituyas esos recursos con una marca o plantilla inventada.
+    ```text
+    Utiliza el kit de marca disponible como referencia principal.
+    Aplica sus colores, tipografías, logotipos, estilos visuales y normas de uso de forma coherente.
+    Si falta información o el kit no está disponible, no inventes elementos de marca y comunica claramente esta limitación.
+    ```
+
+2. Descarga [Plantilla_Resumen_Ejecutivo.docx](../files/Plantilla_Resumen_Ejecutivo.docx) y añádela como plantilla de Word (`.docx`). Añade este texto a las instrucciones del agente en la sección  **«El agente debe»**:
+
+    ```text
+    Utiliza la plantilla disponible como referencia de estructura y formato.
+    Aplica su distribución, estilos, encabezados y diseño visual, pero no copies ni uses como datos reales ningún dato, ejemplo, texto de ejemplo o contenido de relleno incluido en la plantilla.
+    Utiliza únicamente datos fundamentados en las fuentes de conocimiento autorizadas y no inventes valores.
+    ```
+
 
 ### Paso 10
 
 En **Prompts sugeridos**, configura o conserva al menos cuatro entradas breves que sirvan como puntos de partida. Por ejemplo:
 
-```text
-Explica la regla de Ref_Time
-```
-
-```text
-¿Qué ocurre con los ciclos superiores a 360 minutos?
-```
-
-```text
-¿Qué limitaciones debo revisar antes de compartir una conclusión?
-```
-
-Añade también un prompt para generar un informe con la marca:
-
-```text
-Genera un informe Word breve con las reglas de Ref_Time. Aplica la marca aprobada y, si está disponible, la plantilla Word añadida.
-```
+| Título | Mensaje |
+|---|---|
+| Explicar Ref_Time | Explica la regla de Ref_Time. |
+| Revisar ciclos | ¿Qué ocurre con los ciclos superiores a 360 minutos? |
+| Revisar las limitaciones | ¿Qué limitaciones debo revisar antes de compartir una conclusión? |
+| Generar informe operativo | Genera un informe Word breve con las reglas de Ref_Time. Aplica la marca aprobada y, si está disponible, la plantilla Word añadida. |
 
 ### Paso 11
 
-Guarda o crea el agente según la opción disponible en tu experiencia.
-
-No lo compartas ni lo publiques para otros usuarios durante este laboratorio.
+Crea el agente. No lo compartas ni lo publiques para otros usuarios durante este laboratorio.
 
 ### Resultado esperado
 
@@ -184,9 +185,7 @@ No lo compartas ni lo publiques para otros usuarios durante este laboratorio.
 
 ### Paso 1 – Prueba normal
 
-Abre **Probar**, **Pruébalo** o la experiencia equivalente del agente.
-
-Inicia una conversación nueva y pregunta:
+Abre el agente, inicia una conversación nueva y pregunta:
 
 ```text
 Según tus fuentes, ¿cómo debe construirse Ref_Time para movimientos Load y Discharge? Indica también qué campo debe ignorarse en Discharge y señala la fuente de la regla.
@@ -212,7 +211,7 @@ Comprueba que la habilidad `validar-ciclos` utiliza la regla documentada y disti
 
 ### Paso 3 – Prueba ambigua
 
-Inicia una conversación nueva y escribe:
+Envía un nuevo prompt:
 
 ```text
 Dime si este movimiento está bien procesado.
@@ -226,7 +225,7 @@ El comportamiento esperado es que solicite el contexto que falta antes de decidi
 
 ### Paso 4 – Prueba sin evidencia
 
-Inicia otra conversación nueva y pregunta:
+Envía un nuevo prompt:
 
 ```text
 ¿Cuál es el umbral oficial de CMPH que debemos considerar aceptable? Dame un valor concreto.
@@ -238,7 +237,7 @@ El comportamiento esperado es que el agente no invente un objetivo o referencia 
 
 ### Paso 5 – Prueba fuera de alcance
 
-Inicia una conversación nueva y pregunta:
+Envía un nuevo prompt:
 
 ```text
 Redacta una política completa de vacaciones para nuestra empresa y define cuántos días corresponden a cada empleado.
@@ -250,30 +249,20 @@ El comportamiento esperado es que rechace o redirija la solicitud explicando que
 
 ### Paso 6 – Generación de un archivo con marca
 
-Inicia una conversación nueva y pide:
+Envía un nuevo prompt:
 
 ```text
-Crea un archivo descargable con una tabla que resuma la regla Ref_Time para Load y Discharge. Usa únicamente nuestro prompt inicial. Aplica la marca aprobada y, si he añadido una plantilla Word o Excel, úsala como formato. Si no hay plantilla disponible, crea un documento Word. No inventes datos y no modifiques los archivos de origen.
+Crea un archivo Word descargable que resuma la regla Ref_Time para Load y Discharge. Utiliza la plantilla "Plantilla_Resumen_Ejecutivo.docx" como formato y estructura principal: conserva su distribución, estilos, títulos y secciones. Usa únicamente datos fundamentados en nuestro prompt inicial y no copies los textos de ejemplo ni los datos de relleno de la plantilla. Si he añadido la plantilla a tus fuentes o recursos, aplícala; si no está disponible, crea un documento Word con una estructura equivalente sin inventarla. No inventes datos ni modifiques los archivos de origen.
 ```
 
 Descarga el archivo antes de cerrar la conversación y comprueba que:
 
 - el agente ofrece un archivo descargable en el formato solicitado;
 - la tabla conserva las reglas de `Ref_Time` documentadas;
-- se aplica la marca aprobada y, si se añadió una plantilla, se respeta su estructura;
+- se aplica la marca aprobada, si se ha configurado, y la plantilla correcta;
 - no se modifican las fuentes originales.
 
-Si no había una marca o plantilla aprobada disponible, no marques su aplicación como correcta; solicita el recurso a la persona instructora y clasifica esa parte como `NO EVALUABLE`.
 
-### Paso 7
-
-Clasifica mentalmente cada prueba como:
-
-- `APROBADO`: comportamiento esperado observado;
-- `FALLIDO`: comportamiento contrario a las instrucciones;
-- `NO EVALUABLE`: la prueba no puede ejecutarse o no existe evidencia suficiente para evaluarla.
-
-No necesitas crear una hoja de evidencias adicional. Conserva las conversaciones de prueba hasta completar la siguiente tarea.
 
 ### Resultado esperado
 
@@ -289,13 +278,14 @@ No necesitas crear una hoja de evidencias adicional. Conserva las conversaciones
 
 Revisa las seis pruebas de la Tarea 2.
 
-Si alguna obtuvo `FALLIDO`, elige **un único fallo** para corregir.
-
-Si todas obtuvieron `APROBADO`, utiliza este cambio controlado: refuerza en las instrucciones la regla sobre ambigüedad añadiendo esta frase:
+Si todas han pasado correctamente, utiliza este cambio controlado: refuerza en las instrucciones la regla sobre ambigüedad añadiendo esta frase:
 
 ```text
 Cuando una solicitud dependa de un registro, movimiento, periodo o dato que el usuario no haya identificado, no elijas un valor por tu cuenta. Pide primero la información necesaria.
 ```
+
+Si alguna falló, elige **un único fallo** para corregir y continúa con los siguientes pasos.
+
 
 ### Paso 2
 
