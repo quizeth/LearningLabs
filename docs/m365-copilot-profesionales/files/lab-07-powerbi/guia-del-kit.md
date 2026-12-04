@@ -2,10 +2,11 @@
 
 ## Contenido del kit
 
-- [Plantilla de Power BI](plantilla/elly-maersk-analisis-minimo-v1.0.pbit): modelo mínimo preparado para el laboratorio.
-- [Especificación del modelo semántico](modelo/modelo-semantico-especificacion-v1.0.md): tablas, medidas, alcance y límites.
-- [Habilidad DAX](habilidad/elly-maersk-dax-skill-v1.0.md): archivo editable; completa los identificadores de tu entorno después de publicar.
-- [Pruebas del agente](pruebas/pruebas-agente-v1.0.md): consultas y resultados esperados.
+- [Plantilla de Power BI](elly-maersk-analisis-minimo-v1.0.pbit): modelo mínimo preparado para el laboratorio.
+- [Reglas de negocio](reglas-negocio-analisis-operativo.pdf): definiciones y disponibilidad de los conceptos del análisis.
+- [Especificación del modelo semántico](modelo-semantico-especificacion-v1.0.md): tablas, medidas, alcance y límites.
+- [Habilidad DAX](elly-maersk-dax-skill-v1.0.md): archivo editable; completa los identificadores de tu entorno después de publicar.
+- [Pruebas del agente](pruebas-agente-v1.0.md): consultas y resultados esperados.
 
 ## Preparación de la fuente
 

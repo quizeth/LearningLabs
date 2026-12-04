@@ -69,7 +69,7 @@ Explora los laboratorios y sus recursos para aprender a incorporar Microsoft 365
 
     Publica un modelo semántico y configura un agente para consultar cifras actuales sin confundir observaciones con causas.
 
-    [Abrir laboratorio](instructions/lab-07-copilot-studio-powerbi.md)
+    [Abrir laboratorio](instructions/lab-07-copilot-studio.md)
 
 </div>
 
@@ -137,7 +137,7 @@ Explora los laboratorios y sus recursos para aprender a incorporar Microsoft 365
 
     Plantilla, especificación del modelo, habilidad para el agente y pruebas de consultas.
 
-    [Descargar plantilla Power BI](files/lab-07-powerbi/plantilla/elly-maersk-analisis-minimo-v1.0.pbit) · <a href="files/lab-07-powerbi/habilidad/elly-maersk-dax-skill-v1.0.md" download>Descargar habilidad DAX (.md)</a> · [Ver especificación](files/lab-07-powerbi/modelo/modelo-semantico-especificacion-v1.0.md) · [Ver pruebas](files/lab-07-powerbi/pruebas/pruebas-agente-v1.0.md)
+    [Descargar plantilla Power BI](files/lab-07-powerbi/elly-maersk-analisis-minimo-v1.0.pbit) · <a href="files/lab-07-powerbi/elly-maersk-dax-skill-v1.0.md" download>Descargar habilidad DAX (.md)</a> · [Ver reglas de negocio](files/lab-07-powerbi/reglas-negocio-analisis-operativo.pdf) · [Ver especificación](files/lab-07-powerbi/modelo-semantico-especificacion-v1.0.md) · [Ver pruebas](files/lab-07-powerbi/pruebas-agente-v1.0.md)
 
 -   **Lab opcional 02 · Auditoría de reglas**
 

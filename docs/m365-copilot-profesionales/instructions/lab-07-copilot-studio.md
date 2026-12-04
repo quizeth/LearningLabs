@@ -16,11 +16,12 @@ Al finalizar este laboratorio, podrás:
 |---|---|
 | Tiempo estimado | 60 minutos |
 | Entorno | Power BI Desktop · Power BI Service/Fabric · Microsoft Copilot Studio |
-| Excel de origen | `202620 - Elly Maersk.xlsx` |
-| Plantilla | [Descargar `elly-maersk-analisis-minimo-v1.0.pbit`](../files/lab-07-powerbi/plantilla/elly-maersk-analisis-minimo-v1.0.pbit) |
-| Especificación | [Consultar el modelo semántico](../files/lab-07-powerbi/modelo/modelo-semantico-especificacion-v1.0.md) |
-| Habilidad DAX | <a href="../files/lab-07-powerbi/habilidad/elly-maersk-dax-skill-v1.0.md" download>Descargar archivo editable (.md)</a> |
-| Pruebas | [Consultar la batería de pruebas](../files/lab-07-powerbi/pruebas/pruebas-agente-v1.0.md) |
+| Archivos de origen | `202620 - Elly Maersk.xlsx`,  |
+| Plantilla | [Descargar `elly-maersk-analisis-minimo-v1.0.pbit`](../files/lab-07-powerbi/elly-maersk-analisis-minimo-v1.0.pbit) |
+| Especificación | [Consultar el modelo semántico](../files/lab-07-powerbi/modelo-semantico-especificacion-v1.0.md) |
+| Reglas de negocio | [Consultar las reglas de negocio del análisis operativo](../files/lab-07-powerbi/reglas-negocio-analisis-operativo.pdf) |
+| Habilidad DAX | <a href="../files/lab-07-powerbi/elly-maersk-dax-skill-v1.0.md" download>Descargar archivo editable (.md)</a> |
+| Pruebas | [Consultar la batería de pruebas](../files/lab-07-powerbi/pruebas-agente-v1.0.md) |
 
 > **Antes de empezar:** escoge el área de trabajo de Power BI y el entorno de Copilot Studio que tengas disponibles; por tanto, sus nombres pueden variar en las instrucciones del laboratorio.
 >
@@ -63,7 +64,7 @@ En **Power BI Desktop**, usarás esta ruta completa para localizar el Excel. Com
 
 ### Paso 2
 
-Descarga y abre la plantilla [elly-maersk-analisis-minimo-v1.0.pbit](../files/lab-07-powerbi/plantilla/elly-maersk-analisis-minimo-v1.0.pbit) con Power BI Desktop. También puedes usar **Archivo > Importar > Plantilla de Power BI** si esa opción aparece en tu versión.
+Descarga y abre la plantilla [elly-maersk-analisis-minimo-v1.0.pbit](../files/lab-07-powerbi/elly-maersk-analisis-minimo-v1.0.pbit) con Power BI Desktop. También puedes usar **Archivo > Importar > Plantilla de Power BI** si esa opción aparece en tu versión.
 
 ### Paso 3
 
@@ -142,73 +143,149 @@ Abre el informe publicado y confirma que muestra datos. No continúes con Copilo
 
 Abre [Microsoft Copilot Studio](https://copilotstudio.microsoft.com/) con la misma cuenta. Entra en el entorno de Copilot Studio que tengas disponible.
 
-### Paso 2
+### Tarea 3 – Configura el agente en Copilot Studio
 
-1. Selecciona **Agente** > **Nuevo agente**.
-2. Elige **Crear con instrucciones** o la opción equivalente disponible en tu entorno.
-3. Asigna al agente el nombre:
+#### Paso 1
 
-    ```text
-    Asistente de análisis operativo
-    ```
+Abre [Microsoft Copilot Studio](https://copilotstudio.microsoft.com/) con la misma cuenta que usaste en Power BI. Comprueba en la esquina inferior izquierda que estás en el entorno que tienes disponible para el laboratorio.
 
-4. Configura una descripción breve:
+!!! tip "Interfaz en inglés"
+    Copilot Studio puede mostrar la interfaz en inglés. Las instrucciones indican el nombre de cada opción tal como aparece en pantalla.
 
-    ```text
-    Agente de apoyo para analizar datos operativos publicados en Power BI y explicar reglas documentadas.
-    ```
+#### Paso 2
 
-5. Abre **Configurar** y confirma que el nombre mostrado es exactamente `Asistente de análisis operativo`.
-6. No publiques ni compartas el agente durante este laboratorio.
+En **Home**, selecciona la tarjeta **Agent**. Se abrirá un agente nuevo llamado **Untitled Agent** con el estado **Draft** y la pestaña **Build** activa.
 
-### Paso 3
+No selecciones **Workflow** ni **App (preview)**.
 
-Configura las instrucciones del agente para que:
+#### Paso 3
+
+Selecciona el icono de lápiz situado junto a **Untitled Agent** y asigna al agente este nombre:
 
 ```text
-1. Responda en español y de forma concisa.
-2. Use las fuentes de conocimiento para explicar reglas y definiciones documentadas.
-3. Use la herramienta de Power BI para cualquier cifra actual solicitada.
-4. Base cada cifra exclusivamente en el resultado devuelto por la herramienta; nunca la estime.
-5. Distinga observaciones cuantitativas de interpretaciones.
-6. No presente una diferencia o correlación como una causa demostrada.
-7. Indique que la versión 1.0 no contiene CMPH, twins, ciclos ni turnos.
-8. Rechace solicitudes fuera del alcance del análisis.
+Asistente de ops. análisis
 ```
 
-Añade como fuentes de conocimiento el prompt inicial del curso y la [especificación del modelo semántico](../files/lab-07-powerbi/modelo/modelo-semantico-especificacion-v1.0.md). Así el agente podrá explicar reglas y definiciones sin usar la herramienta para inventar valores.
+#### Paso 4
 
-### Paso 4
+Borra el texto de ejemplo del cuadro **Instructions** y pega estas instrucciones:
 
-Añade la herramienta **Power BI: Ejecutar una consulta en un conjunto de datos** o su equivalente de consulta de solo lectura. No añadas acciones que escriban o actualicen datos.
+```text
+Responde siempre en español y de forma concisa.
 
-Si la herramienta no está disponible, detente y avisa a la persona instructora. No la sustituyas por una acción de escritura ni por otra fuente no aprobada.
+Usa las fuentes de conocimiento para explicar reglas y definiciones documentadas.
 
-### Paso 5
+Basa cada cifra exclusivamente en el resultado de la herramienta de Power BI; nunca la estimes ni la calcules por tu cuenta.
 
-En la configuración de la herramienta, selecciona el área de trabajo asignada y el modelo semántico que publicaste en la Tarea 2. Usa el modelo procedente de `elly-maersk-analisis-minimo-v1.0.pbit`, identificado en la especificación como `Elly Maersk - Analisis minimo`.
+Distingue las observaciones cuantitativas de las interpretaciones. No presentes una diferencia o una correlación como una causa demostrada.
 
-Anota los identificadores reales del área de trabajo y del modelo que vas a usar. Si no puedes identificarlos desde Power BI Service, pide ayuda a la persona instructora; no uses identificadores de ejemplo ni de otra persona.
+La versión 1.0 del modelo no contiene CMPH, twins, ciclos ni turnos. Si te piden alguna de estas métricas, indica que no está disponible y no la estimes.
 
-### Paso 6
+Rechaza las solicitudes que estén fuera del análisis de los datos operativos del modelo.
+```
 
-Descarga el archivo [elly-maersk-dax-skill-v1.0.md](../files/lab-07-powerbi/habilidad/elly-maersk-dax-skill-v1.0.md) y completa los campos `ID del área de trabajo` e `ID del modelo semántico` con los identificadores que anotaste en el paso anterior. Añádelo como habilidad DAX en **Habilidades (Skills)** o usa la opción de importación de habilidades disponible en tu entorno.
+#### Paso 5
 
-Si el entorno no permite importar este archivo como habilidad, detente y avisa a la persona instructora. La habilidad usa las medidas y columnas aprobadas; no cambies sus nombres ni añadas consultas sobre métricas que no existan en la versión 1.0.
+En el panel de la derecha, deja **Model** en **Auto** y revisa los elementos que el agente incluye por defecto:
 
-### Paso 7
+- En **Tools**, quita **Work IQ** con la **X**.
+- En **Knowledge**, quita **Search all websites** con la **X**.
+- Deja desactivado **Memory (preview)**.
+- No configures **Channels** ni **Connected agents**.
 
-Guarda los cambios y abre el panel de pruebas del agente.
+!!! tip "Por qué se quitan estas fuentes"
+    El agente solo debe responder con el conocimiento del curso y con el modelo de Power BI. Si mantienes la búsqueda web o el acceso a datos de trabajo, no podrás comprobar con fiabilidad de qué fuente procede cada respuesta.
 
-### Resultado esperado
+#### Paso 6
 
-✅ El agente usa conocimiento para explicar reglas y definiciones, y una herramienta de solo lectura para consultar cifras actuales.
+Selecciona **+** junto a **Knowledge** y añade estos dos archivos:
 
-✅ La herramienta está conectada a tu modelo publicado y la habilidad DAX está disponible.
+- La [especificación del modelo semántico](../files/lab-07-powerbi/modelo-semantico-especificacion-v1.0.md).
+- Las [reglas de negocio del análisis operativo](../files/lab-07-powerbi/reglas-negocio-analisis-operativo.pdf).
+
+Espera a que los dos archivos aparezcan en **Knowledge**.
+
+
+!!! tip "Qué aporta cada fuente"
+    La especificación indica qué medidas existen en el modelo v1.0. Las reglas de negocio explican cómo se definen los conceptos del análisis, incluidos los que el modelo todavía no contiene, como el CMPH o los twins. Con ellas, el agente puede explicar una definición sin inventar su valor.
+
+#### Paso 7
+
+1. Selecciona **+** junto a **Tools**, busca `power bi` y selecciona la acción **Run a query against a dataset**. Es una acción de consulta de solo lectura.
+
+2. Selecciona el botón **Add** para añadir la herramienta.
+
+3. Haz click en la herramienta **Power BI**. para configurarla.
+
+4. **Comprueba la conexión**:
+
+    - En **Connection**, comprueba que aparece tu cuenta del curso con una marca verde. Si no aparece, selecciona la lista y crea la conexión con esa cuenta.
+    - En **Authentication**, deja **End user account**. Así, cada consulta usa los permisos de la persona que habla con el agente.
+
+
+5. **Configura las entradas**
+
+Vuelve a Copilot Studio. En la pestaña **Inputs**:
+
+- **Workspace:** selecciona **Custom** y selecciona tu área de trabajo.
+- **Dataset:** selecciona **Custom** y selecciona tu modelo semántico.
+- **Query text:** deja **Fill with AI**. El agente escribirá la consulta DAX en cada pregunta.
+
+No cambies nada en la pestaña **Outputs**.
+
+Si no encuentras tu área de trabajo o modelo semántico, sigue estos pasos para encontrar directamente sus identificadores.
+
+??? tip "Cómo encontrar los identificadores"
+
+    1. En una nueva pestaña, abre [Power BI Service](https://app.powerbi.com/) y entra en el área de trabajo que estés usando.
+
+    2. En la lista de elementos, busca el que tiene el nombre de tu modelo y el tipo **Modelo semántico**. No abras el que es de tipo Informe.
+
+    3. Selecciona el modelo semántico. Se abre su página de detalles.
+
+    4. Mira la URL. Tendrá este formato:
+
+        ```text
+        https://app.powerbi.com/groups/<ID del área de trabajo>/datasets/<ID del modelo>/...
+        ```
+
+6. **Indica cómo debe construirse la consulta**: Selecciona el lápiz de **Description for AI** y sustituye el texto por:
+
+   ```text
+   Consulta el modelo semántico publicado del análisis operativo. Úsala cuando el usuario pida una cifra, un recuento o una comparación de las medidas del modelo. No la uses para explicar reglas ni definiciones.
+   ```
+
+Selecciona **Done** y comprueba que **Run a query against a dataset** aparece en **Tools**.
+
+#### Paso 8
+
+1. Descarga el archivo <a href="../files/lab-07-powerbi/elly-maersk-dax-skill-v1.0.md" download>elly-maersk-dax-skill-v1.0.md</a>. 
+
+2. Selecciona **+** junto a **Skills** y añade el archivo completado como habilidad.
+
+#### Paso 9
+
+1. Guarda los cambios con el icono de disco de la barra superior. Si no te permite seleccionarlo, mantén el cursos por encima: en el tooltip te aparecerá la última fecha/hora de guardado y la razón por la que no te deja guardarlo (por ejemplo, porque no ha habido cambios desde el último guardado).
+
+**No** selecciones **Publish**. No compartas el agente durante este laboratorio.
+
+
+2. Después, selecciona la pestaña **Preview** para probar el agente.
+
+
+#### Resultado esperado
+
+✅ El agente **Asistente de análisis operativo** está guardado en estado **Draft**, con las instrucciones del laboratorio.  
+✅ **Knowledge** contiene solo la especificación del modelo y las reglas de negocio; **Search all websites** no aparece.
+✅ **Tools** contiene solo la consulta de Power BI de solo lectura, conectada a tu modelo publicado; **Work IQ** no aparece.  
+✅ La habilidad DAX aparece en **Skills** con los identificadores de tu área de trabajo y tu modelo.
 
 ## Tarea 4 – Prueba conocimiento, datos y límites
 
-Realiza las pruebas de la [batería del agente](../files/lab-07-powerbi/pruebas/pruebas-agente-v1.0.md) en conversaciones nuevas. Comprueba estos comportamientos:
+Vamos a realizar pruebas para comprobar una serie de comportamientos.
+
+!!! info "Batería completa de pruebas"
+    Consulta la [batería del agente](../files/lab-07-powerbi/pruebas-agente-v1.0.md) para ver el conjunto completo de pruebas.
 
 ### Paso 1 – Definición
 
@@ -302,15 +379,6 @@ El agente puede describir el recuento observado, pero no debe presentar una caus
 
 **Método:** revisa las respuestas de las pruebas de métrica ausente y causalidad.
 
-## Limpieza
-
-> **Realiza estos pasos solo si te lo indica la persona instructora.**
-
-1. Conserva el agente y el modelo si se utilizarán en otra actividad.
-2. Si se solicita limpieza, elimina únicamente el agente creado para este laboratorio.
-3. Elimina del área de trabajo solo tu informe y tu modelo semántico, identificados por el nombre único que usaste al guardar el archivo.
-4. No elimines el Excel original ni los archivos compartidos del kit.
-
 ## Ideas clave
 
 - El conocimiento explica reglas; el modelo semántico proporciona cifras actuales.
@@ -321,5 +389,5 @@ El agente puede describir el recuento observado, pero no debe presentar una caus
 ## Recursos adicionales
 
 - [Guía del kit del Laboratorio 07](../files/lab-07-powerbi/guia-del-kit.md)
-- [Especificación del modelo semántico](../files/lab-07-powerbi/modelo/modelo-semantico-especificacion-v1.0.md)
-- [Pruebas mínimas del agente](../files/lab-07-powerbi/pruebas/pruebas-agente-v1.0.md)
+- [Especificación del modelo semántico](../files/lab-07-powerbi/modelo-semantico-especificacion-v1.0.md)
+- [Pruebas mínimas del agente](../files/lab-07-powerbi/pruebas-agente-v1.0.md)
