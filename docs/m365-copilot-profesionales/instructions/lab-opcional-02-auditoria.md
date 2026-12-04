@@ -15,7 +15,7 @@
 |---|---|
 | Tiempo estimado | 35 min; base: estimación |
 | Entorno | Editor y Excel |
-| Materiales iniciales | Nuestro prompt inicial y **202620 - Elly Maersk.xlsx** (materiales compartidos); [matriz-auditoria.md](../files/matriz-auditoria.md) |
+| Materiales iniciales | Nuestro prompt inicial y **202620 - Elly Maersk.xlsx** (materiales compartidos); [matriz-auditoria.md](../files/lab-opcional-02-auditoria/matriz-auditoria.md) |
 
 ## Escenario
 
@@ -24,7 +24,7 @@ Antes de refactorizar un prompt largo necesitas saber qué reglas no pueden camb
 ## Tarea 1 – Crear trazabilidad para cuatro reglas
 
 ### Paso 1
-Abre la [matriz de auditoría](../files/matriz-auditoria.md) y nuestro prompt inicial. Completa una fila cada vez. Orden obligatorio: **Regla → Columnas → Transformación → Entrada de prueba → Esperado → Evidencia → Riesgo → Estado**. En Excel, copia los nombres de columnas exactamente como aparecen.
+Abre la [matriz de auditoría](../files/lab-opcional-02-auditoria/matriz-auditoria.md) y nuestro prompt inicial. Completa una fila cada vez. Orden obligatorio: **Regla → Columnas → Transformación → Entrada de prueba → Esperado → Evidencia → Riesgo → Estado**. En Excel, copia los nombres de columnas exactamente como aparecen.
 
 Documenta R-001 (fuente única e integridad), R-003 (formato de fecha), R-005 (`Ref_Time` Load) y R-006 (`Ref_Time` Discharge).
 

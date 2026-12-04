@@ -31,7 +31,7 @@ Tu objetivo es convertir una parte estable de esa forma de trabajo en un activo 
 | Inicio de sesión | Cuenta de Microsoft 365 asignada para el curso |
 | Herramientas | Aplicación Microsoft Copilot y Copilot Chat |
 | Activos iniciales | **202620 - Elly Maersk.xlsx** y nuestro prompt inicial |
-| Ficha de evidencia | [Formato Markdown](../files/lab-03-evidence.md) · [Formato Excel](../files/lab-03-evidence.xlsx) |
+| Ficha de evidencia | [Formato Markdown](../files/lab-03-evidence/lab-03-evidence.md) · [Formato Excel](../files/lab-03-evidence/lab-03-evidence.xlsx) |
 
 ## Tarea 1 – Identifica qué debe persistir
 

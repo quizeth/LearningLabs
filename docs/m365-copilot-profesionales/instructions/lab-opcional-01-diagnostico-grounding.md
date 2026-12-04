@@ -15,7 +15,7 @@
 |---|---|
 | Tiempo estimado | 25 min; base: estimación |
 | Entorno | Microsoft 365 Copilot; editor; Excel |
-| Materiales iniciales | Nuestro prompt inicial y **202620 - Elly Maersk.xlsx** (materiales compartidos); [ficha-grounding-dia1.md](../files/ficha-grounding-dia1.md) · [ficha de grounding en Excel](../files/ficha-grounding-dia1.xlsx) |
+| Materiales iniciales | Nuestro prompt inicial y **202620 - Elly Maersk.xlsx** (materiales compartidos); [ficha-grounding-dia1.md](../files/lab-opcional-01-grounding/ficha-grounding-dia1.md) · [ficha de grounding en Excel](../files/lab-opcional-01-grounding/ficha-grounding-dia1.xlsx) |
 
 ## Escenario
 
@@ -24,7 +24,7 @@ Un analista recibe respuestas convincentes sobre nuestro prompt inicial, pero ne
 ## Tarea 1 – Preparar preguntas con evidencia esperada
 
 ### Paso 1
-Abre nuestro prompt inicial y la [ficha de grounding](../files/ficha-grounding-dia1.md) lado a lado. Busca `Ref_Time`, `SIEMPRE` y `360`. Para cada regla, escribe primero en **Evidencia esperada** qué fragmento debería sustentar una respuesta correcta. No consultes todavía a Copilot.
+Abre nuestro prompt inicial y la [ficha de grounding](../files/lab-opcional-01-grounding/ficha-grounding-dia1.md) lado a lado. Busca `Ref_Time`, `SIEMPRE` y `360`. Para cada regla, escribe primero en **Evidencia esperada** qué fragmento debería sustentar una respuesta correcta. No consultes todavía a Copilot.
 
 ### Paso 2
 En la ficha, escribe para cada regla qué evidencia esperarías citar: texto del prompt, columnas del Excel o ambas.
@@ -41,7 +41,7 @@ Abre un chat nuevo de Copilot. Adjunta nuestro prompt inicial si el entorno perm
 Usando únicamente las fuentes proporcionadas, indica qué campo se usa como Ref_Time cuando Move Kind es Load y qué campo se usa cuando es Discharge. Para cada afirmación, indica la regla de la fuente que la sustenta. Si no encuentras evidencia, dilo explícitamente.
 ```
 
-Copia las dos afirmaciones y la evidencia indicada en la [ficha de grounding](../files/ficha-grounding-dia1.md).
+Copia las dos afirmaciones y la evidencia indicada en la [ficha de grounding](../files/lab-opcional-01-grounding/ficha-grounding-dia1.md).
 
 ### Paso 2
 Primero busca las dos reglas de `Ref_Time` en nuestro prompt inicial. Después abre el Excel, hoja `Listado`, filtra `Unit Nbr = HAMU2763310` y compara `Time Completed` con `Time of Discharge`. Registra ambos valores en la ficha antes de clasificar la afirmación.
@@ -92,4 +92,4 @@ Reformula la petición para que use solo fuentes autorizadas, separe hechos de i
 - Una limitación explícita es una salida válida.
 
 !!! note "Ficha de trabajo en Excel"
-    También puedes completar el laboratorio en la [ficha de grounding en Excel](../files/ficha-grounding-dia1.xlsx).
+    También puedes completar el laboratorio en la [ficha de grounding en Excel](../files/lab-opcional-01-grounding/ficha-grounding-dia1.xlsx).

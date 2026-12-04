@@ -15,7 +15,7 @@
 |---|---|
 | Tiempo estimado | 45 min (estimación) |
 | Entorno | Microsoft 365 Copilot Chat; agente Prompt Coach; editor de texto; Excel |
-| Materiales iniciales | Nuestro prompt inicial y **202620 - Elly Maersk.xlsx** (materiales compartidos); [comparacion-prompt-breve.md](../files/comparacion-prompt-breve.md) |
+| Materiales iniciales | Nuestro prompt inicial y **202620 - Elly Maersk.xlsx** (materiales compartidos); [comparacion-prompt-breve.md](../files/lab-02-prompt/comparacion-prompt-breve.md) |
 
 ### Escenario
 
@@ -47,7 +47,7 @@ Las instrucciones personalizadas se aplican a **todas** tus conversaciones de Co
 
 #### Paso 2 – Abrir la plantilla
 
-Abre la [plantilla de comparación](../files/comparacion-prompt-breve.md). La usarás en todas las tareas.
+Abre la [plantilla de comparación](../files/lab-02-prompt/comparacion-prompt-breve.md). La usarás en todas las tareas.
 
 #### Resultado esperado
 

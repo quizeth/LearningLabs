@@ -1,4 +1,4 @@
-# Laboratorio 07 – Conecta Copilot Studio con Power BI
+# Laboratorio 07 – Diseña un agente de análisis en Copilot Studio
 
 ## Objetivos
 
@@ -15,35 +15,51 @@ Al finalizar este laboratorio, podrás:
 | Elemento | Valor |
 |---|---|
 | Tiempo estimado | 60 minutos |
-| Prerrequisitos | Haber completado el Laboratorio 06; tener acceso al área de trabajo asignada, Power BI Desktop y Copilot Studio |
 | Entorno | Power BI Desktop · Power BI Service/Fabric · Microsoft Copilot Studio |
-| Excel de origen | `202620 - Elly Maersk.xlsx`, compartido por separado; hoja `Listado` |
+| Excel de origen | `202620 - Elly Maersk.xlsx` |
 | Plantilla | [Descargar `elly-maersk-analisis-minimo-v1.0.pbit`](../files/lab-07-powerbi/plantilla/elly-maersk-analisis-minimo-v1.0.pbit) |
 | Especificación | [Consultar el modelo semántico](../files/lab-07-powerbi/modelo/modelo-semantico-especificacion-v1.0.md) |
 | Habilidad DAX | <a href="../files/lab-07-powerbi/habilidad/elly-maersk-dax-skill-v1.0.md" download>Descargar archivo editable (.md)</a> |
 | Pruebas | [Consultar la batería de pruebas](../files/lab-07-powerbi/pruebas/pruebas-agente-v1.0.md) |
 
-> **Antes de empezar:** el área de trabajo de Power BI y el entorno de Copilot Studio son los asignados a tu cuenta para el curso; sus nombres pueden variar. El kit v1.0 debe abrirse y actualizarse con el Excel real antes de impartir el laboratorio. Si la plantilla no carga datos, detente y avisa a la persona instructora.
+> **Antes de empezar:** escoge el área de trabajo de Power BI y el entorno de Copilot Studio que tengas disponibles; por tanto, sus nombres pueden variar en las instrucciones del laboratorio.
+>
+> Si no tienes ninguno disponible y tienes acceso al laboratorio AB-410 en Skillable, puedes usar esas credenciales para hacer este ejercicio.
+>
+> El kit v1.0 debe abrirse y actualizarse con el Excel real antes de impartir el laboratorio. Si la plantilla no carga datos, detente y avisa a la persona instructora.
 
-> **Alcance de la versión 1.0:** el modelo contiene movimientos, tipos, grúas y una ventana temporal global. No incluye CMPH, twins, ciclos, turnos ni causas de rendimiento. No calcules ni estimes esas métricas.
+> **Alcance de la versión 1.0:** el modelo contiene movimientos, tipos, grúas y una ventana temporal global. No incluye CMPH, twins, ciclos, turnos ni causas de rendimiento.
 
 ## Escenario
 
-El agente del laboratorio anterior conoce reglas documentadas, pero conocer una definición no equivale a disponer del valor actual de una métrica. En este laboratorio, Power BI proporciona las cifras y Copilot Studio coordina la conversación y consulta el modelo semántico de solo lectura.
+Durante el laboratorio anterior, configuraste un agente de análisis que podía aplicar reglas documentadas. Ahora ampliarás su capacidad para trabajar con datos operativos actuales. Para ello, prepararás un modelo mínimo en Power BI y conectarás Copilot Studio a ese modelo mediante una herramienta de consulta de solo lectura.
 
-La especificación identifica el modelo como `Elly Maersk - Analisis minimo`. Los identificadores del área de trabajo y del modelo dependen de tu publicación; complétalos en la habilidad después de publicar y antes de añadirla al agente.
+El objetivo es distinguir dos fuentes de respuesta: el conocimiento del agente aporta definiciones y reglas; la herramienta consulta cifras y agregaciones reales en el modelo publicado. También comprobarás que el agente reconoce las medidas disponibles y no inventa métricas, explicaciones causales ni resultados fuera de su alcance.
+
+La especificación identifica el modelo como `Elly Maersk - Analisis minimo`. Los identificadores del área de trabajo y del modelo dependen de tu publicación; deberás completarlos en la habilidad DAX después de publicar el modelo y antes de añadirla al agente.
 
 ## Tarea 1 – Prepara y comprueba el modelo
 
 ### Paso 1
 
-En Windows, crea la carpeta `C:\LABS`. Copia en ella el Excel compartido por el curso con el nombre exacto:
+Localiza en tu equipo el Excel compartido por el curso: `202620 - Elly Maersk.xlsx`.
 
-```text
-C:\LABS\202620 - Elly Maersk.xlsx
-```
+!!! tip "Ruta recomendada"
+    Para simplificar el laboratorio, crea en Windows la carpeta `C:\LABS` y copia en ella el Excel con el nombre exacto `202620 - Elly Maersk.xlsx`. La ruta que usarás en Power BI será:
 
-Comprueba que el libro contiene la hoja `Listado`. No uses otro Excel ni cambies el nombre del archivo.
+    ```text
+    C:\LABS\202620 - Elly Maersk.xlsx
+    ```
+
+    Si eliges esta opción, no necesitas seguir los pasos siguientes para obtener la ruta del archivo.
+
+Si decides conservar el Excel en otra ubicación, anota la ruta completa de la carpeta que contiene el archivo. Para verla en Windows:
+
+1. Abre el Explorador de archivos y localiza el archivo.
+2. Haz clic con el botón derecho sobre el archivo y selecciona **Copiar como ruta de acceso** o abre **Propiedades** y copia la ruta mostrada en **Ubicación**.
+3. Comprueba que la ruta termina en `202620 - Elly Maersk.xlsx`.
+
+En **Power BI Desktop**, usarás esta ruta completa para localizar el Excel. Comprueba que el libro contiene la hoja `Listado`. No uses otro Excel ni cambies el nombre del archivo.
 
 ### Paso 2
 
@@ -51,9 +67,26 @@ Descarga y abre la plantilla [elly-maersk-analisis-minimo-v1.0.pbit](../files/la
 
 ### Paso 3
 
-Acepta la carga y actualiza los datos. Si Power BI solicita una ruta, selecciona `C:\LABS\202620 - Elly Maersk.xlsx`.
+Acepta la carga y actualiza los datos. Si Power BI solicita una ruta, selecciona el archivo `202620 - Elly Maersk.xlsx` desde la ubicación que anotaste en el Paso 1.
 
-Si aparece un error, revisa la ruta, el nombre del Excel y la hoja `Listado`. No edites consultas, relaciones ni medidas para corregirlo; si el error persiste, avisa a la persona instructora.
+Si aparece un error, acepta el error y sigue los siguientes pasos.
+
+
+
+<img src="../files/lab-07-powerbi/pbit-error.png" alt="Error en Power BI" width="720" style="max-width:100%;height:auto;">
+
+??? tip "Cómo corregir la ruta del Excel en Power Query"
+
+    1. En Power BI Desktop, abre **Inicio > Transformar datos** para entrar en Power Query.
+    2. En el panel **Consultas**, selecciona la consulta **Excel** o la consulta que hace referencia al archivo `202620 - Elly Maersk.xlsx`.
+    3. Abre la barra de fórmulas o selecciona el paso **Origen** en el panel **Configuración de consulta**.
+    4. Sustituye únicamente la ruta anterior por la ruta completa del archivo que anotaste en el Paso 1.
+    5. Comprueba que la ruta termina en `202620 - Elly Maersk.xlsx` y que la ruta usa la ubicación real de tu equipo.
+    6. Pulsa **Entrar** para aplicar el cambio.
+    7. Selecciona **Aceptar** si Power BI solicita confirmar el origen de datos.
+    8. Selecciona **Cerrar y aplicar** para volver al modelo y actualizar los datos.
+
+    Si Power Query muestra otra ruta o no encuentra el archivo, repite la localización con el Explorador de archivos. No cambies el nombre del archivo, no edits las consultas ni modifiques las relaciones o medidas del modelo.
 
 ### Paso 4
 
@@ -65,10 +98,10 @@ Comprueba que `[Total Movimientos]` coincide con la tarjeta del informe. Solo es
 
 ### Paso 5
 
-Guarda una copia `.pbix` con un nombre que incluya el laboratorio y tu alias de curso, por ejemplo:
+Guarda una copia `.pbix` con un nombre a tu elección, por ejemplo:
 
 ```text
-Elly-Maersk-L07-cquijano.pbix
+Análisis Elly-Maersk [INICIALES].pbix
 ```
 
 Usa un nombre único para poder identificar tu informe y modelo en el área de trabajo.
@@ -107,15 +140,26 @@ Abre el informe publicado y confirma que muestra datos. No continúes con Copilo
 
 ### Paso 1
 
-Abre Microsoft Copilot Studio con la misma cuenta del curso. Entra en el entorno de Copilot Studio asignado por la persona instructora.
+Abre [Microsoft Copilot Studio](https://copilotstudio.microsoft.com/) con la misma cuenta. Entra en el entorno de Copilot Studio que tengas disponible.
 
 ### Paso 2
 
-Crea un agente para este laboratorio o abre el agente inicial que haya proporcionado la persona instructora. Si creas uno, usa este nombre:
+1. Selecciona **Agente** > **Nuevo agente**.
+2. Elige **Crear con instrucciones** o la opción equivalente disponible en tu entorno.
+3. Asigna al agente el nombre:
 
-```text
-Asistente de análisis operativo - Power BI
-```
+    ```text
+    Asistente de análisis operativo
+    ```
+
+4. Configura una descripción breve:
+
+    ```text
+    Agente de apoyo para analizar datos operativos publicados en Power BI y explicar reglas documentadas.
+    ```
+
+5. Abre **Configurar** y confirma que el nombre mostrado es exactamente `Asistente de análisis operativo`.
+6. No publiques ni compartas el agente durante este laboratorio.
 
 ### Paso 3
 

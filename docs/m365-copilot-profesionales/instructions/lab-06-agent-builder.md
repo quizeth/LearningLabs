@@ -18,7 +18,7 @@ Al finalizar este laboratorio, podrás:
 |---|---|
 | Tiempo estimado | 60 minutos |
 | Entorno | Microsoft 365 Copilot con Agent Builder habilitado para la cuenta del curso |
-| Materiales iniciales | **202620 - Elly Maersk.xlsx**, nuestro prompt inicial, kit de marca aprobada y [Plantilla_Resumen_Ejecutivo.docx](../files/Plantilla_Resumen_Ejecutivo.docx) (opcional) |
+| Materiales iniciales | **202620 - Elly Maersk.xlsx**, nuestro prompt inicial, kit de marca aprobada y [Plantilla_Resumen_Ejecutivo.docx](../files/lab-06-agent-builder/Plantilla_Resumen_Ejecutivo.docx) (opcional) |
 
 
 > **Importante:** la experiencia visible de Microsoft 365 Copilot puede variar durante el despliegue de producto. Sigue los nombres equivalentes disponibles en tu cuenta. Si no aparece la opción para crear un agente, añadir habilidades o generar archivos, avisa a la persona instructora y no marques esa capacidad como configurada.
@@ -143,7 +143,7 @@ Configura la marca y la generación de archivos:
     Si falta información o el kit no está disponible, no inventes elementos de marca y comunica claramente esta limitación.
     ```
 
-2. Descarga [Plantilla_Resumen_Ejecutivo.docx](../files/Plantilla_Resumen_Ejecutivo.docx) y añádela como plantilla de Word (`.docx`). Añade este texto a las instrucciones del agente en la sección  **«El agente debe»**:
+2. Descarga [Plantilla_Resumen_Ejecutivo.docx](../files/lab-06-agent-builder/Plantilla_Resumen_Ejecutivo.docx) y añádela como plantilla de Word (`.docx`). Añade este texto a las instrucciones del agente en la sección  **«El agente debe»**:
 
     ```text
     Utiliza la plantilla disponible como referencia de estructura y formato.

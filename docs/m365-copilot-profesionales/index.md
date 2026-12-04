@@ -107,31 +107,31 @@ Explora los laboratorios y sus recursos para aprender a incorporar Microsoft 365
 
     Plantilla para clasificar tareas, consecuencias, supervisión y controles verificables.
 
-    [Ver matriz](files/matriz-decision.md) · [Descargar matriz Excel](files/matriz-decision.xlsx) · [Ver solución de ejemplo](files/matriz-decision-demo.xlsx)
+    [Ver matriz](files/lab-01-decision/matriz-decision.md) · [Descargar matriz Excel](files/lab-01-decision/matriz-decision.xlsx) · [Ver solución de ejemplo](files/lab-01-decision/matriz-decision-demo.xlsx)
 
 -   **Lab opcional 01 · Ficha de grounding**
 
     Ficha para registrar afirmaciones, evidencias esperadas y observadas, y su clasificación.
 
-    [Ver ficha](files/ficha-grounding-dia1.md) · [Descargar ficha Excel](files/ficha-grounding-dia1.xlsx)
+    [Ver ficha](files/lab-opcional-01-grounding/ficha-grounding-dia1.md) · [Descargar ficha Excel](files/lab-opcional-01-grounding/ficha-grounding-dia1.xlsx)
 
 -   **Lab 02 · Comparación de prompt**
 
     Plantilla para comparar la petición original con la versión revisada.
 
-    [Ver plantilla](files/comparacion-prompt-breve.md)
+    [Ver plantilla](files/lab-02-prompt/comparacion-prompt-breve.md)
 
 -   **Lab 03 · Evidencia de reutilización y programación**
 
     Fichas para registrar las reglas estables, la reutilización del prompt y la decisión de programación.
 
-    [Ver ficha](files/lab-03-evidence.md) · [Descargar ficha Excel](files/lab-03-evidence.xlsx)
+    [Ver ficha](files/lab-03-evidence/lab-03-evidence.md) · [Descargar ficha Excel](files/lab-03-evidence/lab-03-evidence.xlsx)
 
 -   **Lab 05 · Trabajar con fuentes en Cuadernos de Copilot · Materiales**
 
     Añade el Excel compartido de los laboratorios anteriores y practica la actualización de otro archivo. La guía de campos se puede descargar como texto.
 
-    `202620 - Elly Maersk.xlsx` (compartido en los laboratorios anteriores) · [Descargar Excel de práctica](files/Seguimiento_operativo_demo.xlsx) · <a href="files/guia-seguimiento-operativo.txt" download>Descargar guía de campos (.txt)</a>
+    `202620 - Elly Maersk.xlsx` (compartido en los laboratorios anteriores) · [Descargar Excel de práctica](files/lab-05-cuaderno/Seguimiento_operativo_demo.xlsx) · <a href="files/lab-05-cuaderno/guia-seguimiento-operativo.txt" download>Descargar guía de campos (.txt)</a>
 
 -   **Lab 07 · Kit de Power BI**
 
@@ -143,13 +143,13 @@ Explora los laboratorios y sus recursos para aprender a incorporar Microsoft 365
 
     Matriz para trazar requisitos, columnas, pruebas y evidencia.
 
-    [Ver matriz](files/matriz-auditoria.md)
+    [Ver matriz](files/lab-opcional-02-auditoria/matriz-auditoria.md)
 
 -   **Lab opcional 03 · Equivalencia y regresión**
 
     Plantilla para documentar la equivalencia, las reglas auditadas y los casos de regresión.
 
-    [Ver plantilla de equivalencia](files/plantilla-equivalencia.md) · [Ver matriz de auditoría](files/matriz-auditoria.md)
+    [Ver plantilla de equivalencia](files/lab-opcional-03-refactorizacion/plantilla-equivalencia.md) · [Ver matriz de auditoría](files/lab-opcional-02-auditoria/matriz-auditoria.md)
 
 </div>
 
@@ -166,7 +166,7 @@ Explora los laboratorios y sus recursos para aprender a incorporar Microsoft 365
 
     Ejemplo de referencia para redactar instrucciones personalizadas.
 
-    [Abrir ejemplo](files/Ejemplo%20-%20Instrucciones%20personalizadas.md)
+    [Abrir ejemplo](files/lab-04-artefactos/Ejemplo%20-%20Instrucciones%20personalizadas.md)
 
 -   **Presentación · Sesión 1**
 

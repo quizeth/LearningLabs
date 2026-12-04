@@ -15,7 +15,7 @@
 |---|---|
 | Tiempo estimado | 40 min; base: estimación |
 | Entorno | Editor y Excel |
-| Materiales iniciales | Nuestro prompt inicial y **202620 - Elly Maersk.xlsx** (materiales compartidos); [plantilla-equivalencia.md](../files/plantilla-equivalencia.md) y [matriz-auditoria.md](../files/matriz-auditoria.md) |
+| Materiales iniciales | Nuestro prompt inicial y **202620 - Elly Maersk.xlsx** (materiales compartidos); [plantilla-equivalencia.md](../files/lab-opcional-03-refactorizacion/plantilla-equivalencia.md) y [matriz-auditoria.md](../files/lab-opcional-02-auditoria/matriz-auditoria.md) |
 
 ## Escenario
 
@@ -24,7 +24,7 @@ El prompt actual agrupa rol, reglas, transformaciones, métricas y entregables e
 ## Tarea 1 – Extraer invariantes
 
 ### Paso 1
-Abre nuestro prompt inicial y la [plantilla de equivalencia](../files/plantilla-equivalencia.md). Busca `Crane CHE Name`, `Cycle_min_raw`, `Cycle_min_for_avg` y `360`. Completa primero **Invariantes**. No escribas la versión modular hasta haber documentado las condiciones originales.
+Abre nuestro prompt inicial y la [plantilla de equivalencia](../files/lab-opcional-03-refactorizacion/plantilla-equivalencia.md). Busca `Crane CHE Name`, `Cycle_min_raw`, `Cycle_min_for_avg` y `360`. Completa primero **Invariantes**. No escribas la versión modular hasta haber documentado las condiciones originales.
 
 ### Paso 2
 Copia esas invariantes en la plantilla y etiqueta cada una con un ID local R-008/010/011/012 para esta práctica.
