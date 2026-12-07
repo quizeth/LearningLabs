@@ -253,9 +253,16 @@ En **Network settings**, dentro de **Firewall (security groups)**:
 
 1. Deja seleccionada la opción **Create security group**.
 2. La consola asigna un nombre automáticamente, por ejemplo `launch-wizard-2`. En esta interfaz no hay un campo para cambiarlo; puedes dejar ese nombre.
-3. Deja desactivada la opción **Allow SSH traffic from**. La regla de SSH se añadirá después usando el prefix list de EC2 Instance Connect.
+3. En **Allow SSH traffic from**, deja activada la casilla de SSH.
+4. Abre el selector de origen que aparece a su derecha. Si muestra **Anywhere** (`0.0.0.0/0`), cámbialo a **My IP**.
 
-Durante el lanzamiento, no añadas otras reglas de entrada:
+El resultado debe ser:
+
+| Tipo | Puerto | Origen |
+|---|---|---|
+| SSH | 22 | My IP |
+
+No añadas otras reglas de entrada:
 
 - Deja desactivado **Allow HTTP traffic from the internet**.
 - Deja desactivado **Allow HTTPS traffic from the internet**.

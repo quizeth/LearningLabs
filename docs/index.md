@@ -34,6 +34,12 @@ Selecciona un curso y comienza a explorar.
 
     [Acceder al curso](ia-copilot-profesionales/index.md)
 
+-   **M365 Copilot para profesionales**
+
+    Aprende a aplicar Microsoft 365 Copilot mediante laboratorios prácticos y recursos guiados.
+
+    [Acceder al curso](https://quizeth.github.io/LearningLabs/m365-copilot-profesionales/)
+
 -   **Optimización SQL y Unity en Databricks**
 
     Aprende a analizar y optimizar consultas SQL, y a trabajar con datos gobernados mediante Unity Catalog.

@@ -13,5 +13,6 @@ nav:
   - Inicio: index.md
   - Lab 01 — Trabajar con objetos en Amazon S3: lab1.md
   - Lab 02 — Networking y bases de datos en AWS: lab2.md
-  - Lab 03 — Identidad y permisos con AWS IAM: lab3.md
-  - Challenge final — Solución AWS con IaC: challenge-capstone.md
+  - Lab 03 — Autorizar, invocar y observar una función AWS Lambda: lab3.md
+  - Lab 04 — Introducción a Infrastructure as Code con AWS CloudFormation: lab4.md
+  - Capstone Lab — Construir una solución AWS con Infrastructure as Code: lab-capstone.md
