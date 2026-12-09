@@ -46,6 +46,12 @@ Selecciona un curso y comienza a explorar.
 
     [Acceder al curso](optimizacion-databricks/index.md)
 
+-   **Introducción a Azure Databricks**
+
+    Aprende a trabajar con notebooks, transformar datos con Spark y SQL y construir un pequeño lakehouse con tablas Delta.
+
+    [Acceder al curso](azure-databricks-fundamentals/index.md)
+
 -   **AWS Fundamentals**
 
     Aprende a almacenar y gestionar objetos en Amazon S3, conservar versiones y compartir archivos mediante acceso temporal.
