@@ -8,14 +8,10 @@ hide:
 <div class="hero">
 
 <div class="hero-badge">
-Formación práctica en Azure Databricks
+Formación práctica
 </div>
 
 <h1>Azure Databricks</h1>
-
-<p>
-Bienvenido este curso de introducción a Azure Databricks.
-</p>
 
 <p>
 Descubre los fundamentos de Azure Databricks y aprende a procesar datos con Python, PySpark y SQL. A través de laboratorios prácticos, construirás un pequeño lakehouse utilizando Delta Lake y la arquitectura Bronze, Silver y Gold.</p>
