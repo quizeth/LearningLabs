@@ -5,13 +5,19 @@ site_url: https://quizeth.github.io/LearningLabs/azure-databricks-fundamentals/
 docs_dir: docs/azure-databricks-fundamentals
 site_dir: site/azure-databricks-fundamentals
 
+exclude_docs: |
+  README.md
+  instructions/lab-03-tranform-load-into-unity-catalog.md
+  instructions/lab-04-data-pipelines-with-databricks.md.md
+
 extra_css:
   - stylesheets/course.css
 
 nav:
   - Presentación del curso: index.md
   - Laboratorios:
-      - Lab 01 · Primeros pasos en Databricks: instructions/lab-01-primeros-pasos-databricks.md.md
-      - Lab 02 · Transformación de datos con Spark y Delta: instructions/lab-02-transformacion-spark-delta.md.md
-      - Lab 03 · De datos raw a un pequeño lakehouse: instructions/lab-03-lakehouse-medallion.md.md
-  - Presentación del curso: powerpoints/presentacion.md
+      - Lab 01 · Explorar Azure Databricks: instructions/lab-01-explore-databricks.md
+      - Lab 02 · Ingesta de datos en Unity Catalog: instructions/lab-02-ingest-data-into-unity-catalog.md
+      - Lab 03 · Limpieza y transformación de datos: instructions/lab-03-transform-load-into-unity-catalog.md
+      - Lab 04 · Lakehouse Bronze, Silver y Gold: instructions/lab-04-data-pipelines-with-databricks.md
+  - Diapositivas del curso: powerpoints/presentacion.md

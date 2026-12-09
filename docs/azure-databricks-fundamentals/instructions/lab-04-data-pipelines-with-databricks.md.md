@@ -124,7 +124,3 @@ El notebook oficial utiliza el catálogo `hospitality_lab` y los esquemas `bronz
 - **Exercise 4:** manejo de errores y `dbutils.notebook.exit()`.
 - **Exercise 5:** widgets y paso de parámetros entre tareas.
 - **Part 2:** creación de Lakeflow Jobs, dependencias, reintentos, notificaciones y flujos condicionales.
-
-!!! note "Estado de validación"
-
-    **DRAFT.** La selección y las dependencias se han contrastado con el notebook oficial. La ejecución y el tiempo real aún deben validarse en un entorno equivalente al del alumnado. No ejecutes **Run all**, ya que el notebook contiene ejercicios fuera de esta selección.

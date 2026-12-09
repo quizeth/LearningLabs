@@ -29,17 +29,18 @@ Necesitas acceso a un workspace **Azure Databricks Premium** habilitado para **U
 | Compute | Serverless | Serverless habilitado para tu cuenta |
 
 !!! info "Convenciones"
+
     Sustituye los marcadores entre corchetes por los valores que te hayan facilitado, sin conservar los corchetes. **No utilices nombres de catálogos o esquemas de otros participantes.**
 
-## Task 1 · Explore the workspace sidebar
+## Tarea 1 · Explore the workspace sidebar
 
 **Sin cambios.** Sigue el laboratorio oficial y familiarízate con el menú, la búsqueda y los recursos disponibles.
 
-## Task 2 · Explore Genie Code
+## Tarea 2 · Explore Genie Code
 
 **Sin cambios.** Utiliza el prompt incluido en el laboratorio oficial y observa la respuesta. No es necesario cambiar ninguna configuración del workspace.
 
-## Task 3 · Upload a sample transportation dataset
+## Tarea 3 · Upload a sample transportation dataset
 
 Esta es la principal adaptación.
 
@@ -60,12 +61,14 @@ Esta es la principal adaptación.
 ```
 
 !!! note "Qué no debes hacer"
+
     No crees el catálogo `adb-dp750` ni utilices su esquema `default` si no son los que te han asignado. El CSV y el nombre del volumen no necesitan modificarse. En este punto el objetivo es **subir y localizar** el archivo, no consultarlo ni cargarlo como tabla.
 
 !!! warning "Si no aparece Create → Volume"
+
     Detente y comprueba los permisos sobre el esquema. Poder crear tablas Delta no demuestra por sí solo que puedas crear volúmenes.
 
-## Task 4 · Import the lab notebook
+## Tarea 4 · Import the lab notebook
 
 La importación sigue el procedimiento oficial, con estas precisiones:
 
@@ -83,11 +86,12 @@ La importación sigue el procedimiento oficial, con estas precisiones:
 | `/Volumes/adb-dp750/default/lab_data/` | `/Volumes/[CATALOGO_ASIGNADO]/[ESQUEMA_ASIGNADO]/lab_data/` |
 
 !!! warning "No hagas sustituciones a ciegas"
-    El contenido completo del notebook no está reproducido en la página del laboratorio. Estas sustituciones son **condicionales**: comprueba primero el código importado y modifica únicamente las referencias que existan. No cambies nombres de columnas, lógica ni ejercicios sin una razón comprobada.
+
+    La página del laboratorio remite a un notebook separado. Estas sustituciones son **condicionales**: comprueba primero el código importado y modifica únicamente las referencias que existan. No cambies nombres de columnas, lógica ni ejercicios sin una razón comprobada.
 
 ## Comprobación antes de continuar
 
-- [ ] El workspace `dbw-mioti-training` se abre correctamente.
+- [ ] Puedes acceder al workspace asignado por el instructor.
 - [ ] Serverless está disponible.
 - [ ] Existe `[CATALOGO_ASIGNADO].[ESQUEMA_ASIGNADO].lab_data` como volumen gestionado.
 - [ ] `routes.csv` aparece en el volumen.

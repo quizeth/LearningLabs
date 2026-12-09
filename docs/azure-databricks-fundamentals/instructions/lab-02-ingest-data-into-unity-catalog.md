@@ -19,7 +19,7 @@ Al finalizar podrás:
 
     | Elemento | Valor |
     |---|---|
-    | Tiempo estimado | **30 minutos** |
+    | Tiempo estimado | **40 minutos** |
     | Prerrequisitos | Lab 01; conocimientos básicos de Python y SQL |
     | Entorno | Workspace Azure Databricks Premium, Unity Catalog, notebook con Serverless y permisos sobre un espacio aislado |
     | Origen | DP-750, Lab 07 de Microsoft Learning |
@@ -51,16 +51,16 @@ Los esquemas deben ser **exclusivos del alumno** o estar aislados por otra confi
 - Guarda tu copia de trabajo como `07-ingest-data-into-unity-catalog` en tu carpeta personal de notebooks.
 - No ejecutes **Run all**: el notebook original incluye un ejercicio de Auto Loader y una celda opcional de eliminación del catálogo que **no forman parte de esta práctica**.
 
-## Task 1 – Importar el notebook y preparar los datos
+## Tarea 1 – Importar el notebook y preparar los datos
 
-### Step 1 – Importar el notebook oficial
+### Paso 1 – Importar el notebook oficial
 
 1. Abre **Workspace** en Azure Databricks y entra en tu carpeta de trabajo.
 2. Selecciona **Import → URL**.
 3. Copia el enlace del notebook que figura en la sección **Importing the notebook** de la página oficial enlazada al inicio.
 4. Abre el notebook y selecciona **Serverless**.
 
-### Step 2 – Adaptar el Exercise 1 antes de ejecutarlo
+### Paso 2 – Adaptar el Exercise 1 antes de ejecutarlo
 
 1. En **Exercise 1**, **no ejecutes la celda Python que crea `solaris_lab` y hereda una ubicación de almacenamiento del catálogo predeterminado**. Esa operación no es necesaria si tienes un catálogo asignado y puede fallar o crear recursos fuera de tu espacio.
 2. En su lugar, comprueba con el instructor que existen los esquemas personales `[ESQUEMA_BRONZE]` y `[ESQUEMA_SILVER]` dentro de `[CATALOGO_ASIGNADO]`, o créalos solo si se te ha autorizado y tienes permisos.
@@ -77,15 +77,15 @@ Los esquemas deben ser **exclusivos del alumno** o estar aislados por otra confi
 - ✅ Dos archivos CSV disponibles en el volumen `raw_files` de tu espacio de trabajo.
 - ✅ Esquemas de destino aislados y accesibles.
 
-## Task 2 – Ingestar CSV con PySpark (Exercise 2 completo)
+## Tarea 2 – Ingestar CSV con PySpark (Exercise 2 completo)
 
-### Step 1 – Leer los datos
+### Paso 1 – Leer los datos
 
 1. Ve a **Exercise 2: Batch Ingestion with PySpark DataFrames** del notebook oficial.
 2. Completa **Task 2.1** para leer `solar_readings.csv` con `spark.read` desde la ruta personal del volumen.
 3. Completa **Task 2.2** para inspeccionar esquema y filas. Comprueba que `power_kw`, `irradiance_w_m2` y `temperature_c` tienen tipos numéricos.
 
-### Step 2 – Guardar y verificar la tabla Delta
+### Paso 2 – Guardar y verificar la tabla Delta
 
 1. Completa **Task 2.3** y cambia la tabla de destino `solaris_lab.bronze.solar_readings` por `[CATALOGO_ASIGNADO].[ESQUEMA_BRONZE].solar_readings`.
 2. Completa **Task 2.4**. Adapta la referencia a la tabla en las consultas SQL y comprueba el recuento y los registros con estado `Fault`.
@@ -95,16 +95,16 @@ Los esquemas deben ser **exclusivos del alumno** o estar aislados por otra confi
 - ✅ La tabla Delta `solar_readings` existe en tu esquema Bronze.
 - ✅ Puedes consultarla mediante SQL y localizar las lecturas con estado `Fault`.
 
-## Task 3 – Ingestar mediante SQL y crear un resumen (Exercise 3 completo)
+## Tarea 3 – Ingestar mediante SQL y crear un resumen (Exercise 3 completo)
 
-### Step 1 – Crear la tabla y cargar el CSV
+### Paso 1 – Crear la tabla y cargar el CSV
 
 1. Ve a **Exercise 3: SQL-Based Ingestion**.
 2. Completa **Task 3.1**: crea la tabla Delta `turbine_events` en tu esquema Bronze, conservando las columnas y tipos indicados en el notebook.
 3. Completa **Task 3.2**: utiliza `COPY INTO` desde tu ruta personal de `turbine_events.csv`.
 4. Completa **Task 3.3**: consulta el recuento, ejecuta de nuevo la misma instrucción `COPY INTO` y verifica que no se insertan filas duplicadas por repetir la carga del mismo archivo.
 
-### Step 2 – Crear la tabla de resumen
+### Paso 2 – Crear la tabla de resumen
 
 1. Completa **Task 3.4**: crea `daily_solar_production` mediante CTAS.
 2. Sustituye `solaris_lab.silver.daily_solar_production` por `[CATALOGO_ASIGNADO].[ESQUEMA_SILVER].daily_solar_production`.
@@ -141,7 +141,3 @@ Los esquemas deben ser **exclusivos del alumno** o estar aislados por otra confi
 ## Recursos adicionales
 
 - [Lab 07 oficial de Microsoft Learning](https://microsoftlearning.github.io/DP-750T00-Implement-Data-Engineering-Solutions-using-Azure-Databricks/Instructions/Labs/07-ingest-data-into-unity-catalog.html)
-
-!!! note "Alcance de esta versión"
-
-    Se conservan los ejercicios **2 y 3 completos**, con el **Exercise 1 adaptado** para preparar datos y recursos personales. **No realices Exercise 4: Continuous File Ingestion with Auto Loader** ni la exploración opcional de Lakeflow Spark Declarative Pipelines. Esta es una selección didáctica de 40 minutos, pendiente de validación práctica en un entorno equivalente al del alumnado.

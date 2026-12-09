@@ -125,7 +125,3 @@ No es necesario realizar la tarea adicional de **Data Quality Monitoring** en Ca
 - **Exercise 5:** unir anuncios con datos de agentes y ventas.
 - **Exercise 6:** transformar estadísticas con `PIVOT` y `UNPIVOT`.
 - **Data Quality Monitoring** desde Catalog Explorer.
-
-!!! note "Estado de validación"
-
-    **DRAFT.** La página oficial describe los seis ejercicios, pero la adaptación concreta de todas las celdas debe comprobarse en el notebook importado. Los nombres y resultados exactos de las tablas derivadas están pendientes de esa revisión. No se ha realizado una ejecución cronometrada en una cuenta equivalente a la del alumnado.

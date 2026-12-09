@@ -5,6 +5,8 @@ site_url: https://quizeth.github.io/LearningLabs/
 
 exclude_docs: |
   aws-fundamentals/**
+  azure-databricks-fundamentals/instructions/lab-03-tranform-load-into-unity-catalog.md
+  azure-databricks-fundamentals/instructions/lab-04-data-pipelines-with-databricks.md.md
   **/~$*
 
 theme:
@@ -73,6 +75,14 @@ nav:
   - "Optimización SQL y Unity en Databricks":
       - Presentación del curso: optimizacion-databricks/index.md
       - Optimización SQL y gobierno con Unity Catalog: optimizacion-databricks/lab1.md
+
+  - "Introducción a Azure Databricks":
+      - Presentación del curso: azure-databricks-fundamentals/index.md
+      - Lab 01 · Explorar Azure Databricks: azure-databricks-fundamentals/instructions/lab-01-explore-databricks.md
+      - Lab 02 · Ingesta de datos en Unity Catalog: azure-databricks-fundamentals/instructions/lab-02-ingest-data-into-unity-catalog.md
+      - Lab 03 · Limpieza y transformación de datos: azure-databricks-fundamentals/instructions/lab-03-transform-load-into-unity-catalog.md
+      - Lab 04 · Lakehouse Bronze, Silver y Gold: azure-databricks-fundamentals/instructions/lab-04-data-pipelines-with-databricks.md
+      - Diapositivas del curso: azure-databricks-fundamentals/powerpoints/presentacion.md
 
   - "Terraform: Despliegues prácticos e infraestructuras complejas":
       - Presentación del curso: terraform-despliegues-practicos/index.md

@@ -50,7 +50,7 @@ Selecciona un curso y comienza a explorar.
 
     Aprende a trabajar con notebooks, transformar datos con Spark y SQL y construir un pequeño lakehouse con tablas Delta.
 
-    [Acceder al curso](azure-databricks-fundamentals/index.md)
+    [Acceder al curso](https://quizeth.github.io/LearningLabs/azure-databricks-fundamentals/)
 
 -   **AWS Fundamentals**
 

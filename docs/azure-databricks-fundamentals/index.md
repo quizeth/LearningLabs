@@ -11,7 +11,7 @@ hide:
 Formación práctica
 </div>
 
-<h1>Azure Databricks</h1>
+<h1>Introducción a Azure Databricks</h1>
 
 <p>
 Descubre los fundamentos de Azure Databricks y aprende a procesar datos con Python, PySpark y SQL. A través de laboratorios prácticos, construirás un pequeño lakehouse utilizando Delta Lake y la arquitectura Bronze, Silver y Gold.</p>
@@ -24,29 +24,37 @@ Descubre los fundamentos de Azure Databricks y aprende a procesar datos con Pyth
 
 <div class="grid cards" markdown>
 
--   **Lab 01 · Primeros pasos en Databricks**
+-   **Lab 01 · Explorar Azure Databricks**
 
-    Explora el workspace, crea un notebook, ejecuta Python y SQL y comprueba el acceso a tu catálogo y esquema de trabajo.
+    Explora el workspace, carga un CSV en un volumen de Unity Catalog e importa el notebook oficial.
 
     **Tiempo estimado:** 30 minutos
 
-    [Abrir laboratorio](instructions/lab-01-primeros-pasos-databricks.md.md)
+    [Abrir laboratorio](instructions/lab-01-explore-databricks.md)
 
--   **Lab 02 · Transformación de datos con Spark y Delta**
+-   **Lab 02 · Ingesta de datos en Unity Catalog**
 
-    Crea y transforma DataFrames con PySpark, valida pedidos y guarda el resultado como una tabla Delta consultable mediante SQL.
+    Ingresa archivos CSV con PySpark y SQL, y crea una tabla de resumen con CTAS.
 
-    **Tiempo estimado:** 45 minutos
+    **Tiempo estimado:** 40 minutos
 
-    [Abrir laboratorio](instructions/lab-02-transformacion-spark-delta.md.md)
+    [Abrir laboratorio](instructions/lab-02-ingest-data-into-unity-catalog.md)
 
--   **Lab 03 · De datos raw a un pequeño lakehouse**
+-   **Lab 03 · Limpieza y transformación de datos**
 
-    Implementa un flujo Bronze → Silver → Gold, aplica reglas de calidad y comprueba las métricas resultantes.
+    Perfila anuncios inmobiliarios, elige tipos de datos y trata duplicados y valores ausentes.
 
-    **Tiempo estimado:** 60 minutos
+    **Tiempo estimado:** 30 minutos
 
-    [Abrir laboratorio](instructions/lab-03-lakehouse-medallion.md.md)
+    [Abrir laboratorio](instructions/lab-03-transform-load-into-unity-catalog.md)
+
+-   **Lab 04 · Lakehouse Bronze, Silver y Gold**
+
+    Transforma datos de reservas, aplica reglas de calidad y prepara métricas de negocio.
+
+    **Tiempo estimado:** 50 minutos
+
+    [Abrir laboratorio](instructions/lab-04-data-pipelines-with-databricks.md)
 
 </div>
 
