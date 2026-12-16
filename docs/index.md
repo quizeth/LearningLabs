@@ -52,11 +52,11 @@ Selecciona un curso y comienza a explorar.
 
     [Acceder al curso](https://quizeth.github.io/LearningLabs/azure-databricks-fundamentals/)
 
--   **Microsoft Analytics**
+-   **Introducción a Azure Synapse y Microsoft Fabric**
 
-    Curso de formación basado en la estructura de laboratorios, recursos y presentaciones de LearningLabs.
+    Explora Azure Synapse Studio, integra datos en ADLS Gen2 y consulta archivos con SQL serverless.
 
-    [Acceder al curso](https://quizeth.github.io/LearningLabs/microsoft-analytics/)
+    [Acceder al curso](https://quizeth.github.io/LearningLabs/azure-synapse-fabric/)
 
 -   **AWS Fundamentals**
 

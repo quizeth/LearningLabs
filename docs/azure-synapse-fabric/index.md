@@ -24,13 +24,13 @@ Conoce los fundamentos de Microsoft Fabric y Azure Synapse Analytics para explor
 
 <div class="grid cards" markdown>
 
--   **Lab 01 · Primeros pasos con Microsoft Analytics**
+-   **Lab 01 · Explorar Azure Synapse Analytics**
 
-    Explora el entorno de análisis, identifica los componentes principales de Synapse y Fabric y prepara el workspace para comenzar el curso.
+    Recorre Synapse Studio, copia un CSV a ADLS Gen2 mediante un pipeline y consulta los datos con SQL serverless.
 
-    **Tiempo estimado:** 30 minutos
+    **Tiempo estimado:** 45 minutos
 
-    [Abrir laboratorio](instructions/lab-01-explore-databricks.md)
+    [Abrir laboratorio](instructions/01-explorar-azure-synapse.md)
 
 </div>
 
@@ -40,7 +40,7 @@ Conoce los fundamentos de Microsoft Fabric y Azure Synapse Analytics para explor
 
 - Necesitarás acceso a los **workspaces de Microsoft Fabric y/o Azure Synapse Analytics** habilitados para la formación.
 - Trabajarás con conceptos de **lakehouses, SQL, integración de datos y análisis**. Se recomienda tener conocimientos básicos de SQL.
-- Utiliza únicamente los **capacidades, workspaces y recursos** asignados o autorizados para tu cuenta.
+- Utiliza únicamente las **capacidades, workspaces y recursos** asignados o autorizados para tu cuenta.
 - Sigue las instrucciones del instructor y no modifiques configuraciones ni recursos de otros participantes.
 
 !!! warning "Acceso al entorno"

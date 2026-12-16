@@ -1,0 +1,18 @@
+INHERIT: mkdocs-course-base.yml
+
+site_name: Azure Synapse & Microsoft Fabric | LearningLabs
+site_url: https://quizeth.github.io/LearningLabs/azure-synapse-fabric/
+docs_dir: docs/azure-synapse-fabric
+site_dir: site/azure-synapse-fabric
+
+exclude_docs: |
+  README.md
+
+extra_css:
+  - stylesheets/course.css
+
+nav:
+  - Presentación del curso: index.md
+  - Laboratorios:
+      - Lab 01 · Explorar Azure Synapse Analytics: instructions/01-explorar-azure-synapse.md
+  - Diapositivas del curso: powerpoints/presentacion.md
