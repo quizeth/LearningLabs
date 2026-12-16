@@ -14,7 +14,7 @@ Formación práctica
 <h1>Introducción a Microsoft Synapse y Microsoft Fabric</h1>
 
 <p>
-Conoce los fundamentos de Microsoft Fabric y Azure Synapse Analytics para explorar, integrar y analizar datos en soluciones analíticas modernas. Mediante un laboratorio práctico, podrás familiarizarte con los conceptos esenciales de los lakehouses, los motores de consulta y los espacios de trabajo de Microsoft.</p>
+Conoce los fundamentos de Microsoft Fabric y Azure Synapse Analytics para explorar, integrar y analizar datos en soluciones analíticas modernas.</p>
 
 </div>
 
