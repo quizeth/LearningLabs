@@ -1,0 +1,23 @@
+INHERIT: mkdocs-course-base.yml
+
+site_name: Microsoft Analytics | LearningLabs
+site_url: https://quizeth.github.io/LearningLabs/microsoft-analytics/
+docs_dir: docs/microsoft-analytics
+site_dir: site/microsoft-analytics
+
+exclude_docs: |
+  README.md
+  instructions/lab-02-ingest-data-into-unity-catalog.md
+  instructions/lab-03-tranform-load-into-unity-catalog.md
+  instructions/lab-03-transform-load-into-unity-catalog.md
+  instructions/lab-04-data-pipelines-with-databricks.md
+  instructions/lab-04-data-pipelines-with-databricks.md.md
+
+extra_css:
+  - stylesheets/course.css
+
+nav:
+  - Presentación del curso: index.md
+  - Laboratorios:
+      - Lab 01 · Primeros pasos con Microsoft Analytics: instructions/lab-01-explore-databricks.md
+  - Diapositivas del curso: powerpoints/presentacion.md

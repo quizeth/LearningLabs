@@ -52,6 +52,12 @@ Selecciona un curso y comienza a explorar.
 
     [Acceder al curso](https://quizeth.github.io/LearningLabs/azure-databricks-fundamentals/)
 
+-   **Microsoft Analytics**
+
+    Curso de formación basado en la estructura de laboratorios, recursos y presentaciones de LearningLabs.
+
+    [Acceder al curso](https://quizeth.github.io/LearningLabs/microsoft-analytics/)
+
 -   **AWS Fundamentals**
 
     Aprende a almacenar y gestionar objetos en Amazon S3, conservar versiones y compartir archivos mediante acceso temporal.
